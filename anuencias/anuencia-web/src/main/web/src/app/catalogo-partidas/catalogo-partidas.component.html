@@ -1,0 +1,113 @@
+<router-outlet></router-outlet>
+<div class="container-fluid pt-3">
+  <div class="card">
+    <div class="text-white">
+      <div class="row alineacionRow">
+        <div class="col-md-6 p-2 bg-secondary">
+          <div class="col-md-12 text-left">
+            <h6 class="">
+              Administración de Catálogos de Partidas
+            </h6>
+          </div>
+        </div>
+        <div class="col-md-6 bg-secondary">
+          <div class="row">
+            <div class="col-md-4">
+            </div>
+
+            <div class="col-md-4 text-left">
+            </div>
+
+            <div class="col-md-4 text-right">
+              <div class="btn-group pt-1">
+                <button type="button" class="btn btn-link text-white" (click)="filtroPartidaActivar()" aria-hidden="true" data-placement="top" title="Filtrar"><span class="fa fa-filter"></span> Filtrar</button>
+                <button type="button" class="btn btn-light btn-sm" (click)="abrirModalPartida()">
+                  <span class="fa fa-plus-square text-right"></span> Nuevo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="container-fluid container-table">
+          <div class="row">
+            <div class="col-md-12">
+              <div clas="container-fluid">
+                <div class="input-group-append" *ngIf="banderaFiltro">
+                  <mat-form-field >
+                    <input matInput [(ngModel)]="valor" (keyup)="filterPartida($event)" placeholder="Filtro">
+                  </mat-form-field>
+                  <button  style="height: 39px;" class="btn btn-primary btn-sm" type="button"  aria-hidden="true" data-placement="top" title="Limpiar" (click)="limpiarFilter()">
+                    <i class="fa fa-eraser"></i>
+                  </button>
+                </div>
+                <table #tableProyecto mat-table [dataSource]="listaPartidaSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+
+                  <ng-container matColumnDef="#">
+                    <th mat-header-cell *matHeaderCellDef class="text-light text-center" >
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="text-center" style="width: 5%;">
+                      <div class="example-button-row">
+                        <a class="btn btn-light btn-sm" aria-label="Editar" (click)="edicionPartida(element)" style="cursor: pointer"
+                           aria-hidden="true" data-placement="top" title="Editar">
+                          <i class="fa fa-pencil" aria-hidden="true"> </i>
+                        </a>
+                      </div>
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="codigo">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 7%;"><h6>Codigo</h6></th>
+                    <td mat-cell *matCellDef="let element" class="text-center widthCustom text-primary hand"
+                        (click)="expandedElement = expandedElement === element ? null : element">
+                      {{element.codigo}}
+                    </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="nombre">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 30%;"><h6>Nombre</h6></th>
+                    <td mat-cell *matCellDef="let element" class="text-left"> {{element.nombre}} </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="ejercicio">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 15%;"><h6>Ejercicio</h6></th>
+                    <td mat-cell *matCellDef="let element" class="text-left"> {{element.ejercicio!= null ? element.ejercicio:''}} </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="expandedDetail">
+                    <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsPartida.length">
+                      <div class="example-element-detail d-block" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                        <ul class="list-group">
+                          <li class="list-group-item text-left">
+                            <b>Partida:</b>
+                            <div class="example-element-description text-left" [innerHTML]="element.formatoSalida">
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+                    </td>
+                  </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="displayedColumnsPartida" class="encabezado"></tr>
+
+                  <tr mat-row *matRowDef="let element; columns: displayedColumnsPartida;"
+                      class="example-element-row"
+                      [class.example-expanded-row]="expandedElement === element">{{element}}
+                  </tr>
+
+                  <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                </table>
+                <mat-paginator [pageSizeOptions]="[10, 20, 30]" showFirstLastButtons></mat-paginator>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-alta-edicion-partida *ngIf="modalPartidaService.modal"  [partidaReceive]="partidaSend"  (partidaSaved)='recibirPartida($event)'></app-alta-edicion-partida>

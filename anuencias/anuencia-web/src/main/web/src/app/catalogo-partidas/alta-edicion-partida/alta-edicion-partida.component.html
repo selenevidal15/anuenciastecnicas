@@ -1,0 +1,57 @@
+<div *ngIf="modalPartidaService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!partida.id">Nueva Partida</h5>
+          <h5 class="modal-title" *ngIf="partida.id">Editar Partida</h5>
+          <button (click)="modalPartidaService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #partidaForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="codigo">Código: <span style="color:darkred"> *</span></label>
+                      <input id="codigo" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="codigo" type="text"
+                             [(ngModel)]="partida.codigo" required="" #codigo="ngModel" (keyup)="textRestriccion($event)">
+                      <span class="text-danger"
+                            [hidden]="codigo.valid || codigo.pristine">Código requerido</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12">
+                    <label for="txtContenido">Descripción:<span style="color:darkred"> *</span></label>
+                    <textarea id="txtContenido" name="txtContenido" type="text" required="" [(ngModel)]="partida.nombre" rows="6"
+                              class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                              placeholder="Capture la partida" #nombre="ngModel"></textarea>
+                    <span class="text-danger"
+                          [hidden]="nombre.valid || nombre.pristine">Descripción requerida</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" *ngIf="!partida.id" (submit)="submitted == true" [disabled] ="!partidaForm.form.valid" class="btn btn-success"
+                    data-loading-text="Registrando...">Guardar
+            </button>
+
+            <button id="btnActualizar"  *ngIf="partida.id" type="submit" (submit)="submitted == true" [disabled] ="!partidaForm.form.valid" class="btn btn-primary"
+                    data-loading-text="Registrando...">Actualizar
+            </button>
+
+            <button class="btn btn-secondary" type="button" (click)="modalPartidaService.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

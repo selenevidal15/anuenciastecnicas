@@ -1,0 +1,182 @@
+<div *ngIf="modalUsuarioFirmanteService.modal" class="abrir-modal">
+    <div class="modal" tabindex="-1" role="dialog" style="display:block; z-index:1010!important;">
+        <div class="modal-dialog modal-xl" style="background-color: white;pointer-events: auto;">
+
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white text-left">
+                    <h5 class="modal-title" *ngIf="usuarioFirmante.id; else emptyId">Editar usuario firmante: {{ usuarioFirmante.usuario }}</h5>
+                    <ng-template #emptyId><h5 class="modal-title">Alta de usuario firmante</h5></ng-template>
+                    <button (click)="modalUsuarioFirmanteService.cerrarModal()" type="button" class="close" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            </div>
+
+            <form #firmanteForm="ngForm" (ngSubmit)="onSubmit()" autocomplete="off">
+
+                <div class="modal-body text-left">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="usuario">Usuario</label>
+                                    <input id="usuario" name="usuario" type="text"
+                                        class="form-control form-control-sm" disabled
+                                        [(ngModel)]="usuarioFirmante.usuario" #usuario="ngModel">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="nombre">Nombre Completo <span style="color: darkred"> *</span></label>
+                                    <input id="nombre" name="nombre" type="text"
+                                        [(ngModel)]="usuarioFirmante.nombre" required #nombre="ngModel"
+                                        class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required">
+                                    <span class="text-danger" [hidden]="nombre.valid || nombre.pristine">Campo requerido</span>
+                                </div>
+                            </div>
+                        </div> -->
+
+
+
+                        <div class="row">
+                            <div class="col-12">
+                                <label for="nombre">Nombre Completo <span style="color: darkred"> *</span></label>
+                                <mat-form-field class="container p-0">
+                                    <input id="nombre" name="nombre" type="text"
+                                        placeholder="Buscar usuario..."
+                                        matInput [formControl]="searchUsuario" [matAutocomplete]="auto"
+                                        [(ngModel)]="usuarioFirmante.nombre"
+                                        class="form-control form-control-sm"
+                                        style="background-color: #f5f5f5;"><!--ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required-->
+                                    <mat-autocomplete #auto="matAutocomplete">
+                                        <mat-option *ngFor="let opcion of usuarios" [value]="opcion.nombreCompleto"
+                                            (onSelectionChange)="elegirUsuario($event, opcion)">
+                                            <strong>{{ opcion.usuario }}</strong> - {{ opcion.nombreCompleto }}
+                                        </mat-option>
+                                    </mat-autocomplete>
+                                    <!-- <span class="text-danger" [hidden]="nombre.valid || nombre.pristine">Campo requerido</span> -->
+                                </mat-form-field>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="selectTitulo">Título <span style="color: darkred"> *</span></label>
+                                    <ng-select id="selectTitulo" name="selectTitulo" class="customSelect form-control-sm"
+                                      [items]="listaTituloFirmante" bindLabel="clave" bindValue="clave"
+                                      [(ngModel)]="usuarioFirmante.tituloUsuario"><!-- claveTitulo -->
+                                      <ng-template ng-option-tmp let-item="item">
+                                        <p style="white-space: inherit" class="text-justify">{{ item.clave }}</p>
+                                      </ng-template>
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="selectFirmaAsignada">Firma Asignada <span style="color: darkred"> *</span></label>
+                                    <ng-select id="selectFirmaAsignada" name="selectFirmaAsignada" class="customSelect form-control-sm"
+                                        [items]="listaTiposFirmantes" bindLabel="formatoSalida" bindValue="id"
+                                        [(ngModel)]="usuarioFirmante.catalogoTipoFirma"><!-- idTipoFirmante -->
+                                        <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                                            <p style="white-space: inherit" class="text-justify">{{ item.formatoSalida }}</p>
+                                        </ng-template>
+                                    </ng-select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="cargoUsuarioFirmante">Cargo <span style="color: darkred"> *</span></label>
+                                    <input id="cargoUsuarioFirmante" name="cargoUsuarioFirmante" type="text"
+                                        [(ngModel)]="usuarioFirmante.cargoUsuarioFirmante" required #cargoUsuarioFirmante="ngModel"
+                                        class="form-control form-control-sm"><!--ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required-->
+                                    <!--<span class="text-danger" [hidden]="cargoUsuarioFirmante.valid || cargoUsuarioFirmante.pristine">Campo requerido</span>-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="archivoCer">Certificado (.cer):<span style="color: darkred"> *</span></label>
+                                    <div class="input-group">
+                                        <div class="custom-file">
+                                            <input #archivoCer id="archivoCer" class="form-control-sm ctrl-file-input"
+                                                type="file" accept=".cer" data-tipo="cer"
+                                                (click)="limpiarArchivo($event)" (change)="seleccionarArchivo($event)"><!--ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required-->
+                                            <label for="archivoCer" class="btn btn-secondary mt-2 hand" [ngClass]="{'btn-success': archivoCerSeleccionado}" aria-hidden="true">
+                                                <i class="fa fa-cloud-upload" title="Subir Archivo" aria-hidden="true" data-placement="top"></i>
+                                            </label>
+                                            <label for="archivoCer" class="form-control hand" style="margin-bottom: 1px;">
+                                                {{ archivoCerSeleccionado ? archivoCerSeleccionado.name : descripcionDocumento }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <!--<span class="text-danger" [hidden]="archivoCer.valid || archivoCer.pristine">Campo requerido</span>-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="archivoKey">Clave privada (.key):<span style="color: darkred"> *</span></label>
+                                    <div class="input-group">
+                                        <div class="custom-file">
+                                            <input #archivoKey id="archivoKey" class="form-control-sm ctrl-file-input"
+                                                type="file" accept=".key" data-tipo="key"
+                                                (click)="limpiarArchivo($event)" (change)="seleccionarArchivo($event)"><!--ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required-->
+                                            <label for="archivoKey" class="btn btn-secondary mt-2 hand" [ngClass]="{'btn-success': archivoKeySeleccionado}" aria-hidden="true">
+                                                <i class="fa fa-cloud-upload" title="Subir Archivo" aria-hidden="true" data-placement="top"></i>
+                                            </label>
+                                            <label for="archivoKey" class="form-control hand" style="margin-bottom: 1px;">
+                                                {{ archivoKeySeleccionado ? archivoKeySeleccionado.name : descripcionDocumento }}
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <!--<span class="text-danger" [hidden]="archivoKey.valid || archivoKey.pristine">Campo requerido</span>-->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-group">
+                                    <label for="contraseniaSat">Contraseña <span style="color: darkred"> *</span></label>
+                                    <input id="contraseniaSat" name="contraseniaSat" type="text"
+                                        [(ngModel)]="usuarioFirmante.contraseniaSat" required #contraseniaSat="ngModel"
+                                        class="form-control form-control-sm"><!--ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required-->
+                                    <!--<span class="text-danger" [hidden]="contraseniaSat.valid || contraseniaSat.pristine">Campor requerido</span>-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="widget-test"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button *ngIf="!usuarioFirmante.id" id="btnRegistrar" type="submit" class="btn btn-success"
+                        (submit)="submitted == true"
+                        data-loading-text="Registrando...">Guardar
+                    </button><!--[disabled] ="!firmanteForm.form.valid"-->
+
+                    <button *ngIf="usuarioFirmante.id" id="btnActualizar" type="submit" class="btn btn-primary"
+                        (submit)="submitted == true"
+                        data-loading-text="Registrando...">Actualizar
+                    </button><!--[disabled] ="!firmanteForm.form.valid"-->
+
+                    <button type="button" class="btn btn-secondary"
+                        (click)="modalUsuarioFirmanteService.cerrarModal()">Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

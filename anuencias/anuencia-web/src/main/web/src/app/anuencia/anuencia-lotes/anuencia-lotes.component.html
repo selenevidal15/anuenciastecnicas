@@ -1,0 +1,468 @@
+
+<div *ngIf="modalLotesService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-lg modal-wide modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white text-left">
+          <h5 class="modal-title" *ngIf="!anuenciaLote.id">Nuevo Lote</h5>
+          <h5 class="modal-title" *ngIf="anuenciaLote.id">Editar Lote</h5>
+          <i class="fa fa-question-circle-o fa-lg" aria-hidden="true"  aria-hidden="true" data-placement="top" title="Ayuda" appTooltip></i>
+        </div>
+
+        <div class="modal-body">
+          <form>
+            <div class="tabpanel">
+              <ul class="nav nav-tabs" role="tablist">
+                <li role="lote" class="active">
+                  <a class="nav-link active" aria-controls="editarLote" data-toggle="tab" role="tab" href="#editarLote">
+                    <span *ngIf="!anuenciaLote.id">Registro</span>
+                    <span *ngIf="anuenciaLote.id">Edición</span>
+                    <i data-placement="top" appTooltip aria-hidden="true" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li role="lote">
+                  <a class="nav-link" arial-control="recurosDocumentos" data-toggle="tab" role="tab" href="#recurosDocumentos" [ngClass]="{'disabled':!anuenciaLote.id,'':anuenciaLote.id}">Documentos</a>
+                </li>
+              </ul>
+              <div class="tab-content py-0 ">
+                <div role="tabpanel" class="tab-pane active text-left" id="editarLote">
+                    <div class="row">
+                        <div class="form-group col-md-12 text-left">
+                            <label for="proyectos">Programa/U.A./Proyecto:</label>
+
+                            <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuencia != null && this.validaService.botonObservable(paramAnuencia) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                               (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_PROYECTO,anuenciaLote.id,anuenciaLote.proyecto.nombre)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip>
+                                <i class="fa fa-sticky-note" aria-hidden="true"></i>
+                            </a>
+                            <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_CVE_PROYECTO,paramAnuencia)"
+                               (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_PROYECTO,anuenciaLote.id,anuenciaLote.proyecto.nombre)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                            </a>
+                            <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_CVE_PROYECTO, anuenciaLote.id,paramAnuencia)"><i class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado"></i>
+                            </a>
+                            <div class="input-group">
+                           <ng-select id="proyecto" class="customSelect" name="proyecto" (change)="onProyectoSelected($event)"
+                                         [items]="listaProyectos" bindLabel="formatoSalida" bindValue="id"
+                                         [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)"
+                                         [(ngModel)]="proyectoId">
+                                 <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                                   <p style="white-space: inherit" class="text-justify">
+                                     <strong>{{item.codigo}}</strong>- {{item.nombre}}
+                                   </p>
+                                 </ng-template>
+                           </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                  <div class="row">
+                    <div class="form-group col-md-12 text-left">
+                      <label for="partidas">Partida:</label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuencia != null && this.validaService.botonObservable(paramAnuencia) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                         (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_PARTIDA,anuenciaLote.id,anuenciaLote.partida.nombre)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip>
+                        <i class="fa fa-sticky-note" aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_CVE_PARTIDA,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_PARTIDA,anuenciaLote.id,anuenciaLote.partida.nombre)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye" aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_CVE_PARTIDA, anuenciaLote.id,paramAnuencia)"><i class="fa fa-check text-success " aria-hidden="true" data-placement="top" title="Solventado"></i>
+                      </a>
+                      <div class="input-group">
+                        <ng-select id="partidas"  name="partidas" class="customSelect"
+                                   [items]="listaPartidas" bindLabel="formatoSalida" bindValue="id" (change)="onpartidaSelected($event)"
+                                   [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)"
+                                   [(ngModel)]="partidaId">
+                          <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                            <p style="white-space: inherit" class="text-justify"> {{item.codigo}} - {{item.nombre}}</p>
+                          </ng-template>
+                        </ng-select>
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row" *ngIf="paramAnuencia != null && this.paramAnuencia.catalogoEntidadesDto.ebsOracle != 'N'">
+                    <div class="form-group col-md-2 text-left">
+                    <label for="articulos">Artículo:<span style="color: darkred"> * (Código en el EBS Oracle)</span></label>
+                    <a class="text-decoration cssObservar pl-1" *ngIf="this.validaService.botonObservable(paramAnuencia) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                       (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_ARTICULO,anuenciaLote.id,anuenciaLote.articulo.nombreArticulo)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                    </a>
+                    <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_CVE_ARTICULO,paramAnuencia)"
+                       (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_ARTICULO,anuenciaLote.id,anuenciaLote.articulo.nombreArticulo)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                    </a>
+                    <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_CVE_ARTICULO, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i>
+                    </a>
+                    <ng-select id="articulos" name="articulos" class="customSelect"
+                          [items]="listaArticulos" bindLabel="codigoArticulo" bindValue="id" (change)="onarticuloSelected($event)"
+                          [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)"
+                          [(ngModel)]="articuloId">
+                    </ng-select>
+                    </div>
+                    <div class="form-group col-md-9 text-left">
+                      <label for="nombre_articulo">Nombre Articulo:</label>
+                      <br>
+                      <span id="nombre_articulo" name="nombre_articulo">{{articuloNombre}}</span>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="form-group col-md-6 text-left">
+                      <label for="categorias">Categoría:<span style="color: darkred"> *</span></label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="this.validaService.botonObservable(paramAnuencia) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                         (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_CAT,anuenciaLote.id,anuenciaLote.categoria.descripcion)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_CVE_CAT,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_CAT,anuenciaLote.id,anuenciaLote.categoria.descripcion)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_CVE_CAT, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i>
+                      </a>
+                      <div class="input-group">
+
+                        <ng-select id="categorias" name="categorias"  [(ngModel)]="categoriaId" class="customSelect"
+                                   [items]="listaCategorias" bindLabel="descripcion" bindValue="id" (change)="onCategoriaSelected($event)"
+                                   [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)">
+
+                          <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                            <p style="white-space: inherit" class="text-justify">
+                              {{item.descripcion}}
+                            </p>
+                          </ng-template>
+                        </ng-select>
+                      </div>
+                    </div>
+
+                    <div class="form-group col-md-6 text-left">
+                      <label for="subCategorias">Subcategoría:<span style="color: darkred"> *</span></label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuencia != null && this.validaService.botonObservable(paramAnuencia) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                         (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_SUBCAT,anuenciaLote.id,anuenciaLote.subCategoria.descripcion)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip>
+                        <i class="fa fa-sticky-note" aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_CVE_SUBCAT,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_SUBCAT,anuenciaLote.id,anuenciaLote.subCategoria.descripcion)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_CVE_SUBCAT, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i>
+                      </a>
+                      <div class="input-group">
+                        <ng-select id="subCategorias" name="subCategorias"  class="customSelect"
+                                   (change)="onSubCategoriaSelected($event)"
+                                   [items]="listaSubCategorias" bindLabel="descripcion" bindValue="id" [(ngModel)]="subCategoriaId"
+                                   [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)">
+
+                          <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                            <p style="white-space: inherit" class="text-justify">
+                              {{item.descripcion}}
+                            </p>
+                          </ng-template>
+                        </ng-select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="form-group col-md-6 text-left" *ngIf="validaComodinCategoria()">
+                      <label for="inputNum">Descripción categoría:</label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuencia != null && this.validaService.botonObservable(this.paramAnuencia)&& permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                         (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_CATEGORIA,anuenciaLote.id,anuenciaLote.descripcionCategoria)"
+                        aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note" aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_DESC_CATEGORIA,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_CATEGORIA,anuenciaLote.id,anuenciaLote.partida.nombre)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_DESC_CATEGORIA, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i></a>
+
+                      <input type="text" class="form-control form-control-sm" name="descCategoriaLote" id="descCategoriaLote" [(ngModel)]="anuenciaLote.descripcionCategoria" placeholder="Descripción de la categoria"
+                        (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_CATEGORIA,anuenciaLote.id,anuenciaLote.descripcionCategoria)"
+                             [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)">
+                    </div>
+
+                    <div class="form-group col-md-6 text-left"  *ngIf="validaComodinSubCategoria()">
+                      <label for="inputCant">Descripción subcategoría:</label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuencia != null && this.validaService.botonObservable(this.paramAnuencia)&& permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                         (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_SUBCATEGORIA,anuenciaLote.id,anuenciaLote.descripcionSubCategoria)"
+                         aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note" aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_DESC_SUBCATEGORIA,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_SUBCATEGORIA,anuenciaLote.id,anuenciaLote.descripcionSubCategoria)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_DESC_SUBCATEGORIA, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i></a>
+                      <input type="text" class="form-control form-control-sm" name="descSubCategoriaLote" id="descSubCategoriaLote" [(ngModel)]="anuenciaLote.descripcionSubCategoria"
+                        (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_SUBCATEGORIA,anuenciaLote.id,anuenciaLote.descripcionSubCategoria)"
+                             [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)"  placeholder="Descripción de la subcategoria">
+                    </div>
+                  </div>
+                  <div class="form-row pt-1">
+                    <div class="form-group col-md-2 text-left">
+                      <label for="inputNum">No lote:<span style="color: darkred"> *</span></label>
+                          <a class="text-decoration cssObservar pl-1" *ngIf="this.validaService.botonObservable(this.paramAnuencia)&& permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                             (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_NUM,anuenciaLote.id,anuenciaLote.numeroLote)"
+                            aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note" aria-hidden="true"></i>
+                          </a>
+                          <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_NUM,paramAnuencia)"
+                             (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_NUM,anuenciaLote.id,anuenciaLote.numeroLote)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                          </a>
+                          <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_NUM, anuenciaLote.id,paramAnuencia)"><i class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Soloventado"></i></a>
+                      <input type="number" class="form-control form-control-sm" name="numLote" id="inputNumeroLote" [(ngModel)]="anuenciaLote.numeroLote" placeholder="No. de lote"
+                        (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_NUM,anuenciaLote.id,anuenciaLote.numeroLote)"
+                        [disabled]="true">
+                    </div>
+
+                    <div class="form-group col-md-2 text-left">
+                      <label for="inputCant">Cantidad:<span style="color: darkred"> *</span></label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="this.validaService.botonObservable(this.paramAnuencia)&& permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                         (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CANT,anuenciaLote.id,anuenciaLote.cantidad)"
+                        aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note" aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_CANT,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CANT,anuenciaLote.id,anuenciaLote.cantidad)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_CANT, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i></a>
+                      <input currencyMask type="text" class="form-control form-control-sm" name="cantLote" id="inputCantidadLote" (keyup)="recalculo($event)" [(ngModel)]="anuenciaLote.cantidad" [ngModel]="anuenciaLote.cantidad | number"
+                        (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CANT,anuenciaLote.id,anuenciaLote.cantidad)"
+                             [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)" placeholder="Cantidad" [options]="{ prefix: '', thousands: ',', precision: 0}">
+
+                     <!-- <input currencyMask id="uno" name="uno" type="text"[(ngModel)]="value" [options]="{ prefix: '', thousands: ',', precision: 0 }"/> -->
+                    </div>
+                    <div class="form-group col-md-2 text-left">
+                      <label for="monto">Unidad de medida:<span style="color: darkred"> *</span></label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuencia != null && this.validaService.botonObservable(paramAnuencia) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                         (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_UNIDAD_MED,anuenciaLote.id,anuenciaLote.unidadMedidaDto.descripcion)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note"
+                                                                                                                                                                                                                                                         aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_CVE_UNIDAD_MED,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_CVE_UNIDAD_MED,anuenciaLote.id,anuenciaLote.unidadMedidaDto.descripcion)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_CVE_UNIDAD_MED, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i>
+                      </a>
+                      <div class="input-group">
+
+                        <ng-select id="unidadMedida" name="unidadMedida" class="customSelect" [(ngModel)]="unidadMedidaId"
+                                   (change)="onUnidadMedidaSelected($event)"
+                                   [items]="listaUnidadesMedida" bindLabel="descripcion" bindValue="id"
+                                   [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)">
+
+                          <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                            <p style="white-space: inherit" class="text-justify">
+                              {{item.descripcion}}
+                            </p>
+                          </ng-template>
+                        </ng-select>
+                      </div>
+                    </div>
+                    <div class="form-group col-md-3 text-left">
+                      <label for="inputPrecioU" data-placement="top" title="Incluye IVA" appTooltip class="hand">Precio con IVA:<span style="color: darkred"> *</span></label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="this.validaService.botonObservable(this.paramAnuencia)&& permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                        (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_PRECIO,anuenciaLote.id,anuenciaLote.precioUnitario)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i
+                          class="fa fa-sticky-note" aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_PRECIO,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_PRECIO,anuenciaLote.id,anuenciaLote.precioUnitario)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_PRECIO, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i>
+                      </a>
+
+                   <!--<input currencyMask id="uno" name="uno" type="text"[(ngModel)]="value" [options]="{ prefix: '', thousands: ',', precision: 0 }"/> mascaraa de prueba de configuracion individual-->
+
+                      <input currencyMask type="text" class="form-control form-control-sm text-right" name="precioULote" id="inputPrecioULote" (keyup)="recalculo($event)" [(ngModel)]="anuenciaLote.precioUnitario"
+                        (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_PRECIO,anuenciaLote.id,anuenciaLote.precioUnitario)"
+                             [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)"  placeholder="Precio unitario">
+                    </div>
+                    <div class="form-group col-md-3 text-left">
+                      <label for="monto">Total:</label>
+                      <input currencyMask type="text" class="form-control form-control-sm text-right" name="monto" id="monto" aria-disabled="true" [(ngModel)]="anuenciaLote.monto" [disabled]="true" placeholder="Monto">
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group text-left col-md-12">
+                      <label for="inputDescAbrev">Descripción Abreviada:<span style="color: darkred"> * (Descripción Abreviada/Descripción de la requisición en el EBS Oracle: * (Mínimo:100 caracteres - Máximo 240 caracteres))</span>
+                        <br><span id="longitud_abrev" style="font-weight: bold">Longitud Actual:</span></label>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuencia != null && this.validaService.botonObservable(this.paramAnuencia)&& permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                        (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_ABREV,anuenciaLote.id,anuenciaLote.descripcionLoteAbrev)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note"
+                          aria-hidden="true"></i>
+                      </a>
+                      <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_DESC_ABREV,paramAnuencia)"
+                         (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_ABREV,anuenciaLote.id,anuenciaLote.descripcionLoteAbrev)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                      </a>
+                      <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_DESC_ABREV, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i></a>
+
+                      <ckeditor name="richTextAbrev" id="richTextAbrev"[(ngModel)]="anuenciaLote.descripcionLoteAbrev" [editor]="Editor" (keypress)="quitarEspacios($event)" (change)="contarDescAbrev($event)" (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC_ABREV,anuenciaLote.id,anuenciaLote.descripcionLoteAbrev)"
+                          #richTextAbrev [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)"></ckeditor>
+                    </div>
+                    </div>
+
+                <div class="form-row">
+                  <div class="form-group text-left col-md-12">
+                    <label for="inputAddress">Descripción:<!--span style="color: darkred"> *</span--></label>
+                    <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuencia != null && this.validaService.botonObservable(this.paramAnuencia)&& permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                      (click)="openObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC,anuenciaLote.id,anuenciaLote.descripcionLote)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip><i class="fa fa-sticky-note"
+                        aria-hidden="true"></i>
+                    </a>
+                    <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion()&& validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_LOT,  anuenciaLote.id, MODULOCONF.ANUENCIA_LOTE_DESC,paramAnuencia)"
+                       (click)="detalleObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC,anuenciaLote.id,anuenciaLote.descripcionLote)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+                    </a>
+                    <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_LOT, MODULOCONF.ANUENCIA_LOTE_DESC, anuenciaLote.id,paramAnuencia)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i></a>
+
+                    <ckeditor name="richText" id="richText"[(ngModel)]="anuenciaLote.descripcionLote" [editor]="Editor" (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_LOT,MODULOCONF.ANUENCIA_LOTE_DESC,anuenciaLote.id,anuenciaLote.descripcionLote)"
+                        #richText [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)" ></ckeditor>
+                              <!-- [disabled]="validaService.campoObservable(paramAnuencia)" ></ckeditor> -->
+                  </div>
+                  </div>
+
+
+
+                  <span class="help-block text-left"><small><strong><em>Nota: Los textos deben escribirse en altibajo</em></strong></small></span>
+                </div>
+
+
+                <div role="tabpanel" class="tab-pane" id="recurosDocumentos">
+                  <div class="form-row">
+                    <div class="container-fluid container-table">
+                      <div clas="container-fluid">
+                        <table #tableDocRecurso mat-table [dataSource]="listaSubCategoriaDocumentos" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+
+                          <ng-container matColumnDef="descripcion">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 25em" class="text-light text-center">
+                              <h6>Descripción</h6>
+                            </th>
+                            <td mat-cell *matCellDef="let element" style="width: 25em" class="text-left">
+                              <a> {{element.descripcionDocumento}} </a>
+                            </td>
+                          </ng-container>
+
+                          <ng-container matColumnDef="rutaArchivo">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 3em" class="text-light text-center">
+                              <h6>Archivo</h6>
+                            </th>
+                            <td mat-cell *matCellDef="let element" style="width: 3em" class="text-right">
+                              <button class="btn btn-link hand" aria-hidden="true"
+                              (click)="openModalUploadLote(element)" data-placement="top" title="Subir Archivo" [disabled]="this.validaService.campoObservable(paramAnuencia)">
+                                <i class="fa fa-cloud-upload  fa-lg" aria-hidden="true"></i>
+                              </button>
+                            </td>
+                          </ng-container>
+
+                          <ng-container matColumnDef="opcional">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 4em" class="text-light text-center">
+                              <h6>Requerido</h6>
+                            </th>
+                            <td mat-cell *matCellDef="let element" style="width: 4em" class="text-center">
+                              <h6><span class="badge badge-pill badge-success" *ngIf="element.opcional">Opcional</span></h6>
+                              <h6><span class="badge badge-pill badge-warning" *ngIf="!element.opcional">Requerido</span></h6>
+                            </td>
+                          </ng-container>
+
+                          <ng-container matColumnDef="nombreArchivo">
+                            <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center">
+                              <h6>Nombre</h6>
+                            </th>
+                            <td mat-cell *matCellDef="let element" class="text-left">
+                              <table class="my-1">
+                              <tr class="d-flex" *ngFor="let documento of element.subCategoriaDocumentoDtos; let i = index">
+                                <td><span class="px-1">{{i+1}}</span></td>
+                                <td>
+                                  <a class="fa fa-sticky-note-o text-danger" aria-hidden="true" data-placement="top" title="Con observación"
+                                     *ngIf="validaService.indicadorConObservaciones(validList, MODULOCONF.ANUENCIA_SUB_CAT_DOC, element.id, paramAnuencia)">
+                                  </a>
+                                  <button type="button" class="btn btn-light btn-sm" aria-label="Editar"  *ngIf="documento.id" (click)="sendDocumentoLote(documento)"
+                                  style="cursor: pointer" aria-hidden="true" data-placement="top" title="Editar">
+                                  <i class="fa fa-pencil" aria-hidden="true"> </i>
+                                </button>
+                                <button type="button" class="btn btn-light btn-sm" aria-label="Eliminar"  *ngIf="documento.id" (click)="eliminarDocumento(documento.id)" [disabled]="this.validaService.campoObservable(paramAnuencia)"
+                                  style="cursor: pointer" aria-hidden="true" data-placement="top" title="Eliminar">
+                                  <i class="fa fa-trash" aria-hidden="true"> </i>
+                                </button>
+                                <a class="btn btn-light btn-sm" style="cursor: pointer" (click)="descargarDocumento(documento.id)" aria-hidden="true" data-placement="down" title="documento.descripcion" appTooltip
+                                   *ngIf="obtenerExtension(documento.descripcion) == '.pdf' && documento.id || obtenerExtension(documento.descripcion) == '.pdx' && documento.id">
+                                  <i class="fa fa-file-pdf-o" aria-hidden="true"  data-placement="top" title="Descargar"> </i></a>
+
+                                  <a class="btn btn-light btn-sm" style="cursor: pointer" (click)="descargarDocumento(documento.id)" aria-hidden="true" data-placement="down" title="documento.descripcion" appTooltip
+                                   *ngIf="obtenerExtension(documento.descripcion) == '.xls' && documento.id">
+                                  <i class="fa-file-excel-o" aria-hidden="true" data-placement="top" title="Descargar"> </i></a>
+
+                                  <a class="btn btn-light btn-sm" style="cursor: pointer" (click)="descargarDocumento(documento.id)" aria-hidden="true" data-placement="down" title="documento.descripcion" appTooltip
+                                   *ngIf="obtenerExtension(documento.descripcion) == '.txt' && documento.id">
+                                  <i class="fa fa-file-text-o" aria-hidden="true" data-placement="top" title="Descargar"> </i></a>
+
+                                  <a class="btn btn-light btn-sm" style="cursor: pointer" (click)="descargarDocumento(documento.id)" aria-hidden="true" data-placement="down" title="documento.descripcion" appTooltip
+                                   *ngIf="obtenerExtension(documento.descripcion) == '.doc' && documento.id || obtenerExtension(documento.descripcion) == '.docx'">
+                                  <i class="fa fa-file-word-o" aria-hidden="true" data-placement="top" title="Descargar"> </i></a>
+
+                                  <a class="btn btn-light btn-sm" style="cursor: pointer" (click)="descargarDocumento(documento.id)" aria-hidden="true" data-placement="down" title="documento.descripcion" appTooltip
+                                  *ngIf="documento.id && obtenerExtension(documento.descripcion) == '.jpg' || obtenerExtension(documento.descripcion) == '.gif' || obtenerExtension(documento.descripcion) == '.png'
+                                  || obtenerExtension(documento.descripcion) == '.jpeg' || obtenerExtension(documento.descripcion) == '.pef'">
+                                  <i class="fa fa-file-image-o" aria-hidden="true" data-placement="top" title="Descargar"> </i></a>
+
+                                  <a class="btn btn-light btn-sm" style="cursor: pointer" (click)="descargarDocumento(documento.id)" aria-hidden="true" data-placement="down" title="documento.descripcion" appTooltip
+                                  *ngIf="documento.id && obtenerExtension(documento.descripcion) == '.pptx' || obtenerExtension(documento.descripcion) == '.pptm' || obtenerExtension(documento.descripcion) == '.ppt'">
+                                  <i class="fa fa-file-powerpoint-o" aria-hidden="true" data-placement="top" title="Descargar"> </i></a>
+
+                                  <a class="btn btn-light btn-sm" style="cursor: pointer" (click)="descargarDocumento(documento.id)" aria-hidden="true" data-placement="down" title="documento.descripcion" appTooltip
+                                  *ngIf="documento.id && obtenerExtension(documento.descripcion) != '.pdf' && obtenerExtension(documento.descripcion) != '.pdx'
+                                  && obtenerExtension(documento.descripcion) != '.xls' && obtenerExtension(documento.descripcion) != '.txt' &&
+                                  obtenerExtension(documento.descripcion) != '.doc' && obtenerExtension(documento.descripcion) != '.docx' &&
+                                  documento.id && obtenerExtension(documento.descripcion) != '.jpg' && obtenerExtension(documento.descripcion) != '.gif' && obtenerExtension(documento.descripcion) != '.png'
+                                  && obtenerExtension(documento.descripcion) != '.jpeg' && obtenerExtension(documento.descripcion) != '.pef' &&
+                                  documento.id && obtenerExtension(documento.descripcion) != '.pptx' && obtenerExtension(documento.descripcion) != '.pptm' && obtenerExtension(documento.descripcion) != '.ppt'
+
+                                  ">
+                                  <i class="fa fa-file" aria-hidden="true" data-placement="top" title="Descargar"> </i></a>
+                              </td>
+                              <td>{{documento.fecha | date: 'dd/MM/yyyy' | lowercase}}</td>
+                              <td class="flex-grow-1">{{documento.nombre}}</td>
+							  <td class="flex-qrow-1">{{documento.hashDocumento}}</td>
+                              </tr>
+                              </table>
+                            </td>
+                          </ng-container>
+                          <tr mat-header-row *matHeaderRowDef="displayedColumnsRecursoDocumento" class="encabezado"></tr>
+                          <tr mat-row *matRowDef="let element; columns: displayedColumnsRecursoDocumento;"></tr>
+                          <!-- <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr> -->
+                        </table>
+                        <mat-paginator [pageSizeOptions]="[5, 10]" showFirstLastButtons></mat-paginator>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+          <!--/div-->
+          <!--/div-->
+        </div>
+        <div class="modal-footer">
+          <button type="button" (click)="guardar()" *ngIf="!anuenciaLote.id" class="btn btn-success">Guardar</button>
+          <button type="button" (click)="actualizar()" class="btn btn-primary" *ngIf="(anuenciaLote.id && validaService.botonNoObservable(paramAnuencia)) || (anuenciaLote.id && this.permisoService.getPermission('CAPTURA', 'EDITAR_DATOS_GENERALES')) || (anuenciaLote.id && this.permisoService.getPermission('CAPTURA', 'MODIFICAR_PREVALIDADA'))"
+            [disabled]="this.validaService.campoConPrivilegios(paramAnuencia)">Actualizar</button>
+          <button type="button" (click)="cerrarModalLote()" class="btn btn-secondary">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-observaciones *ngIf="modalObservacion.modal" [paramObservacion]="paramObservacionSend" (refreshObservacion)='refreshObservaciones($event)'></app-observaciones>
+<app-upload-file-lote *ngIf="modalUploadLote.modal" [paqueteReceiveLote]="paqueteDocumentoParamLote" [requiereProveedor]="banderaProveedor" [paramAnuenciaLoteUpl]="paramAnuenciaLoteSend" [paramAnuenciaUpl]="paramAnuencia" (fileLoadedLote)='recibirFileLote($event)'></app-upload-file-lote>
+<div class="modal abrir-modal" tabindex="-1" role="dialog" style="display:block;" id="detalleObserv"  aria-hidden="true">
+  <div class="modal-dialog modal-wide-sololectura" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white text-left">
+        <h5 class="modal-title">Observacion a solventar</h5>
+        <button  type="button" class="close" aria-label="Close">
+          <span aria-hidden="true" (click)="cerrarModal()">&times;</span>
+        </button>
+      </div>
+      <form>
+        <div class="modal-body text-left">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                  <textarea id="txtDatoInicial" name="txtDatoInicial" type="text" required=""  rows="8" disabled
+                            class="form-control form-control-sm" [(ngModel)]="observacionDetalle.observacion"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="container pt-4">
+  <div class="card">
+    <div class="card-body">
+      <div class="row pt-4">
+        <div class="col-md-8">
+        <strong><h1 class="display-4">Anuencias</h1></strong>
+          <hr class="my-4">
+          <strong><p>Secretaría de Administración e Innovación Gubernamental</p></strong>
+          <div class="col-sm text-center" *ngIf="periodoAdministracion != undefined">
+            <img src="{{rutaImagen}}/periodoAdministracion/visualizar/img/{{periodoAdministracion.nombreImagenLogin}}" alt="" class="rounded imagenCustomizada">
+          </div>
+
+          <div class="col-sm text-justify" *ngIf="periodoAdministracion != undefined">
+           "Acuerdo por el que se establecen las directrices temporales para la solicitud y emisión de los dictámenes de anuencia técnica a los que se refieren los Estándares Técnicos Mínimos de Bienes Informáticos, Redes y Conectividad para el Gobierno del Estado de Tabasco y el artículo 25,  fracción VI del Reglamento Interior de la Secretaría de Administración e Innovación Gubernamental."
+           <p><a href="https://tabasco.gob.mx/PeriodicoOficial/descargar/1537" target="_blank">Ver Acuerdo</a></p>
+         </div>
+
+         <p class="text-left"><a href="{{rutaImagen}}/periodoAdministracion/visualizar/img/Manual_de_Usuario_Anuencias.pdf" target="_blank">Manual del Solicitante</a></p>
+
+          <p class="text-left">Versión: {{version}}</p>
+        </div>
+        <div class="col-md-4">
+          <div class="card">
+            <div class="card-header">
+              <h2>Acceso</h2>
+            </div>
+            <div class="card-body">
+              <form #loginForm="ngForm" (ngSubmit)="onSumit()">
+                <div class="form-group text-left">
+                  <label for="username">Usuario:</label>
+                  <input type="text" id="username" name="username" required="" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" [(ngModel)]="objLogin.username" #username="ngModel"/>
+
+                  <span class="text-danger" [hidden]="username.valid || username.pristine">Campo requerido</span>
+                </div>
+                <div class="form-group text-left">
+                  <label for="password">Contraseña:</label>
+                  <input type="password" id="password" name="password" required="" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" [(ngModel)]="objLogin.password" #password="ngModel"/>
+
+                  <span class="text-danger" [hidden]="password.valid || password.pristine">Campo requerido</span>
+                </div>
+                <div class="form-group">
+                  <button type="submit" (submit)="submitted == true" [disabled] ="!loginForm.form.valid || loading" class="btn btn-primary">
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                    Iniciar sesión
+                  </button>
+                </div>
+              </form>
+              <div class="alert alert-danger" role="alert" *ngIf="loginError">
+                <span>{{errorMessage}}</span>
+              </div>                   
+              <a href="javascript:void(0);" (click)="recuperarContrasenia()" role="button"><span>¿Olvidaste tu contraseña?</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

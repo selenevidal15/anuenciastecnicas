@@ -1,0 +1,69 @@
+<div *ngIf="modalAdminNotificacionService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!notificacion.id">Nueva Notificación</h5>
+          <h5 class="modal-title" *ngIf="notificacion.id">Editar Notificación</h5>
+          <button (click)="modalAdminNotificacionService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <form #notificacionForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="date">Fecha Inicio:  <span style="color:darkred"> *</span></label>
+                        <input id="date" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="txtFechaInicio" type="date"
+                               [(ngModel)]="notificacion.fechaInicio" required="" #fechaInicio="ngModel">
+                        <span class="text-danger"
+                              [hidden]="fechaInicio.valid || fechaInicio.pristine">Fecha Inicio requerido</span>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="date">Fecha Fin:  <span style="color:darkred"> *</span></label>
+                        <input id="date" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="txtFechaFin" type="date"
+                               [(ngModel)]="notificacion.fechaFin" required="" #fechaFin="ngModel">
+                        <span class="text-danger"
+                              [hidden]="fechaFin.valid || fechaFin.pristine">Fecha Fin requerido</span>
+                      </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12">
+                    <label for="txtNotificacionAbreviada">Notificación Abreviada:<span style="color:darkred"> *</span></label>
+                    <textarea id="txtNotificacionAbreviada" name="txtNotificacionAbreviada" type="text" required="" [(ngModel)]="notificacion.notificacionAbreviada" rows="3"
+                              class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                              placeholder="Capture la notificación" #notificacionAbreviada="ngModel"></textarea>
+                    <span class="text-danger"
+                          [hidden]="notificacionAbreviada.valid || notificacionAbreviada.pristine">Contenido requerido</span>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-12">
+                    <label for="txtNotificacion">Notificación:<span style="color:darkred"> *</span></label>
+                    <textarea id="txtNotificacion" name="txtNotificacion" type="text" required="" [(ngModel)]="notificacion.notificacion" rows="6"
+                              class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                              placeholder="Capture la notificacion" #notificacion="ngModel"></textarea>
+                    <span class="text-danger"
+                          [hidden]="notificacion.valid || notificacion.pristine">Contenido requerido</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

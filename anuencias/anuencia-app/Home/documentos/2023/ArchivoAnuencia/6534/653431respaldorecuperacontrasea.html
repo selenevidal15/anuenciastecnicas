@@ -1,0 +1,72 @@
+<div class="container pt-3">
+  <div class="card border-default">
+
+    <div class="col-sm text-center" *ngIf="periodoAdministracion != undefined" style="height: 200px;">
+      <img src="{{rutaImagen}}/periodoAdministracion/visualizar/img/{{periodoAdministracion.nombreImagenLogin}}" alt=""
+      class="rounded imagenCustomizada" style="height: 100%;">
+    </div>
+
+    <div class="row alineacionRow text-white">
+      <div class="col-md-12 p-2 bg-secondary">
+        <div class="col-md-12">
+          <h4 class="encabezado-pagina">ANUENCIAS</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="row pt-4">
+      <div class="col-md-4"></div>
+      <div class="col-md-4 d-flex align-items-stretch">
+
+        <div class="card" id="pass1">
+          <div class="card-header">
+            <h4>¿Olvidaste tu contraseña? - Paso 1</h4>
+          </div>
+          <div class="card-body">
+            <form #loginForm="ngForm" (ngSubmit)="onSumit()">
+              <div class="form-group text-left">
+                <label for="username">Correo Electrónico:</label>
+                <input type="text" id="idUsername" name="txtUsername" required=""
+                class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                [(ngModel)]="username" #username="ngModel"/>
+                <span class="text-danger" [hidden]="username.valid || username.pristine">Campo requerido</span>
+              </div>
+              <div class="form-group">
+                <button type="submit" (submit)="submitted == true" [disabled] ="!loginForm.form.valid" class="btn btn-primary">
+                  <span *ngIf="loading" class="spinner-border spinner-border-sm mr-1"></span>
+                  Aceptar
+                </button>
+              </div>
+            </form>
+            <div class="alert alert-danger" role="alert" *ngIf="loginError">
+              <span>{{errorMessage}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="pass2">
+          <div class="card-header">
+            <h4>¿Olvidaste tu contraseña? - Paso 2</h4>
+          </div>
+          <div class="card-body">
+            <div class="form-group text-left">
+              <div>Verificación de la cuenta de correo electrónico</div>
+              <div>Se ha enviado un código de verificación a su cuenta de correo electrónico {{username}}.Ingrese el código para continuar con su registro.</div>
+              <div class="form-group col-lg-6 col-md-12">
+				        <label class="form-label font-field-required" for="codigoVerificacion">Código de verificación <span class="asterisk-required"></span></label>
+				        <input class="form-control field-form-required input-number" id="idcodigoVerificacion" name="txtcodigoVerificacion"
+                data-codigostatus="codigoVerificacionStatus" value="" [(ngModel)]="codigoVerificacion" >
+				        <span id="codigoVerificacionStatus" class="status-validator"></span>
+				      </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-md-4"></div>
+    </div>
+    <div class="row pt-4">
+    </div>
+
+  </div>
+</div>

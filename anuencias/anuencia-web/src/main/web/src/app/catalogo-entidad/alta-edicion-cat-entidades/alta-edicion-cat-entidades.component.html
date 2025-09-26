@@ -1,0 +1,126 @@
+<div *ngIf="modalCatalogoEntidades.modal" class="abrir-modal">
+    <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+      <div class="modal-dialog modal-lg modal-wide">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white text-left">
+            <h5 class="modal-title" *ngIf="!entidad.id">Nueva Entidad</h5>
+            <h5 class="modal-title" *ngIf="entidad.id">Editar Entidad</h5>
+            <button (click)="modalCatalogoEntidades.cerrarModal()" type="button" class="close" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <!-- Inicia Form Areas Administrativas -->
+          <form #entidadForm="ngForm" ngSubmit="onSubmit()">
+            <div class="modal-body text-left">
+              <div class="form-row">
+
+                <div class="col-md-3">
+                  <label for="codigo">Código: *</label>
+                  <input type="text" [(ngModel)]="entidad.codigo"
+                         class="form-control ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                         [disabled]="entidad.id" id="codigo" name="codigo" placeholder="" (keyup)="textRestriccion($event)">
+                </div>
+
+                <div class="col-md-9">
+                  <label for="formatoSalida">Nombre: *</label>
+                  <input type="text" [(ngModel)]="entidad.formatoSalida" class="form-control"
+                         id="formatoSalida" name="formatoSalida" placeholder="">
+                </div>
+
+                <!-- Lista de Tipos de Entidad -->
+                <div class="col-md-3">
+                  <label for="selectTipoEntidad">Tipo Entidad: *</label>
+                  <ng-select id="selectTipoEntidad" class="customSelect" name="selectTipoEntidad"
+                             [items]="listaTiposEntidad" bindLabel="descripcionTipoEntidad" bindValue="id"
+                             (change)="onTipoEntidadSelected()"
+                             [(ngModel)]="idTipoEntidad">
+                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                      <p style="white-space: inherit" class="text-justify">
+                        {{item.descripcionTipoEntidad}}
+                      </p>
+                    </ng-template>
+                  </ng-select>
+                </div>
+
+                <div class="col-md-9">
+                  <label for="rfc">RFC: *</label>
+                  <input type="text" [(ngModel)]="entidad.rfc" class="form-control"
+                         id="rfc" name="rfc" placeholder="">
+                </div>
+
+                <div class="col-md-12">
+                  <label for="descripcion">Descripción: *</label>
+                  <textarea name="descripcion" rows="3" cols="80" id="descripcion"
+                            [(ngModel)]="entidad.descripcion" name="descripcion"
+                            class="form-control" style="resize:none;">
+                  </textarea>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-2 text-left">
+                  <h6 class="text-left">Leyenda Anual *</h6>
+
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="requiereLeyendsaAnualTrue" name="requiereLeyendaAnualOptions" [(ngModel)]="entidad.leyendaAnual" [value]="true">
+                  <label class="form-check-label" for="requiereLeyendaTrue">Sí</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="radio" id="requiereLeyendaFalse" name="requiereLeyendaOptions" [(ngModel)]="entidad.leyendaAnual" [value]="false">
+                  <label class="form-check-label" for="requiereLeyendaFalse">No</label>
+                </div>
+                </div>
+                <div class="col-md 10 text-center">
+                <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == true" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == false" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                <div>
+                <label class="btn btn-secondary btn-sm mt-0 hand"  for="nuevaImagen" aria-hidden="true"  [ngClass]="{'btn-success': (catalogoImagen != null && catalogoImagen.id)}">
+                  <i *ngIf="catalogoImagen == null" class="fa fa-cloud-upload" (click) = "abrirModalCatImagen()" aria-hidden="true" data-placement="top" title="Buscar Imagen">Nueva Imagen</i>
+                  <i *ngIf="catalogoImagen != null && catalogoImagen.id" class="fa fa-cloud-upload" (click)="editarImagen(catalogoImagen)" aria-hidden="true" data-placement="top" title="Buscar Imagen">Editar</i>
+                </label>
+                <!-- <label *ngIf="imgURL != null" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': archivoSeleccionado || catalogoImagenes.id}">
+                  <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagenTemporal()"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                </label> -->
+                <label *ngIf="catalogoImagen != null && catalogoImagen.id" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': catalogoImagen.id}">
+                  <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagen(entidad)"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                </label>
+                </div>
+              </div>
+              </div>
+                <!--div class="row">
+                  <div class="col-md-2 text-left">
+                      <h6 class="text-left">Incluye Artículos *</h6>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="requiereArticuloTrue" name="requiereArticuloOptions" [(ngModel)]="entidad.ebsOracle" [value]="true">
+                        <label class="form-check-label" for="requiereArticuloTrue">Sí</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="requiereArticuloFalse" name="requiereArticuloOptions" [(ngModel)]="entidad.ebsOracle" [value]="false">
+                        <label class="form-check-label" for="requiereArticuloFalse">No</label>
+                      </div>
+                  </div>
+                </div-->
+            </div>
+
+            <div class="modal-footer">
+              <button id="btnRegistrar" type="submit" class="btn btn-success"
+                      data-loading-text="Registrando..." *ngIf="!entidad.id"
+                      (click)="guardar()">Guardar
+              </button>
+
+              <button id="btnActualizar" type="submit" class="btn btn-primary"
+                      data-loading-text="Actualizando..."
+                      *ngIf="entidad.id"
+                      (click)="actualizar()">Actualizar
+              </button>
+              <button class="btn btn-secondary" type="button"
+                      (click)="modalCatalogoEntidades.cerrarModal()">Cancelar</button>
+            </div>
+          </form>
+          <!-- Termina Form Areas Administrativas -->
+
+        </div>
+      </div>
+    </div>
+</div>
+<app-alta-edicion-catalogo-imagen *ngIf="modalCatalogoImagen.modal"  [catalogoImagenesReceive]="catImagenesSend"  [moduloReceive]="moduloSend"  (catalogoImagenesDelete)='deleteCatImagenes($event)' (catalogoImagenesSaved)='recibirCatImagenes($event)'></app-alta-edicion-catalogo-imagen>

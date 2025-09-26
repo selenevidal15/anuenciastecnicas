@@ -1,0 +1,23 @@
+/*
+.body{
+  background-color: #b38e5d;
+}
+
+/* .container {
+	background:#b38e5d;
+  border-radius: 5px;
+   box-shadow: 0 1.5px 0 0 rgba(0,0,0,0.1);
+  width:auto;
+  height: 100 %;
+   display: flex;
+
+} */
+
+
+ .imagenCustomizada{
+width: 504px; height: 292px;
+}
+
+.fixed {
+  height: 35em !important;
+}

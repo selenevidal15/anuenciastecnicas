@@ -1,0 +1,238 @@
+<div *ngIf="modalPlantillaSolicitudService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!plantillaSolicitud.id">Nueva Plantilla</h5>
+          <h5 class="modal-title" *ngIf="plantillaSolicitud.id">Editar Plantilla </h5>
+          <button (click)="modalPlantillaSolicitudService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #plantillaForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <ul class="nav nav-tabs card-header-tabs">
+                <li class="nav-item" [ngClass]="{'disabled':!plantillaSolicitud.id,'':plantillaSolicitud.id}">
+                  <a class="nav-link active" aria-controls="datos" data-toggle="tab" role="tab" href="#datos">Datos
+                  </a>
+                </li>
+                <li class="nav-item" [ngClass]="{'disabled':!plantillaSolicitud.id,'':plantillaSolicitud.id}">
+                  <a class="nav-link" aria-controls="conCopia" data-toggle="tab" role="tab" href="#conCopia"
+                     [ngClass]="{'disabled':!plantillaSolicitud.id,'':plantillaSolicitud.id}">C.c.p.
+                  </a>
+                </li>
+                <li class="nav-item" (click)="habilitarVistaPrevia()" [ngClass]="{'disabled':!plantillaSolicitud.id,'':plantillaSolicitud.id}">
+                  <a class="nav-link" aria-controls="vistaPrevia" data-toggle="tab" role="tab" href="#vistaPrevia" [ngClass]="{'disabled':!plantillaSolicitud.id,'':plantillaSolicitud.id}">Vista Previa</a>
+                </li>
+              </ul>
+              <div class="tab-content py-4">
+                <div role="tabpanel" class="tab-pane active" id="datos">
+                  <div class="container-fluid">
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="tipoAnuencia">Tipo Reporte: <span style="color:darkred"> *</span></label>
+                          <select class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" id="tipoAnuencia"  name="tipoAnuencia" [disabled]="plantillaSolicitud.id"
+                                  [(ngModel)]="plantillaSolicitud.tipo" #tipo="ngModel" required="">
+
+                            <option *ngFor="let tipo of listaTipo"
+                                    [ngValue]="tipo"> {{tipo}}
+                            </option>
+                          </select>
+                          <span class="text-danger"
+                                [hidden]="tipo.valid || tipo.pristine">El tipo es requerido</span>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="txtContenido">Fecha Inicio Vigencia:  <span style="color:darkred"> *</span></label>
+                          <input id="date" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="txtFecha" type="date"
+                                 [(ngModel)]="plantillaSolicitud.fechaInicioVigencia" required="" #fechaInicioVigencia="ngModel">
+                          <span class="text-danger"
+                                [hidden]="fechaInicioVigencia.valid || fechaInicioVigencia.pristine">Fecha Inicio Vigencia requerido</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="form-group col-md-6">
+                        <label for="usuarioSelect">Usuario Destinario:: *</label>
+                        <ng-select id="usuarioSelect" class="customSelect" name="usuarioSelect"
+                                   class="ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                                   (change)="onUsuarioSelectedUsuarioDestinario($event)"
+                                   [items]="usuarios" bindLabel="nombreCompleto" bindValue="id"  required="" #nombreCompleto="ngModel"
+                                   [(ngModel)]="usuarioDestinatarioId">
+                          <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                            <p style="white-space: inherit" class="text-justify">
+                              {{item.tituloAbreviado}} {{item.nombreCompleto}}
+                            </p>
+                          </ng-template>
+                        </ng-select>
+                        <span class="text-danger"
+                              [hidden]="nombreCompleto.valid || nombreCompleto.pristine">Campo requerido</span>
+                      </div>
+
+                      <div class="form-group col-md-6">
+                        <label for="usuarioSelect">Usuario Destinario: Atencion: *</label>
+                        <ng-select id="usuarioSelectAtencion" class="customSelect" name="usuarioSelectAtencion"
+                                   class="ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                                   (change)="onUsuarioSelectedUsuarioDestinarioAtencion($event)"
+                                   [items]="usuarios" bindLabel="nombreCompleto" bindValue="id"  required="" #tituloAbreviado="ngModel"
+                                   [(ngModel)]="usuarioDestinatarioAtencioId">
+                          <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                            <p style="white-space: inherit" class="text-justify">
+                              {{item.tituloAbreviado}} {{item.nombreCompleto}}
+                            </p>
+                          </ng-template>
+                        </ng-select>
+                        <span class="text-danger"
+                              [hidden]="nombreCompleto.valid || nombreCompleto.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <label for="txtContenido">Cuerpo Plantilla:<span style="color:darkred"> *</span></label>
+                        <textarea id="txtContenido" name="txtContenido" type="text" required="" [(ngModel)]="plantillaSolicitud.cuerpoPlantilla" rows="6"
+                                  class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                                  placeholder="Capture el contenido de la plantilla" #contenidoPlantilla="ngModel"></textarea>
+                        <span class="text-danger"
+                              [hidden]="contenidoPlantilla.valid || contenidoPlantilla.pristine">Contenido requerido</span>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-12">
+                        <label for="txtContenido">Leyenda:<span style="color:darkred"> *</span></label>
+                        <input id="txtleyenda" name="txtleyenda" type="text" required="" [(ngModel)]="plantillaSolicitud.leyenda"
+                                  class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" #leyenda="ngModel">
+                        <span class="text-danger"
+                              [hidden]="leyenda.valid || leyenda.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="conCopia">
+                  <div class="row text-right">
+                    <div class="col-md-12">
+                      <button type="button" class="btn btn-link btn-sm" (click)="verModalConCopia(null)" name="editarCCP">
+                              <span class="fa fa-plus">
+                              </span> Nuevo</button>
+                    </div>
+                  </div>
+
+                  <div class="container-fluid container-table">
+                    <table class="table table-bordered table-condensed table-sm mb-1">
+                      <thead class="bg-secondary text-white">
+                      <tr class="row row-table">
+                        <!--<th class="col-sm-1 text-center">Orden</th>-->
+                        <th class="col-sm-1 text-center">Título</th>
+                        <th class="col-sm-4 text-center">Nombre</th>
+                        <th class="col-sm-5 text-center">Cargo</th>
+                        <th class="col-sm-2 text-center">Opciones</th>
+                      </tr>
+                      </thead>
+                      <tbody class="scrollCCP">
+                      <tr *ngFor="let item of conCopiasLista" class="row row-table">
+                      <!--  <td class="col-sm-1 text-center">{{item.orden}}</td>-->
+                        <td class="col-sm-1">{{item.titulo}}</td>
+                        <td class="col-sm-4 text-left">{{item.nombreCompleto}}</td>
+                        <td class="col-sm-5">{{item.cargo}}</td>
+                        <td class="col-sm-2 text-center align-middle">
+
+                          <a class="btn btn-light btn-sm" aria-label="Editar" (click)="verModalConCopia(item)" style="cursor: pointer"
+                             aria-hidden="true" data-placement="top" title="Editar">
+                            <i class="fa fa-pencil text-success" aria-hidden="true">
+
+                            </i>
+                          </a>
+                          <a class="btn btn-light btn-sm" (click)="eliminarConCopia(item)" style="cursor: pointer">
+                            <i class="fa fa-trash text-danger"
+                               aria-hidden="true" data-placement="top" title="Eliminar">
+                            </i>
+                          </a>
+                        </td>
+                      </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="vistaPrevia">
+                  <div class="container-fluid" *ngIf="habilitarVista && this.pdfViewer != null">
+                    <iframe class="e2e-iframe-untrusted-src" width="100%" height="450" [src]="this.pdfViewer"></iframe>
+                  </div>
+                  <div class="container-fluid" *ngIf="habilitarVista && this.pdfViewer == null">
+                    <div class="alert-success">Sin datos que visualizar</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" *ngIf="!plantillaSolicitud.id" (submit)="submitted == true" [disabled] ="!plantillaForm.form.valid" class="btn btn-success"
+                    data-loading-text="Registrando...">Guardar
+            </button>
+
+            <button id="btnActualizar"  *ngIf="plantillaSolicitud.id" type="submit" (submit)="submitted == true" [disabled] ="!plantillaForm.form.valid" class="btn btn-primary"
+                    data-loading-text="Registrando...">Actualizar
+            </button>
+
+            <button class="btn btn-secondary" type="button" (click)="modalPlantillaSolicitudService.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" tabindex="-1" role="dialog" style="display:block;" *ngIf="modalAltaEdicionConCopia" class="abrir-modal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-secondary text-white text-left">
+        <h5 class="modal-title" *ngIf="!conCopiaActual.id">Alta</h5>
+        <h5 class="modal-title" *ngIf="conCopiaActual.id">Editar</h5>
+        <button (click)="ocultarModalConCopia()" type="button" class="close" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form #conCopiaForm="ngForm" (ngSubmit)="onSumitConCopia()">
+          <div class="row">
+            <div class="col-md-4 text-left">
+              <label for="titulo" class="mb-0">Titulo:</label>
+              <input type="text"   class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="titulo" id="titulo"
+                     [(ngModel)]="conCopiaActual.titulo" placeholder="Titulo" required="" #titulo="ngModel" (keyup)="textRestriccion($event)">
+              <span class="text-danger" [hidden]="titulo.valid || titulo.pristine">
+                    Campo requerido
+                  </span>
+            </div>
+            <div class="col-md-8 text-left">
+              <label for="nombre" class="mb-0">Nombre:</label>
+              <input type="text"   class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="nombre" id="nombre"
+                     [(ngModel)]="conCopiaActual.nombreCompleto" placeholder="Nombre completo" required="" #nombreCompleto="ngModel">
+              <span class="text-danger" [hidden]="nombreCompleto.valid || nombreCompleto.validator">
+                    Campo requerido
+                  </span>
+            </div>
+          </div>
+          <div class="row pt-2">
+            <div class="col-md-12 text-left">
+              <label for="cargo" class="mb-0">Cargo:</label>
+              <input type="text"   class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="cargo" id="cargo"
+                     [(ngModel)]="conCopiaActual.cargo" placeholder="Cargo de la persona" required="" #cargo="ngModel">
+              <span class="text-danger" [hidden]="cargo.valid || cargo.pristine">
+                    Campo requerido
+                  </span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success" data-loading-text="Registrando..." (submit)="submittedConCopia == true"  *ngIf="!conCopiaActual.id" [disabled] ="!conCopiaForm.form.valid">Guardar</button>
+            <button type="submit" class="btn btn-primary"data-loading-text="Actualizando..." *ngIf="conCopiaActual.id" (submit)="submittedConCopia == true" [disabled] ="!conCopiaForm.form.valid" >Actualizar</button>
+            <button type="button" class="btn btn-secondary" (click)="ocultarModalConCopia()" data-dismiss="modal">Cerrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

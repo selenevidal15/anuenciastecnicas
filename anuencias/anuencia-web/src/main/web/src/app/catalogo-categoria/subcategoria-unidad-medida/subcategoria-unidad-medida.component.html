@@ -1,0 +1,105 @@
+<div *ngIf="modalUnidadSubcategoriaService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title">SubCategoria: {{this.subCategoriaReceive.descripcion}} - Asociar unidad de medida</h5>
+          <button (click)="modalUnidadSubcategoriaService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #proyectoForm="ngForm">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <div class="container-fluid container-table">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div clas="container-fluid">
+                      <div class="row">
+
+                        <div class="form-group col-md-10">
+                          <label for="partidaSelect">Unidad Medida: *</label>
+                          <ng-select id="unidadSelect" class="customSelect" name="unidadSelect"
+                                     class="ng-pristine"
+                                     [items]="listaUnidad" bindLabel="formatoSalida" bindValue="id"
+                                     [(ngModel)]="idUnidad">
+                            <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                              <p style="white-space: inherit" class="text-justify">
+                                <strong>{{item.codigo}}</strong>- {{item.descripcion}}
+                              </p>
+                            </ng-template>
+                          </ng-select>
+                        </div>
+                        <div class="form-group col-md-2 p-4 mb-2">
+                          <button class="btn btn-success" type="button" style="margin-bottom: -25px;" (click)="guardar()">Guardar</button>
+                        </div>
+                      </div>
+                      <table #tablecCategoriaPartida mat-table [dataSource]="listaSubCategoriaUnidadSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+
+                        <ng-container matColumnDef="#">
+                          <th mat-header-cell *matHeaderCellDef class="text-light text-center" style="width: 6em"> <h6>Menú</h6> </th>
+                          <td mat-cell *matCellDef="let element; let i = index" style="width: 5em">
+
+                              <a class="btn btn-light btn-sm" aria-label="ActivarDesactivar" style="cursor: pointer"
+                               (click)="cambiarEstadoSubcategoriaUnidad(element)"
+                               aria-hidden="true" data-placement="top" title="Activar/Desactivar">
+                                <i *ngIf="element.activo" class="fa fa-check text-success" aria-hidden="true"></i>
+                                <i *ngIf="!element.activo"  class="fa fa-ban text-danger" aria-hidden="true"></i>
+                              </a>
+                              <a class="btn btn-light btn-sm" aria-controls="eliminar" (click)="eliminarUnidadSubcategoria(element)">
+                                <i class="fa fa-trash" aria-hidden="true" data-placement="top" title="Clic para eliminar la unidad." appTooltip aria-hidden="true">
+                                </i>
+                              </a>
+                          </td>
+                        </ng-container>
+                        <ng-container matColumnDef="codigo">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Código</h6></th>
+                          <td mat-cell *matCellDef="let element" class="text-center"> {{element.unidadMedidaDto != null ? element.unidadMedidaDto.codigo:''}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="partida">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Unidad Medida</h6></th>
+                          <td mat-cell *matCellDef="let element" class="text-left"> {{element.unidadMedidaDto != null ? element.unidadMedidaDto.descripcion:''}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="codigoEbs">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Código Ebs</h6></th>
+                          <td mat-cell *matCellDef="let element" class="text-center"> {{element.unidadMedidaDto != null ? element.unidadMedidaDto.codigoEbs:''}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="expandedDetail">
+                          <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsSubCategoriaUnidad.length">
+                            <div class="example-element-detail d-block" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                              <ul class="list-group">
+                                <li class="list-group-item text-left">
+                                  <b>Unidad Medida:</b>
+                                  <div class="example-element-description text-left">
+                                    {{element.unidadMedidaDto != null ? element.unidadMedidaDto.descripcion:''}}
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
+                          </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumnsSubCategoriaUnidad" class="encabezado"></tr>
+
+                        <tr mat-row *matRowDef="let element; columns: displayedColumnsSubCategoriaUnidad;"
+                            class="example-element-row"
+                            [class.example-expanded-row]="expandedElement === element">{{element}}
+                        </tr>
+
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                      </table>
+                      <mat-paginator [pageSizeOptions]="[10, 15, 20]" showFirstLastButtons></mat-paginator>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" (click)="modalUnidadSubcategoriaService.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

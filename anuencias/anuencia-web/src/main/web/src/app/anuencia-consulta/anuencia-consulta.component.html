@@ -1,0 +1,114 @@
+<router-outlet></router-outlet>
+<div class="container-fluid pt-3">
+  <div class="card border-default">
+    <div class="row alineacionRow text-white">
+      <div class="col-md-12 p-2 bg-secondary">
+        <div class="col-md-12 text-left">
+          <h6 class="">
+            Consulta de Dictamen de Anuencia Técnica
+          </h6>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4 d-flex align-items-stretch">
+
+
+          <div class="card border-dark mb-3" style="max-width: 50rem;">
+            <div class="card-body text-dark">
+              <div class="row">
+                <div class="input-group col-md-12">
+                  <label for="txtnumeroAnuenciaBuscar">No. Anuencia Técnica: &nbsp;</label>
+                  <input type="text" name="txtnumeroAnuenciaBuscar"  id="txtnumeroAnuenciaBuscar" class="form-control form-control-sm"
+                  [(ngModel)]="numeroAnuencia" >
+                </div>
+              </div>
+              <br>
+
+              <div class="row">
+                <div class="input-group col-md-12">
+                  <label for="txtnumeroRequisicion">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;No. Requisición: &nbsp;</label>
+                  <input  type="text"  id="txtnumeroRequisicion" name="txtnumeroRequisicion" class="form-control form-control-sm"
+                  [(ngModel)]="numeroRequisicion">
+                </div>
+              </div>
+
+            </div>
+            <div class="card-footer bg-transparent border-light  text-right">
+              <button type="button" class="btn btn-success ml-2" name="sendSolicitud" (click)="consultarAnuencia()">Consultar</button>
+              <button type="button" class="btn btn-secondary ml-2" name="sendSolicitud" routerLink="/menu">Cerrar</button>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+
+
+        <table width= "100%" border="1" cellspacing="0" cellpadding="5">
+
+          <tr class="text-left">
+             <td colspan="4" class="saltoLinea"><label> <strong>Ente Público: </strong> {{ anuencia !=null ? anuencia.catalogoEntidadesDto.formatoSalida : ''}}</label></td>
+          </tr>
+
+
+          <tr class="text-left">
+             <td colspan="1"><label> <strong>No. Anuencia Técnica: </strong> <a class="btn btn-light btn-sm" style="cursor: pointer; color:red" *ngIf="anuencia" (click)="visualizarDocumento('OficioFirmado','NO')" aria-hidden="true"
+                data-placement="down" title="Ver docuemnto" appTooltip>
+               <i class="fa fa-file-pdf-o" aria-hidden="true" data-placement="top" title="Oficio Respuesta CGMAIG/DGEITIC"> </i></a>
+               <a class="btn btn-light btn-sm" style="cursor: pointer; color:red" *ngIf="anuencia" (click)="visualizarDocumento('OficioFirmadoCGMAIC','NO')" aria-hidden="true"
+                  data-placement="down" title="Ver docuemnto" appTooltip>
+                 <i class="fa fa-file-pdf-o" aria-hidden="true" data-placement="top" title="Oficio Respuesta CGMAIG"> </i></a> {{anuencia !=null ? anuencia.id : ''}}</label></td>
+             <td colspan="1"><label> <strong>Estatus: </strong> {{anuencia !=null ? anuencia.estatusAnuenciaDto.formatoSalida : ''}}</label></td>
+             <td colspan="1"><label> <strong>No. Requisición: </strong> {{anuencia !=null ? anuencia.numeroRequisicion : ''}}</label></td>
+             <td colspan="1"><label> <strong>Fecha de Autorización: </strong> {{anuencia !=null ? fechaAutorizacionAnuencia : ''}}</label></td>
+          </tr>
+
+
+          <tr class="text-left saltoLinea">
+             <td colspan="4" class="saltoLinea"><label> <strong>Oficio CGMAIG: </strong><a class="btn btn-light btn-sm" style="cursor: pointer; color:red" *ngIf="anuencia && anuencia.selloDigital" (click)="visualizarDocumento('OficioRespuesta','NO')" aria-hidden="true"
+                data-placement="down" title="Ver docuemnto" appTooltip>
+               <i class="fa fa-file-pdf-o" aria-hidden="true" data-placement="top" title="Oficio CGMAIG Sello Digital"> </i></a> {{anuencia !=null ? anuencia.folioOficioRespuesta : ''}}</label></td>
+          </tr>
+          <tr class="text-left sizeTd" *ngIf="anuencia.selloDigitalOficio">
+             <td colspan="4" class="sizeTd"><strong>Sello Digital: </strong> {{anuencia !=null ? anuencia.selloDigitalOficio : ''}} </td>
+          </tr>
+          <tr class="text-left sizeTd" *ngIf="!anuencia.selloDigitalOficio" style="background:grey">
+             <td colspan="4" class="sizeTd"><strong>Sello Digital: </strong> {{anuencia !=null ? anuencia.selloDigitalOficio : ''}} </td>
+          </tr>
+
+          <tr class="text-left">
+             <td colspan="4"><label> <strong>Oficio DGEITIC: </strong> <a class="btn btn-light btn-sm" style="cursor: pointer; color:red"
+                 *ngIf="anuencia && anuencia.selloDigital" (click)="visualizarDocumento('DictamenVb','SI')" aria-hidden="true"
+                  data-placement="down" title="Ver docuemnto" appTooltip>
+                 <i class="fa fa-file-pdf-o" aria-hidden="true" data-placement="top" title="Oficio DGEITIC Sello Digital"> </i></a>
+                {{anuencia !=null ? anuencia.numeroOficioRespuestaAnuencia : ''}}</label></td>
+          </tr>
+          <tr class="text-left sizeTd" *ngIf="anuencia.selloDigital">
+             <td colspan="4" class="sizeTd"><strong>Sello Digital: </strong> {{anuencia !=null ? anuencia.selloDigital : ''}}</td>
+          </tr>
+          <tr class="text-left sizeTd" *ngIf="!anuencia.selloDigital"  style="background:grey">
+             <td colspan="4" class="sizeTd"><strong>Sello Digital: </strong> {{anuencia !=null ? anuencia.selloDigital : ''}}</td>
+          </tr>
+  </table>
+
+
+</div>
+
+
+      </div>
+    </div>
+  </div>
+  <app-visualizar-documento  *ngIf="modalVerDocumentoService.modal" [paramverDocumento]="paramVerDocSend"> </app-visualizar-documento>
+
+<!-- <seguimiento
+*ngIf="seguimientoService.modal"
+[paqueteUpdateSeguimiento]="paqueteSeguimientoSend"
+[anuenciaSeguimiento]="anuenciaSeguimientoSend"
+(refreshDataSourceBandeja)="refresBandeja($event)"
+(openDetalleObservacion)="openDetalleObservacion($event)">
+</seguimiento>
+<app-ayuda *ngIf="ayudaServiceModal.modal"></app-ayuda> -->

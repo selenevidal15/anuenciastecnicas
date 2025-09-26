@@ -1,0 +1,240 @@
+<notificacion *ngIf="modalNotificacion.modal" [notificacionesParam]="notificacionesSend" (notificacionUpdated)='filterNotificaciones($event)'></notificacion>
+<div class="card-body">
+  <div class="container-fluid">
+    <div class="card text-center mb-3 mx-auto">
+      <div class="card-body" style="overflow: auto; height: calc(100vh - 105px);">
+        <div class="row" *ngFor="let agrupacion of menu">
+          <div class="row" *ngIf="agrupacion.codigo === 'MONITOR'">
+            <div class="row m-2 text-left">
+              <div class="col-md-12 border-top">
+                <b>MONITOR</b> - <span class="text-muted">Monitor de anuencias por estatus</span>
+              </div>
+
+              <div class="col-md-12 pt-2">
+                <ul class="list-group list-group-horizontal d-flex flex-wrap">
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_CAPTURA')">
+                    <div class="d-flex ">
+                      <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_REGISTRO_INTERNO).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones"
+                            appTooltip (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_REGISTRO_INTERNO))">
+                        {{filterNotificacion(CONST.ESTATUS_REGISTRO_INTERNO).length}}
+                      </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_REGISTRO_INTERNO)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver en Captura"></i>
+                    </div>
+                    <p class="text-muted align-middle">En captura</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand" data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_REGISTRO_INTERNO)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_REGISTRO_INTERNO) | number: ''}}
+                    </span>
+                    </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_ENVIADA')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_ANUENCIA_ENVIADA).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones"
+                          appTooltip (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_ANUENCIA_ENVIADA))">
+                      {{filterNotificacion(CONST.ESTATUS_ANUENCIA_ENVIADA).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_ANUENCIA_ENVIADA)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Enviadas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Enviadas</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand"  data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_ANUENCIA_ENVIADA)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_ANUENCIA_ENVIADA) | number: ''}}
+                    </span>
+                    </h5>
+                  </li>
+                  <!-- debido a que se acorta el proceso este estatus queda por lo pronto des-habgilitado -->
+                  <!-- <li class="list-group-item text-center accesoModulo mr-3 px-2">
+                    <div class="d-flex justify-content-between">
+                      <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_ANUENCIA_RECIBIDA).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones" appTooltip
+                            (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_ANUENCIA_RECIBIDA))">
+                        {{filterNotificacion(CONST.ESTATUS_ANUENCIA_RECIBIDA).length}}
+                      </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_ANUENCIA_RECIBIDA)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Recibidas"></i>
+                      <span class="badge badge-secondary dot zoom hand" [ngStyle]="{'visibility':getCuenta(CONST.ESTATUS_ANUENCIA_RECIBIDA) > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para consultar la bandeja"
+                            (click)="sendState(CONST.ESTATUS_ANUENCIA_RECIBIDA)" routerLink="/bandeja">
+                        {{getCuenta(CONST.ESTATUS_ANUENCIA_RECIBIDA)}}
+                      </span>
+                    </div>
+                    <p class="text-muted align-middle">Recibidas</p>
+                  </li> -->
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_PREVALIDADA')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_PRE_VALIDADA).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones" appTooltip
+                          (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_PRE_VALIDADA))">
+                      {{filterNotificacion(CONST.ESTATUS_PRE_VALIDADA).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_PRE_VALIDADA)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Pre-Validadas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Pre Validadas</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand"  data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_PRE_VALIDADA)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_PRE_VALIDADA) | number: ''}}
+                    </span>
+                    </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2"  *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_ENVALIDACION')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_ANUENCIA_ENVALIDACION).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones"
+                          appTooltip (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_ANUENCIA_ENVALIDACION))">
+                      {{filterNotificacion(CONST.ESTATUS_ANUENCIA_ENVALIDACION).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_ANUENCIA_ENVALIDACION)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver en Validación"></i>
+                    </div>
+                    <p class="text-muted align-middle">En validacion</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand"  data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_ANUENCIA_ENVALIDACION)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_ANUENCIA_ENVALIDACION) | number: ''}}
+                    </span>
+                    </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_CONOBSERVACION')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_ANUENCIA_CONOBSERVACION).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones"
+                          appTooltip (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_ANUENCIA_CONOBSERVACION))">
+                      {{filterNotificacion(CONST.ESTATUS_ANUENCIA_CONOBSERVACION).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_ANUENCIA_CONOBSERVACION)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Observadas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Con observaciones</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand" data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_ANUENCIA_CONOBSERVACION)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_ANUENCIA_CONOBSERVACION) | number: ''}}
+                    </span>
+                    </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_SOLVENTADA')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.OBSERVACIONES_SOLVENTADAS).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones" appTooltip
+                          (click)="openModalNotificacion(filterNotificacion(CONST.OBSERVACIONES_SOLVENTADAS))">
+                      {{filterNotificacion(CONST.OBSERVACIONES_SOLVENTADAS).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.OBSERVACIONES_SOLVENTADAS)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Solventadas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Solventadas</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand"  data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.OBSERVACIONES_SOLVENTADAS)" routerLink="/bandeja">
+                    {{getCuenta(CONST.OBSERVACIONES_SOLVENTADAS) | number : ''}}
+                    </span>
+                    </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_VALIDADA')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_CALIFICADA).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones" appTooltip
+                          (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_CALIFICADA))">
+                      {{filterNotificacion(CONST.ESTATUS_CALIFICADA).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_CALIFICADA)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Validadas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Validadas</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand"  data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_CALIFICADA)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_CALIFICADA) |  number : ''}}
+                  </span>
+                  </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_AUTORIZADA')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_AUTORIZADA).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones" appTooltip
+                          (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_AUTORIZADA))">
+                      {{filterNotificacion(CONST.ESTATUS_AUTORIZADA).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_AUTORIZADA)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Autorizadas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Autorizadas</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand"  data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_AUTORIZADA)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_AUTORIZADA) |  number : ''}}
+                    </span>
+                    </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2"  *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_FINALIZADA')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_FINALIZADA).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones" appTooltip
+                          (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_FINALIZADA))">
+                      {{filterNotificacion(CONST.ESTATUS_FINALIZADA).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_FINALIZADA)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Finalizadas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Finalizadas</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand" data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_FINALIZADA)" routerLink="/bandeja">
+                     {{getCuenta(CONST.ESTATUS_FINALIZADA) | number : ''}}
+                  </span>
+                  </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_RECHAZADA')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_RECHAZADA).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones" appTooltip
+                          (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_RECHAZADA))">
+                      {{filterNotificacion(CONST.ESTATUS_RECHAZADA).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_RECHAZADA)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Rechazadas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Rechazadas</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand"  data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_RECHAZADA)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_RECHAZADA) | number: ''}}
+                  </span>
+                  </h5>
+                  </li>
+                  <li class="list-group-item text-center accesoModulo mr-3 mb-2 px-2" *ngIf="permisoService.getPermission('MONITOR' ,'MONITOR_CANCELADAS')">
+                    <div class="d-flex ">
+                    <span class="badge badge-info dot zoom hand" [ngStyle]="{'visibility': filterNotificacion(CONST.ESTATUS_CANCELADA).length > 0 ? 'visible' : 'collapse'}" data-placement="top" title="Click para ver las notificaciones" appTooltip
+                          (click)="openModalNotificacion(filterNotificacion(CONST.ESTATUS_CANCELADA))">
+                      {{filterNotificacion(CONST.ESTATUS_CANCELADA).length}}
+                    </span>
+                      <i class="fa fa-television fa-3x text-secondary zoom faded hand" (click)="sendState(CONST.ESTATUS_CANCELADA)" routerLink="/bandeja"
+                         aria-hidden="true" data-placement="top" title="Ver Canceladas"></i>
+                    </div>
+                    <p class="text-muted align-middle">Canceladas</p>
+                    <h5>
+                    <span class="badge badge-secondary dot zoom hand"  data-placement="top" title="Click para consultar la bandeja"
+                          (click)="sendState(CONST.ESTATUS_CANCELADA)" routerLink="/bandeja">
+                    {{getCuenta(CONST.ESTATUS_CANCELADA) | number: ''}}
+                  </span>
+                  </h5>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="row m-2 text-left" *ngIf="agrupacion.codigo !== 'MONITOR'">
+            <div class="col-md-12 border-top">
+              <b>{{agrupacion.codigo}}</b> - <span class="text-muted">{{agrupacion.formatoSalida}}</span>
+            </div>
+
+            <div class="col-md-12 pt-2">
+              <ul class="list-group list-group-horizontal d-flex flex-wrap">
+                <li class="list-group-item text-center accesoModulo mr-3 hand mb-2" *ngFor="let modulo of agrupacion.listaModulo" routerLink="/{{modulo.url}}">
+                  <i class="fa {{modulo.logo}} fa-3x text-secondary zoom faded"></i><br>
+                  <p class="text-muted align-middle">{{modulo.formatoSalida}}</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

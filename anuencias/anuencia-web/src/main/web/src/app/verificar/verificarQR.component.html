@@ -1,0 +1,318 @@
+<div id="loader-main" class="panel-cargador" *ngIf="preloader">
+  <mat-spinner></mat-spinner>
+</div>
+
+<div class="container pt-3">
+  <div class="card border-default">
+
+    <div class="col-sm text-center" *ngIf="periodoAdministracion != undefined" style="height: 200px;">
+      <img src="{{rutaImagen}}/periodoAdministracion/visualizar/img/{{periodoAdministracion.nombreImagenLogin}}" alt="" class="rounded imagenCustomizada" style="height: 100%;">
+    </div>
+
+    <div class="row alineacionRow text-white">
+      <div class="col-md-12 p-2 bg-secondary">
+        <div class="col-md-12">
+          <h4 class="encabezado-pagina">VALIDACIÓN DEL DICTÁMEN DE ANUENCIA TÉCNICA DEL GOBIERNO DEL ESTADO DE TABASCO</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div id="cnt-reporte-pdf"></div>
+
+      <div class="row row-info">
+        <div class="col-12 col-info">
+          <div class="col-12">
+            <h2 class="encabezado-info">No. Anuencia Técnica</h2>
+          </div>
+          <div class="col-12">
+              {{ anuencia != null ? anuencia.numeroAnuencia : '' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-info">
+        <div class="col-md-6 col-sm-12 col-info">
+          <div class="col-12">
+            <h2 class="encabezado-info">Tipo de anuencia</h2>
+          </div>
+          <div class="col-12">
+            {{ anuencia != null ? anuencia.tipoAnuenciaDto.formatoSalida : '' }}
+          </div>
+        </div>
+        <div class="col-md-6 col-sm-12 col-info">
+          <div class="col-12">
+            <h2 class="encabezado-info">Estatus</h2>
+          </div>
+          <div class="col-12">
+            {{ anuencia != null ? anuencia.estatusAnuenciaDto.formatoSalida : '' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-info">
+        <div class="col-md-6 col-sm-12 col-info">
+          <div class="col-12">
+            <h2 class="encabezado-info">Título</h2>
+          </div>
+          <div class="col-12">
+            {{ anuencia != null ? anuencia.descripcion : '' }}
+          </div>
+        </div>
+        <div class="col-md-6 col-sm-12 col-info">
+          <div class="col-12">
+            <h2 class="encabezado-info">Fecha Autorización</h2>
+          </div>
+          <div class="col-12">
+            {{ anuencia != null ? fechaAutorizacionAnuencia : '' | date: 'dd/MM/yyyy' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-info">
+        <div class="col-md-6 col-sm-12 col-info">
+          <div class="col-12">
+            <h2 class="encabezado-info">Entidad</h2>
+          </div>
+          <div class="col-12">
+            {{ anuencia != null ? anuencia.catalogoEntidadesDto.formatoSalida : '' }}
+          </div>
+        </div>
+        <div class="col-md-6 col-sm-12 col-info">
+          <div class="col-12">
+            <h2 class="encabezado-info">Unidad Administrativa</h2>
+          </div>
+          <div class="col-12">
+            {{ anuencia != null ? anuencia.catalogoAreaAdministrativaDto.formatoSalida : '' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="row row-info" *ngIf="anuencia && anuencia.selloDigital">
+        <div class="col-md-6 col-sm-12 col-info">
+          <div class="col-12">
+            <h2 class="encabezado-info">Oficio DGEITIC</h2>
+          </div>
+          <div class="col-12"><!-- && anuencia.selloDigital-->
+            <a appTooltip
+              class="btn btn-light btn-sm" style="cursor: pointer; color:red" aria-hidden="true"
+              data-placement="down" title="Ver documento"
+              (click)="visualizarDocumento('DictamenVb','SI')">
+              <i class="fa fa-file-pdf-o" aria-hidden="true" data-placement="top" title="Oficio DGEITIC Sello Digital"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-6 col-sm-12 col-info" *ngIf="anuencia && anuencia.selloDigital && anuencia.hashCadenaOriginalOficio == idAnuencia">
+          <div class="col-12">
+            <h2 class="encabezado-info">Oficio CGMAIG</h2>
+          </div>
+          <div class="col-12"><!-- && anuencia.selloDigital-->
+            <a *ngIf="anuencia && anuencia.selloDigital" appTooltip
+              class="btn btn-light btn-sm" style="cursor: pointer; color:red" aria-hidden="true"
+              data-placement="down" title="Ver documento"
+              (click)="visualizarDocumento('OficioRespuesta','NO')">
+              <i class="fa fa-file-pdf-o" aria-hidden="true" data-placement="top" title="Oficio CGMAIG Sello Digital"></i>
+            </a>
+          </div>          
+        </div>
+      </div>
+
+      <div class="row row-info" *ngIf="showLotes">
+        <div class="container-fluid container-table p-0">
+          <table #tableAnuenciaLotes
+            mat-table matSort multiTemplateDataRows
+            class="mat-elevation-z8 table-bordered boundary"
+            [dataSource]="listaAnuenciasLotesDataSource">
+
+            <ng-container matColumnDef="numeroLote">
+              <th mat-header-cell *matHeaderCellDef style="width: 4em" class="text-light text-center">
+                <h6>No.</h6>
+              </th>
+              <td mat-cell *matCellDef="let element" style="width: 6em" class="text-center">
+                <b>{{ element.numeroLote | number }}</b>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="cantidad">
+              <th mat-header-cell *matHeaderCellDef style="width: 5em" class="text-light text-center">
+                <h6>Cant.</h6>
+              </th>
+              <td mat-cell *matCellDef="let element" style="width: 5em" class="text-center">
+                {{ element.cantidad | number }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="unidadMedida">
+              <th mat-header-cell *matHeaderCellDef style="width: 6em" class="text-light text-center">
+                <h6>U. Med.</h6>
+              </th>
+              <td mat-cell *matCellDef="let element" style="width: 6em" class="text-center widthCustom">
+                {{ element.unidadMedidaDto.descripcion }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="descripcionLoteAbrev">
+              <th mat-header-cell *matHeaderCellDef style="width: 18em" class="text-light text-center">
+                <h6>Descripción Abreviada</h6>
+              </th>
+              <td mat-cell *matCellDef="let element" style="width: 8em; padding-top: 1em;" class="text-left widthCustom"
+                [innerHTML]="(element.descripcionLoteAbrev)">
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="descripcion">
+              <th mat-header-cell *matHeaderCellDef style="width: 28em" class="text-light text-center">
+                <h6>Descripción</h6>
+              </th>
+              <td mat-cell *matCellDef="let element" style="padding-top: 1em;" class="text-left widthCustom"
+                [innerHTML]="(element.descripcionLote.length > 150) ? (element.descripcionLote | slice:0:150)+'...':(element.descripcionLote)">
+              </td>
+            </ng-container>
+
+            <!-- <ng-container matColumnDef="precioEstimado">
+              <th mat-header-cell *matHeaderCellDef style="width: 8em" class="text-light text-center">
+                <h6>Precio</h6>
+              </th>
+              <td mat-cell *matCellDef="let element" style="width: 8em" class="text-right">
+                {{ element.precioUnitario.toFixed(2) | currency: 'es': '' }}
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="monto">
+              <th mat-header-cell *matHeaderCellDef style="width: 9em" class="text-light text-center">
+                <h6>Total</h6>
+              </th>
+              <td mat-cell *matCellDef="let element" style="width: 9em" class="text-right">
+                {{ element.monto.toFixed(2) | currency: 'es': '' }}
+              </td>
+            </ng-container> -->
+
+            <ng-container matColumnDef="#">
+              <th mat-header-cell *matHeaderCellDef style="width: 8em" class="text-light text-center">
+                <h6>Opciones</h6>
+              </th>
+              <td mat-cell *matCellDef="let element" style="width: 8em" class="text-center">
+                <a class="btn btn-light btn-sm" style="cursor: pointer;"
+                  aria-label="Detalle" aria-hidden="true" data-placement="top"
+                  title="{{ this.expandedElement === element && this.expandedResumen ? 'Ocultar descripción' : 'Ver descripción' }}"
+                  (click)="expandirDatos(element, 'Resumen')">
+                  <i *ngIf="this.expandedElement !== element || (this.expandedElement === element && !this.expandedResumen)" class="fa fa-eye" aria-hidden="true"></i>
+                  <i *ngIf="this.expandedElement === element && this.expandedResumen" class="fa fa-low-vision" aria-hidden="true"></i>
+                </a>
+                <a class="btn btn-light btn-sm" style="cursor: pointer;"
+                  aria-label="Documentos" aria-hidden="true" data-placement="top"
+                  title="{{ this.expandedElement === element && this.expandedDocumentos ? 'Ocultar documentos' : 'Ver documentos' }}"
+                  (click)="expandirDatos(element, 'Documentos')"
+                  *ngIf="!!element.subCategoria.documentosRequeridos">
+                  <i *ngIf="this.expandedElement !== element || (this.expandedElement === element && !this.expandedDocumentos)" class="fa fa-file-o" aria-hidden="true"></i>
+                  <i *ngIf="this.expandedElement === element && this.expandedDocumentos" class="fa fa-file" aria-hidden="true"></i>
+                </a>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="expandedDetail">
+              <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsAnuenciasLotes.length">
+                <div class="example-element-detail d-block" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'" *ngIf="expandedResumen">
+                  <ul class="list-group">
+                    <li class="list-group-item descripcionExpanded" *ngIf="(element.descripcionLoteAbrev.length > 6 && element.descripcionLoteAbrev != '<p></p>')">
+                      <b>Descripción: </b>
+                      <div class="example-element-description text-left" [innerHTML]="element.descripcionLoteAbrev">
+                      </div>
+                    </li>
+                    <li class="list-group-item descripcionExpanded" *ngIf="(element.descripcionLote.length > 6 && element.descripcionLote != '<p></p>')">
+                      <b>Descripción Detallada: </b>
+                      <div class="example-element-description text-left" [innerHTML]="element.descripcionLote">
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="expandedDocumentos">
+              <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsAnuenciasLotes.length">
+                <div class="example-element-detail d-block" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'" *ngIf="expandedDocumentos">
+                  <table #tableDocRecurso class="mat-elevation-z8 table-bordered"
+                    mat-table matSort multiTemplateDataRows
+                    [dataSource]="element.subCategoria.documentosRequeridos">
+
+                    <ng-container matColumnDef="descripcion">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 25em">
+                        <h6>Descripción</h6>
+                      </th>
+                      <td mat-cell *matCellDef="let element" class="text-left" style="width: 25em">
+                        {{ element.descripcionDocumento }}
+                      </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="nombreArchivo">
+                      <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center">
+                        <h6>Nombre</h6>
+                      </th>
+                      <td mat-cell *matCellDef="let element" class="text-left">
+                        <table class="my-1">
+                          <tr class="d-flex" *ngFor="let documento of element.subCategoriaDocumentoDtos; let i = index">
+                            <td><span class="px-1">{{ i + 1 }}</span></td>
+                            <td>
+                              <a class="btn btn-light btn-sm" style="cursor: pointer"
+                                aria-hidden="true" data-placement="down" title="documento.descripcion" appTooltip
+                                (click)="descargarDocumento(documento.id)">
+                                <i class="fa fa-file-pdf-o" aria-hidden="true" data-placement="top" title="Descargar"
+                                  *ngIf="documento.id && (evaluarDocumento('pdf', documento) || evaluarDocumento('pdx', documento))"></i>
+                                <i class="fa-file-excel-o" aria-hidden="true" data-placement="top" title="Descargar"
+                                  *ngIf="documento.id && evaluarDocumento('xls', documento)"></i>
+                                <i class="fa fa-file-text-o" aria-hidden="true" data-placement="top" title="Descargar"
+                                  *ngIf="documento.id && evaluarDocumento('txt', documento)"></i>
+                                <i class="fa fa-file-word-o" aria-hidden="true" data-placement="top" title="Descargar"
+                                  *ngIf="documento.id && (evaluarDocumento('doc', documento) || evaluarDocumento('docx', documento))"></i>
+                                <i class="fa fa-file-image-o" aria-hidden="true" data-placement="top" title="Descargar"
+                                  *ngIf="documento.id && (evaluarDocumento('jpg', documento) || evaluarDocumento('gif', documento) || evaluarDocumento('png', documento)
+                                  || evaluarDocumento('jpeg', documento) || evaluarDocumento('pef', documento))"></i>
+                                <i class="fa fa-file-powerpoint-o" aria-hidden="true" data-placement="top" title="Descargar"
+                                  *ngIf="documento.id && (evaluarDocumento('pptx', documento) || evaluarDocumento('pptm', documento) || evaluarDocumento('ppt', documento))"></i>
+                                <i class="fa fa-file" aria-hidden="true" data-placement="top" title="Descargar"
+                                  *ngIf="documento.id && (!evaluarDocumento('pdf', documento) && !evaluarDocumento('pdx', documento) && !evaluarDocumento('xls', documento)
+                                  && !evaluarDocumento('txt', documento) && !evaluarDocumento('doc', documento) && !evaluarDocumento('docx', documento)
+                                  && !evaluarDocumento('jpg', documento) && !evaluarDocumento('gif', documento) && !evaluarDocumento('png', documento)
+                                  && !evaluarDocumento('jpeg', documento) && !evaluarDocumento('pef', documento) && !evaluarDocumento('pptx', documento)
+                                  && !evaluarDocumento('pptm', documento) && !evaluarDocumento('ppt', documento))"></i>
+                              </a>
+                            </td>
+                            <td>{{ documento.fecha | date: 'dd/MM/yyyy' | lowercase }}</td>
+                            <td class="flex-grow-1">{{ documento.nombre }}</td>
+                            <td class="flex-qrow-1">{{ documento.hashDocumento }}</td>
+                          </tr>
+                        </table>
+                      </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumnsRecursoDocumento" class="encabezado"></tr>
+                    <tr mat-row *matRowDef="let element; columns: displayedColumnsRecursoDocumento;"></tr>
+                  </table>
+                </div>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumnsAnuenciasLotes" style="background-color: dodgerblue !important;" class="encabezado"></tr>
+            <tr mat-row *matRowDef="let element; columns: displayedColumnsAnuenciasLotes;"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['expandedDocumentos']" class="example-detail-row"></tr>
+          </table>
+          <div class="d-flex bd-highlight">
+            <div class="bd-highlight pt-3">
+              <b>Cantidad de lotes: </b>{{ cantidadLotes }}
+            </div>
+            <!-- <div class="bd-highlight pt-3 pl-4">
+              <b>Monto Total: </b>{{ totalLotes.toFixed(2) | currency: 'es': '' }}
+            </div> -->
+            <div class="flex-grow-1 pt-0 bd-highlight">
+              <mat-paginator [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  </div>
+</div>
+
+<app-visualizar-documento *ngIf="modalVerDocumentoService.modal" [paramverDocumento]="paramVerDocSend"></app-visualizar-documento>

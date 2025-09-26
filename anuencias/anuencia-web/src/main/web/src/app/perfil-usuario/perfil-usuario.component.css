@@ -1,0 +1,78 @@
+.abrir-modal{
+    background-color: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top:0px;
+    left:0px;
+    width:100%;
+    height:100%;
+    z-index:1000;
+}
+.cssAccionModulo {
+    position: relative;
+    display: block;
+    padding: -1.25rem 8.25rem;
+    margin-bottom: -1px;
+    background-color: #fff;
+    border: 0px solid rgba(0,0,0,.125);
+}
+
+.row-miembros > div:first-child {
+    padding-right: 2px;
+}
+
+.row-miembros > div:last-child {
+    padding-left: 2px;
+}
+
+.row-miembros > div:nth-child(2) {
+    padding-top: 25px;
+    padding-left: 0px;
+    padding-right: 0px;
+}
+
+
+.scrollModal {
+    max-height: 94%;
+    overflow-y: auto;
+}
+
+/* .modal-content{
+  height: 120%;
+  overflow:auto;
+} */
+
+table {
+    border-collapse: collapse;
+}
+thead {
+    background-color: #EFEFEF;
+}
+thead, tbody {
+    display: block;
+}
+tbody {
+    overflow-y: auto;
+    height: auto;
+}
+
+td, th {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+}
+
+.container-table {
+    padding: 0px
+}
+
+.scrollCCP{
+    /*overflow-y: auto!important;*/
+    height: 260px!important;
+}
+
+.row-table {
+    margin: 0px;
+}
+
+.imagenCustomizada{
+width: 100px; height: 90px;
+}

@@ -1,0 +1,41 @@
+.headerAnuecia{
+  background-color: #9D2449;
+  color: inherit;
+}
+
+.fontstyleHeader{
+  color: #ffffff;
+  font-size: 24px;
+ /** font-size: 28px;
+  font-weight: normal !important;
+  font-family: 'Open Sans',sans-serif;
+  margin: 0;
+  letter-spacing: -1px;
+  text-align: left;*/
+}
+
+.bg-light {
+  background-color: #592635!important;
+  color: #ffffff;
+}
+
+.imagenCustomizada{
+width: 35px; height: 45px;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  /* background-color: blue;*/
+  background: rgba(221, 221, 221,1);
+  box-shadow: 3px 3px 10px rgba(0,0,0,.25) inset;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  /*    background-color: rgba(0, 0, 0, 0.2);*/
+  background: rgba(221, 221, 221,1);
+  border-radius: 10px;
+  border:1px solid rgba(0,0,0,0.3);
+  box-shadow: -3px -3px 6px rgba(238, 238, 238,1)  inset,3px 3px 3px rgba(221, 221, 221,1) inset;
+}

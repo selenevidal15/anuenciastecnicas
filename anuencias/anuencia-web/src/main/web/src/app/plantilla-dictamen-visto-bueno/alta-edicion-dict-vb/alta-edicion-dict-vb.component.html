@@ -1,0 +1,217 @@
+<div *ngIf="modalDictVbService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!plantillaDictamenVb.id">Nueva Plantilla</h5>
+          <h5 class="modal-title" *ngIf="plantillaDictamenVb.id">Editar  Plantilla</h5>
+          <button (click)="modalDictVbService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #plantillaDicVbForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <ul class="nav nav-tabs card-header-tabs">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-controls="datos" data-toggle="tab" role="tab" href="#datos">Datos
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" aria-controls="datosExtras" data-toggle="tab" role="tab" href="#datosExtras">Datos adicionales
+                  </a>
+                </li>
+
+                <li class="nav-item" (click)="habilitarVistaPrevia()" [ngClass]="{'disabled':!plantillaDictamenVb.id,'':plantillaDictamenVb.id}">
+                  <a class="nav-link" aria-controls="vistaPrevia" data-toggle="tab" role="tab" href="#vistaPrevia" [ngClass]="{'disabled':!plantillaDictamenVb.id,'':plantillaDictamenVb.id}">Vista Previa</a>
+                </li>
+              </ul>
+
+              <div class="tab-content py-4">
+                <div role="tabpanel" class="tab-pane active" id="datos">
+                  <div class="container-fluid">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="tipoAnuencia">Tipo Reporte *</label>
+                          <select class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" id="tipoAnuencia"  name="tipoAnuencia" [disabled]="plantillaDictamenVb.id"
+                                  [(ngModel)]="plantillaDictamenVb.tipo" #tipo="ngModel" required="">
+
+                            <option *ngFor="let tipo of listaTipo"
+                                    [ngValue]="tipo"> {{tipo}}
+                            </option>
+                          </select>
+                          <span class="text-danger"
+                                [hidden]="tipo.valid || tipo.pristine">El tipo es requerido</span>
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <div class="form-group">
+                          <label for="txtContenido">Fecha Inicio Vigencia *</label>
+                          <input id="date" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="txtFecha" type="date"
+                                 [(ngModel)]="plantillaDictamenVb.fechaInicioVigencia" required="" #fechaInicioVigencia="ngModel">
+                          <span class="text-danger"
+                                [hidden]="fechaInicioVigencia.valid || fechaInicioVigencia.pristine">Fecha Inicio Vigencia requerido</span>
+                        </div>
+                      </div>
+                      <!-- <div class="col-md-3">
+                        <label for="unidadAdmin">Subir Logo Reporte *</label>
+                        <div class="input-group">
+                          <input  type="text"  class="form-control form-control-sm"   name="logoNombre" id="logoNombre" [(ngModel)]="plantillaDictamenVb.nombreLogo"/>
+                          <div class="input-group-append">
+                            <button class="btn btn-primary btn-sm" type="button"  aria-hidden="true" data-placement="top" title="Cargar Imagen">
+                              <i class="fa fa-search"></i></button>
+                          </div>
+                        </div>
+                      </div> -->
+                      <div class="form-group col-md-4">
+                        <label for="usuarioSelect">Selecccionar usuario: *</label>
+                        <ng-select id="usuarioSelect" class="customSelect" name="usuarioSelect"
+                                   class="ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                                   (change)="onUsuarioSelected($event)"
+                                   [items]="usuarios" bindLabel="nombreCompleto" bindValue="id"  required="" #nombreCompleto="ngModel"
+                                   [(ngModel)]="usuarioId">
+                          <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                            <p style="white-space: inherit" class="text-justify">
+                              {{item.tituloAbreviado}} {{item.nombreCompleto}}
+                            </p>
+                          </ng-template>
+                        </ng-select>
+                        <span class="text-danger"
+                              [hidden]="nombreCompleto.valid || nombreCompleto.pristine">Campo requerido</span>
+                        <!--     <mat-form-field class="container p-0">
+
+                            <input type="text" id="usuario" name="usuario" class="form-control form-control-sm" placeholder="Buscar usuario ..."
+                                   matInput [formControl]="searchUsuario" [matAutocomplete]="auto">
+
+                            <mat-autocomplete #auto="matAutocomplete" >
+                              <mat-option *ngFor="let result of usuarios" [value]="result.nombreCompleto"  (onSelectionChange)="elegirUsuario($event,result)">
+                                <strong>{{ result.tituloAbreviado }}</strong> -{{ result.nombreCompleto}}
+                              </mat-option>
+                            </mat-autocomplete>
+                          </mat-form-field>-->
+                      </div>
+                    </div>
+                    <div class="row" *ngIf="plantillaDictamenVb != null && plantillaDictamenVb.tipo != null && plantillaDictamenVb.tipo == 'DICTAMEN'">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="marcaraDictamen">Estructura de folio Oficio Respuesta Dictamen</label>
+                          <input name="marcaraDictamen" id="marcaraDictamen" type ="text" class="form-control form-control-sm"
+                                 [(ngModel)]="folioDic">
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label for="marcaraDictamenEditar">&nbsp;</label>
+                          <input name="marcaraDictamenEditar" id="marcaraDictamenEditar" [disabled]= "true" type ="text" class="form-control form-control-sm"
+                                 [(ngModel)]="constateFolioDic">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row" *ngIf="plantillaDictamenVb != null && plantillaDictamenVb.tipo != null && plantillaDictamenVb.tipo == 'VISTOBUENO'">
+                      <div class="col-md-8">
+                        <div class="form-group">
+                          <label for="marcaraVbEditar">Estructura de folio Oficio Respuesta Visto Bueno</label>
+                          <input name="marcaraVbEditar" id="marcaraVbEditar" type ="text" class="form-control form-control-sm"
+                                 [(ngModel)]="folioVB">
+                          <!-- <br>
+                          <span class="help-block text-center"><small><strong><em>Nota: YY (Representa el año), COD_ENT_SOL (Representa el código de la entidad solicitante) y CONSEC_ENT (Concecutivo de la entidad solicitante). </em></strong></small></span> -->
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label for="marcaraVb">&nbsp;</label>
+                          <input name="marcaraVb" id="marcaraVb" [disabled]= "true" type ="text" class="form-control form-control-sm"
+                                 [(ngModel)]="constateFolioVB">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-12">
+                        <label for="txtContenido">Leyenda:<span style="color:darkred"> *</span></label>
+                        <input id="txtleyenda" name="txtleyenda" type="text" required="" [(ngModel)]="plantillaDictamenVb.leyenda"
+                                  class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" #leyenda="ngModel">
+                        <span class="text-danger"
+                              [hidden]="leyenda.valid || leyenda.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+
+                    <span *ngIf="plantillaDictamenVb != null && plantillaDictamenVb.tipo != null && plantillaDictamenVb.tipo == 'DICTAMEN'" class="help-block text-center"><small><strong><em>Nota: YY (Representa el año), COD_ENT_SOL (Representa el código de la entidad solicitante) y CONSEC_ENT (Concecutivo de la entidad solicitante). </em></strong></small></span>
+                    <span *ngIf="plantillaDictamenVb != null && plantillaDictamenVb.tipo != null && plantillaDictamenVb.tipo == 'VISTOBUENO'" class="help-block text-center"><small><strong><em>Nota: YY (Representa el año), COD_ENT_SOL (Representa el código de la entidad solicitante) y CONSEC_ENT (Concecutivo de la entidad solicitante). </em></strong></small></span>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="datosExtras">
+                  <div class="container-fluid">
+                    <div class="row">
+                      <div class="col-md-12">
+                        <label for="txtFundamento">Fundamento Legal *</label>
+                        <textarea id="txtFundamento" name="txtFundamento" type="text" required="" [(ngModel)]="plantillaDictamenVb.fundamentoLegal" rows="5"
+                                  class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                                  placeholder="Capture el fundamento legal de la plantilla" #fundamentoLegal="ngModel"></textarea>
+                        <span class="text-danger"
+                              [hidden]="fundamentoLegal.valid || fundamentoLegal.pristine">Contenido requerido</span>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <label for="txtDictamen">Dictamen *</label>
+                        <textarea id="txtDictamen" name="txtDictamen" type="text" required="" [(ngModel)]="plantillaDictamenVb.dictamen" rows="4"
+                                  class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                                  placeholder="Capture la nota de la plantilla" #dictamen="ngModel"></textarea>
+                        <span class="text-danger"
+                              [hidden]="dictamen.valid || dictamen.pristine">Contenido requerido</span>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <label for="txtNota">Nota *</label>
+                        <textarea id="txtNota" name="txtNota" type="text" required="" [(ngModel)]="plantillaDictamenVb.notaPlantilla" rows="2"
+                                  class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                                  placeholder="Capture la nota de la plantilla" #notaPlantilla="ngModel"></textarea>
+                        <span class="text-danger"
+                              [hidden]="notaPlantilla.valid || notaPlantilla.pristine">Contenido requerido</span>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-md-12">
+                        <label for="txtPie">Pie de plantilla *</label>
+                        <textarea id="txtPie" name="txtPie" type="text" required="" [(ngModel)]="plantillaDictamenVb.piePlantilla" rows="4"
+                                  class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                                  placeholder="Capture el contenido del pie de la plantilla" #piePlantilla="ngModel"></textarea>
+                        <span class="text-danger"
+                              [hidden]="piePlantilla.valid || piePlantilla.pristine">Contenido requerido</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="vistaPrevia">
+                  <div class="container-fluid" *ngIf="habilitarVista && this.pdfViewer != null">
+                    <iframe class="e2e-iframe-untrusted-src" width="100%" height="450" [src]="this.pdfViewer"></iframe>
+                  </div>
+                  <div class="container-fluid" *ngIf="habilitarVista && this.pdfViewer == null">
+                    <div class="alert-success">Sin datos que visualizar</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" *ngIf="!plantillaDictamenVb.id" (submit)="submitted == true" [disabled] ="!plantillaDicVbForm.form.valid" class="btn btn-success"
+                    data-loading-text="Registrando...">Guardar
+            </button>
+
+            <button id="btnActualizar"  *ngIf="plantillaDictamenVb.id" type="submit" (submit)="submitted == true" [disabled] ="!plantillaDicVbForm.form.valid" class="btn btn-primary"
+                    data-loading-text="Registrando...">Actualizar
+            </button>
+
+            <button class="btn btn-secondary" type="button" (click)="modalDictVbService.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

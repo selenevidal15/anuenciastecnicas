@@ -1,0 +1,10 @@
+.alineacionRow{
+  margin-left: 0px; width: 100%;
+}
+.sizeTd{
+max-width: 1200px;
+}
+
+.saltoLinea{
+  border: 3px;
+}

@@ -1,0 +1,105 @@
+<div *ngIf="modalConfirmaVerificaService.modal" class="abrir-modal">
+  <div class="modal scrollModal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title">Confirmar - Verificar</h5>
+          <button (click)="modalConfirmaVerificaService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <form #usuarioForm="ngForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body text-left">
+            <div class="card">
+              <div class="card-body" *ngIf="paso1">
+                <div class="row" *ngIf="medioContactoReceive=='SMS'">
+                  <div class="input-group col-md-9">
+                    <label for="idTelefonoPersonal">Teléfono Personal Nuevo: &nbsp; &nbsp; &nbsp; &nbsp;</label>
+                    <input type="number" name="txtTelefonoPersonal"  id="idTelefonoPersonal"
+                     maxLength="10" class="form-control form-control-sm" [(ngModel)]="telefonoNuevo">
+                  </div>
+                </div>
+                <div class="row" *ngIf="medioContactoReceive=='SMS'">
+                  <div class="input-group col-md-9">
+                    <label for="idTelefonoPersonalConfirm">Confirmar Teléfono Personal: &nbsp;</label>
+                    <input type="number" name="txtTelefonoPersonalConfirm"  id="idTelefonoPersonalConfirm"
+                    maxLength="10" class="form-control form-control-sm" [(ngModel)]="confirmarTelefono">
+                  </div>
+                </div>
+
+                <div class="row" *ngIf="medioContactoReceive =='EMAIL1'">
+                  <div class="input-group col-md-9">
+                    <label for="idCorreoInstitucional">Correo Institucional: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</label>
+                    <input type="text" name="txtCorreoInstitucional"  id="idCorreoInstitucional" class="form-control form-control-sm"
+                    [(ngModel)]="correoInstitucionalNuevo" >
+                  </div>
+                </div>
+                <div class="row" *ngIf="medioContactoReceive =='EMAIL1'">
+                  <div class="input-group col-md-9">
+                    <label for="idCorreoInstitucionalConfirm">Confirmar Correo Institucional: &nbsp;</label>
+                    <input type="text" name="txtCorreoInstitucionalConfirm"  id="idCorreoInstitucionalConfirm" class="form-control form-control-sm"
+                    [(ngModel)]="confirmarCorreoInstitucional">
+                  </div>
+                </div>
+                <div class="row" *ngIf="medioContactoReceive == 'EMAIL2'">
+                  <div class="input-group col-md-9">
+                    <label for="idCorreo">Correo Alterno: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</label>
+                    <input type="text" name="txtCorreo"  id="idCorreo" class="form-control form-control-sm"
+                    [(ngModel)]="correoNuevo" >
+                  </div>
+                </div>
+                <div class="row" *ngIf="medioContactoReceive =='EMAIL2'">
+                  <div class="input-group col-md-9">
+                    <label for="txtTelefonoPersonalConfirm">Confirmar Correo Alterno: &nbsp;</label>
+                    <input type="text" name="txtCorreoConfirm"  id="idCorreoConfirm" class="form-control form-control-sm"
+                    [(ngModel)]="confirmarCorreo">
+                  </div>
+                </div>
+              </div>
+
+              <br>
+                <div class="card-body text-dark" *ngIf="paso2">
+                  <div class="row" style="max-width: 50rem;">
+                    <h4 *ngIf="medioContactoReceive=='SMS'">Verificación del número telefónico</h4>
+                    <h4 *ngIf="medioContactoReceive=='EMAIL1' || medioContactoReceive=='EMAIL2'">Verificación de la cuenta de correo electrónico</h4>
+                  </div>
+                  <div *ngIf="medioContactoReceive=='SMS'" class="row" style="max-width: 50rem;">
+                    <span class="text-justify">Se ha enviado un código de verificación a su número telefónico: <strong>{{medioContactoSeleccionado}}</strong>
+                      Ingrese el código para continuar con la confirmación de su información.
+                    </span>
+                  </div>
+                  <div *ngIf="medioContactoReceive=='EMAIL1' || medioContactoReceive=='EMAIL2'" style="max-width: 50rem;">
+                    <span class="text-left">Se ha enviado un código de verificación a su correo electrónico: <strong>{{medioContactoSeleccionado}} </strong>
+                    Ingrese el código para continuar con la confirmación de su información.</span>
+                  </div>
+                  <br>
+                  <div class="row" style="max-width: 50rem;">
+                    <label class="form-label font-field-required" for="codigoVerificacion">Código de verificación - 6 dígitos (con vencimiento de 3 minutos)</label>
+                    <input type="text" name="txtcodigoVerificacion" id="txtcodigoVerificacion" class="form-control form-control-sm" [(ngModel)]="codigoVerificacion">
+                  </div>
+                  <br>
+                  <div class="row form-group col-md-12">
+                  <div class="alert alert-danger" role="alert" *ngIf="codigoVerificacionStatus">
+                  <span>{{errorMessage}}</span>
+                  </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-danger" role="alert" *ngIf="msgError">
+                  <span>{{errorMessage}}</span>
+                </div>
+
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-success ml-2" *ngIf="paso1" name="sendCodigo" (click)="onCodigoVerificacion()">&nbsp;Verificar</button>
+            <button type="button" class="btn btn-success ml-2" *ngIf="paso2"name="sendCodigo" (click)="onComprobacion()"><i class="fa fa-check"></i>&nbsp;Validar código</button>
+            <button type="button" class="btn btn-warning ml-2" *ngIf="paso2" name="omitir" (click)="onOmitir()"><i class=""></i>&nbsp;Omitir</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

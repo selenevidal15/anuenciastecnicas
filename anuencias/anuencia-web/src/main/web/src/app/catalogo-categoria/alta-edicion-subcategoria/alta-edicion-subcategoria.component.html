@@ -1,0 +1,242 @@
+<div *ngIf="modalSubcategoria.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title">Categoria: {{this.categoriaReceive.descripcion}}</h5>
+          <button (click)="modalSubcategoria.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #subCatListForm="ngForm">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <div class="container-fluid container-table">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div clas="container-fluid">
+                      <table #tableListSubCat mat-table [dataSource]="listaSubCatSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+
+                        <ng-container matColumnDef="#">
+                          <th mat-header-cell *matHeaderCellDef class="text-light text-center" style="width: 4%;" >
+                            <button type="button" (click)="nuevoSubCat()" class="btn text-white"
+                                    aria-hidden="true" data-placement="top" title="Nueva SubCategoria">
+                              <span class="fa fa-plus"></span>
+                              Nuevo</button>
+                          </th>
+                          <td mat-cell *matCellDef="let element; let i = index" class="text-center" style="width: 4%;">
+                            <div class="example-button-row">
+
+                              <a class="btn btn-light btn-sm" aria-label="ActivarDesactivar" style="cursor: pointer"
+                                 (click)="cambiarEstadoPartida(element)"
+                                 aria-hidden="true" data-placement="top" title="Activar/Desactivar">
+                                <i *ngIf="element.activo" class="fa fa-check text-success" aria-hidden="true"></i>
+                                <i *ngIf="!element.activo"  class="fa fa-ban text-danger" aria-hidden="true"></i>
+                              </a>
+
+                              <a class="btn btn-light btn-sm" aria-label="ActivarDesactivar" style="cursor: pointer"
+                                 (click)="editatSubCat(element)"
+                                 aria-hidden="true" data-placement="top" title="Editar">
+                                <i class="fa fa-edit text-success" aria-hidden="true"></i>
+                              </a>
+                              <a class="btn btn-light btn-sm" aria-label="Editar" (click)="asociarPartidaSubCategoria(element)" style="cursor: pointer"
+                                 aria-hidden="true" data-placement="top" title="Agregar Partidas">
+                                <i class="fa fa-tasks" aria-hidden="true"> </i>
+                              </a>
+                              <a class="btn btn-light btn-sm" aria-label="Asociar" (click)="asociarUnidadSubCategoria(element)" style="cursor: pointer"
+                                 aria-hidden="true" data-placement="top" title="Asociar Unidad Medida">
+                                <i class="fa fa-tasks" aria-hidden="true"> </i>
+                              </a>
+                            </div>
+                          </td>
+                        </ng-container>
+                        <ng-container matColumnDef="descripcion">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-left"><h6>Subcategoría</h6></th>
+                          <td mat-cell *matCellDef="let element" class="text-left"  style="width: 15%;"> {{element.descripcion}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="unidadMedida">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Unidad Medida</h6></th>
+                          <td mat-cell *matCellDef="let element" class="text-center"  style="width: 7%;">
+                            {{element.unidadMedida != null ?element.unidadMedida.codigo:''}} - {{element.unidadMedida != null ? element.unidadMedida.descripcion: ''}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="orden">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Orden</h6></th>
+                          <td mat-cell *matCellDef="let element" class="text-center"  style="width: 2%;"> {{element.orden}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="color">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Color</h6></th>
+                          <td mat-cell *matCellDef="let element" class="text-center"  style="width: 6%;">
+                            <h6><span   [ngStyle]="{'background-color': element.color ? element.color.color: ''}"  class="badgeCustom">Ejemplo Color</span></h6>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="imagen">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"> <h6>Imagen</h6></th>
+                          <td mat-cell *matCellDef="let element" class="text-center" style="width: 6%;">
+
+                            <div class="col-sm text-center" *ngIf="element.imagen != null && banderaEdicion == false">
+                              <img src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{element.imagen.id}}" alt="" class="rounded imagenCustomizadaTable">
+                            </div>
+
+                            <div class="col-sm text-center" *ngIf="element.imagen != null && banderaEdicion == true">
+                              <img src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{element.imagen.id}}" alt="" class="rounded imagenCustomizadaTable">
+                            </div>
+
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                          <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsSubCat.length">
+                            <div class="example-element-detail d-block" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                              <ul class="list-group">
+                                <li class="list-group-item text-left">
+                                  <b>Subcategoria:</b>
+                                  <div class="example-element-description text-left" [innerHTML]="element.descripcion">
+                                  </div>
+                                </li>
+                              </ul>
+                            </div>
+                          </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumnsSubCat" class="encabezado"></tr>
+
+                        <tr mat-row *matRowDef="let element; columns: displayedColumnsSubCat;"
+                            class="example-element-row"
+                            [class.example-expanded-row]="expandedElement === element">{{element}}
+                        </tr>
+                        <!--  <tr mat-row *matRowDef="let row; columns: displayedColumnsRol " class="example-detail-row"></tr>-->
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                      </table>
+                      <mat-paginator [pageSizeOptions]="[7, 14, 21]" showFirstLastButtons></mat-paginator>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" (click)="modalSubcategoria.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" tabindex="-1" role="dialog" style="display:block;" *ngIf="modalAltaEdicionSubCategoria" class="abrir-modal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-secondary text-white text-left">
+        <h5 class="modal-title" *ngIf="!subcategoria.id">Nueva Subcategoría</h5>
+        <h5 class="modal-title" *ngIf="subcategoria.id">Editar Subcategoría</h5>
+        <button (click)="cerrarModalSubCat()" type="button" class="close" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <form #subcategoriaForm="ngForm" (ngSubmit)="onSumit()">
+        <div class="modal-body text-left">
+          <div class="container-fluid">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-md-9">
+                  <div class="form-group">
+                    <label for="codigo">Nombre: <span style="color:darkred"> *</span></label>
+                    <input type="text" name="codigo"  id="codigo" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                           [(ngModel)]="subcategoria.descripcion" required="" #descripcion="ngModel">
+                    <span class="text-danger"
+                          [hidden]="descripcion.valid || descripcion.pristine">Campo requerido</span>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label for="txtOrden">Orden: <span style="color:darkred"> *</span></label>
+                    <input  type="number"  id="txtOrden" name="txtOrden" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                            [(ngModel)]="subcategoria.orden" required="" #orden="ngModel">
+                    <span class="text-danger"
+                          [hidden]="orden.valid || orden.pristine">Campo requerido</span>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="form-group col-md-5 text-left">
+                  <label for="unidadMedida">Unidad de medida:<span style="color: darkred"> *</span></label>
+                  <div class="input-group">
+
+                    <ng-select id="unidadMedida" name="unidadMedida" class="customSelect" [(ngModel)]="unidadMedidaId"
+                               [items]="listaUnidadesMedida" bindLabel="descripcion" bindValue="id">
+
+                      <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                        <p style="white-space: inherit" class="text-justify">
+                          {{item.descripcion}}
+                        </p>
+                      </ng-template>
+                    </ng-select>
+                  </div>
+                </div>
+                  <div class="col-md-6">
+                  <label for="colorSelect">Nombre del Color:</label>
+                  <div class="input-group">
+                    <ng-select id="colorSelect" class="customSelect" name="colorSelect" style="width: 84%"
+                               class="ng-pristine"
+                               [items]="listaColores" bindLabel="nombre" bindValue="id"
+                               (change)="onColorSelected($event)"
+                               [(ngModel)]="idColor">
+                      <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                        <p style="white-space: inherit" class="text-justify">
+                         {{item.nombre}}
+                        </p>
+                      </ng-template>
+                    </ng-select>
+                    <div class="input-group-prepend">
+                         <button class="btn btn-secondary btn-sm" type="button" (click)="nuevoColor()">
+                           <span class="fa fa-plus"></span></button>
+                     </div>
+                  </div>
+                  </div>
+
+                  <div class="col-md-1">
+                    <div class="form-group">
+                      <label for="txtOrden">Color:</label>
+                      <input name="txtcolor"  disabled = "true" id="txtcolor" class="form-control form-control-sm circleColorsCustomm"
+                             [style.background]="codigoColor">
+                    </div>
+                  </div>
+              </div>
+              <div class="row">
+                <div class="col-md 12 text-center">
+                <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == true" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == false" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                <div>
+                <label class="btn btn-secondary btn-sm mt-0 hand"  for="nuevaImagen" aria-hidden="true"  [ngClass]="{'btn-success': (catalogoImagen != null && catalogoImagen.id)}">
+                  <i *ngIf="catalogoImagen == null" class="fa fa-cloud-upload" (click) = "abrirModalCatImagen()" aria-hidden="true" data-placement="top" title="Buscar Imagen">Nueva Imagen</i>
+                  <i *ngIf="catalogoImagen != null && catalogoImagen.id" class="fa fa-cloud-upload" (click)="editarImagen(catalogoImagen)" aria-hidden="true" data-placement="top" title="Buscar Imagen">Editar</i>
+                </label>
+                <!-- <label *ngIf="imgURL != null" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': archivoSeleccionado || catalogoImagenes.id}">
+                  <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagenTemporal()"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                </label> -->
+                <label *ngIf="catalogoImagen != null && catalogoImagen.id" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': catalogoImagen.id}">
+                  <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagen(subcategoria)"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                </label>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btnRegistrar" type="submit" *ngIf="!subcategoria.id" (submit)="submitted == true" [disabled] ="!subcategoriaForm.form.valid" class="btn btn-success"
+                  data-loading-text="Registrando...">Guardar
+          </button>
+          <button id="btnActualizar"  *ngIf="subcategoria.id" type="submit" (submit)="submitted == true" [disabled] ="!subcategoriaForm.form.valid" class="btn btn-primary"
+                  data-loading-text="Registrando...">Actualizar
+          </button>
+          <button class="btn btn-secondary" type="button" (click)="cerrarModalSubCat()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<app-partida-categoria *ngIf="modalPartidaCategoria.modal" [subCategoriaReceive]="subCategoriaSend"></app-partida-categoria>
+<app-unidad-subcategoria *ngIf="modalUnidadSubCategoria.modal" [subCategoriaReceive]="subCategoriaSend"></app-unidad-subcategoria>
+<app-alta-edicion-colores *ngIf="modalAltaEdicionColores.modal"  [catalogoColoresReceive]="catColoresSend"  (catalogoColoresSaved)='recibirCatColores($event)'></app-alta-edicion-colores>
+<app-alta-edicion-catalogo-imagen *ngIf="modalCatalogoImagen.modal"  [catalogoImagenesReceive]="catImagenesSend"  [moduloReceive]="moduloSend"  (catalogoImagenesDelete)='deleteCatImagenes($event)' (catalogoImagenesSaved)='recibirCatImagenes($event)'></app-alta-edicion-catalogo-imagen>

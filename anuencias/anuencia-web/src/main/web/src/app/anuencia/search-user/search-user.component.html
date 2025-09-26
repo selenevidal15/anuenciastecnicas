@@ -1,0 +1,28 @@
+<section>
+    <div class="input-group">
+        <input  type="text"  class="form-control form-control-sm"  placeholder="Escriba el nombre de usuario" [(ngModel)]="textSearch" autofocus (keydown)="search($event)"/>
+        <div class="input-group-append">
+            <button class="btn btn-primary btn-sm" type="button" (click)="buscarUsuario(textSearch)" aria-hidden="true" data-placement="top" title="Buscar Usuario">
+              <i class="fa fa-search"></i></button>
+        </div>
+    </div>
+    <div class="dropdown show">
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuLink"  [ngClass]="{'show':usuarios.length >0 ,'':usuarios.length == 0}" >
+            <a class="dropdown-item" style="cursor: pointer;" *ngFor="let result of usuarios" (click)="elegirUsuario(result)">{{result.nombreCompleto}}</a>
+        </div>
+    </div>
+</section>
+<!--
+<input  type="text"  class="form-control form-control-sm" list="items"  placeholder="Escriba el nombre de usuario" [(ngModel)]="textSearch" autofocus/>
+<div class="input-group-append">
+    <button class="btn btn-primary btn-sm" type="button" (click)="buscarUsuario(textSearch)" aria-hidden="true" data-placement="top" title="Buscar Usuario">
+        <i class="fa fa-search"></i></button>
+</div>
+&lt;!&ndash; Lista de opciones &ndash;&gt;
+<datalist id="items"  ngModel (ngModelChange)="elegirUsuario($event,seleccionado)">
+    <select ngModel (ngModelChange)="elegirUsuario($event,seleccionado)">
+        <option *ngFor="let result of usuarios"  [ngValue]="seleccionado"> {{result.nombreCompleto}}</option>
+
+    </select>
+
+</datalist>-->

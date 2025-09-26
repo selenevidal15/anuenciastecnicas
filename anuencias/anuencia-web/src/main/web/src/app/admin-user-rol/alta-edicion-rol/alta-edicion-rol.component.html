@@ -1,0 +1,124 @@
+<div *ngIf="modalRolService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white text-left">
+          <h5 class="modal-title" *ngIf="!rol.id">Nuevo rol</h5>
+          <h5 class="modal-title" *ngIf="rol.id">Editar rol</h5>
+
+          <button (click)="modalRolService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #incidenciaForm="ngForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body text-left">
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="txtCodigo">Código <span style="color: darkred">*</span></label>
+                  <input id="txtCodigo" name="txtCodigo" type="text" required="" [disabled]="rol.asignadoUsuarios" [(ngModel)]="rol.codigo" #codigo="ngModel" (keyup)="textRestriccion($event)"
+                    class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" placeholder="Codigo del rol">
+                  <span class="text-danger" [hidden]="codigo.valid || codigo.pristine">Campo requerido</span>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="form-group">
+                  <label for="txtFormatoSalida">Nombre <span style="color: darkred">*</span></label>
+                  <input id="txtFormatoSalida" name="txtFormatoSalida" type="text" required="" [(ngModel)]="rol.formatosalida" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                    placeholder="Nombre corto para el rol, Ej. Recepcionistas" #formatoSalida="ngModel">
+                  <span class="text-danger" [hidden]="formatoSalida.valid || formatoSalida.pristine">Campo requerido</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label for="txtDescripcion">Descripción <span style="color: darkred">*</span></label>
+                  <input id="txtDescripcion" name="txtDescripcion" type="text" required="" [(ngModel)]="rol.descripcion" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                    placeholder="Descripción detallada del rol" #descripcion="ngModel">
+                  <span class="text-danger" [hidden]="descripcion.valid || descripcion.pristine">Campo requerido</span>
+                </div>
+              </div>
+            </div>
+
+            <table class="table table-sm mb-0">
+              <thead>
+                <tr>
+                  <th>
+                    Modulo
+                  </th>
+                  <th>
+                    <div class="d-flex justify-content-between px-4">
+                      Accion
+
+                      <div class="custom-control custom-checkbox">
+                        <input type="checkbox" class="custom-control-input" id="checkAll" name="checkAll" (click)="selecccionarTodos()" [(ngModel)]="checkAllModel">
+                        <label class="custom-control-label" for="checkAll"></label>
+                      </div>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+            </table>
+
+            <div class="container-fluid roles-container px-0">
+              <table class="table table-sm">
+                <!--thead>
+                  <tr>
+                    <th>
+                      Modulo
+                    </th>
+                    <th>
+                      <div class="d-flex justify-content-between px-4">
+                        Accion
+
+                        <div class="custom-control custom-checkbox">
+                          <input type="checkbox" class="custom-control-input" id="checkAll" name="checkAll" (click)="selecccionarTodos()" [(ngModel)]="checkAllModel">
+                          <label class="custom-control-label" for="checkAll"></label>
+                        </div>
+                      </div>
+                    </th>
+                  </tr>
+                </thead-->
+                <tbody>
+                  <tr *ngFor="let modulo of listaModuloAccion">
+                    <th scope="col">{{modulo.formatoSalida}}</th>
+                    <td>
+
+                      <ul class="list-group">
+                        <li class="list-group-item cssAccionModulo" *ngFor="let accion of modulo.listaAccionDto ; index as i">
+                          <div class="d-flex justify-content-between px-1">
+                            {{accion.formatoSalida}}
+
+                            <div class="custom-control custom-checkbox">
+                              <input type="checkbox" class="custom-control-input" id="checkAccionAll{{modulo.codigo+i}}}" name="checkAccionAll{{modulo.codigo+i}}}" [(ngModel)]="accion.asignado">
+                              <label class="custom-control-label" for="checkAccionAll{{modulo.codigo+i}}}"></label>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </td>
+
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" (click)="modalRolService.cerrarModal()">Cancelar</button>
+            <button id="btnRegistrar" type="submit" (submit)="submitted == true" [disabled]="!incidenciaForm.form.valid" class="btn btn-success"
+            data-loading-text="Registrando..."
+            *ngIf="!rol.id">Registrar
+            </button>
+
+            <button id="btnActualizar" type="submit" (submit)="submitted == true" [disabled]="!incidenciaForm.form.valid" class="btn btn-primary"
+            data-loading-text="Registrando..."
+            *ngIf="rol.id">Actualizar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

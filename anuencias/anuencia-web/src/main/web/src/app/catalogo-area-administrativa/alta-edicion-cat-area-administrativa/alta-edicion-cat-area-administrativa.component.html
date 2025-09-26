@@ -1,0 +1,185 @@
+<div *ngIf="modalCatAreaAdministrativaService.modal" class="abrir-modal">
+    <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+      <div class="modal-dialog modal-lg modal-wide">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white text-left">
+            <h5 class="modal-title" *ngIf="!areaAdministrativa.id">Nueva Área Administrativa</h5>
+            <h5 class="modal-title" *ngIf="areaAdministrativa.id">Editar Área Administrativa</h5>
+            <button (click)="modalCatAreaAdministrativaService.cerrarModal()" type="button" class="close" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <!-- Inicia Form Areas Administrativas -->
+          <form #areaAdministrativaForm="ngForm" ngSubmit="onSubmit()">
+            <div class="modal-body text-left">
+              <div class="form-row">
+
+                <!-- Lista de Entidades -->
+                <div class="col-md-12">
+                  <label for="entidad">Entidad: *</label>
+                  <ng-select id="entidad" class="customSelect" name="entidad"
+                             [items]="listaEntidades" bindLabel="formatoSalida" bindValue="id"
+                             (change)="onEntidadSelected()"
+                             [disabled]="!permisoService.getPermission('CATALOGOAREAADMINISTRATIVA','ACCESAR')"
+                             [(ngModel)]="idEntidad" required="">
+                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                      <p style="white-space: inherit" class="text-justify">
+                        {{item.formatoSalida}}
+                      </p>
+                    </ng-template>
+                  </ng-select>
+                </div>
+
+                <div class="col-md-2">
+                  <label for="codigo">Código: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.codigo" required=""
+                         class="form-control ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                         (keyup)="textRestriccion($event)" [disabled]="areaAdministrativa.id"
+                         id="codigo" name="codigo" placeholder="">
+                </div>
+
+                <div class="col-md-10">
+                  <label for="formatoSalida">Nombre: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.formatoSalida" class="form-control"
+                         [disabled]="!permisoService.getPermission('CATALOGOAREAADMINISTRATIVA','ACCESAR')"
+                         id="formatoSalida" name="formatoSalida" placeholder="" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <label for="descripcion">Descripción: *</label>
+                  <textarea name="descripcion" rows="3" cols="80" id="descripcion"
+                            [(ngModel)]="areaAdministrativa.descripcion" name="descripcion"
+                            [disabled]="!permisoService.getPermission('CATALOGOAREAADMINISTRATIVA','ACCESAR')"
+                            class="form-control" style="resize:none;" required="">
+                  </textarea>
+                </div>
+
+				<div class="col-md-2">
+                  <label for="titulo_titular">Titulo: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.titulo_titular" class="form-control"
+                         id="titulo_titular" name="titulo_titular" placeholder="" required="">
+                </div>
+				
+                <div class="col-md-10">
+                  <label for="titular">Nombre Titular: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.titular" class="form-control"
+                         id="titular" name="titular" placeholder="" required="">
+                </div>
+
+                <div class="col-md-12">
+                  <label for="puesto">Puesto: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.puesto" class="form-control"
+                         [disabled]="!permisoService.getPermission('CATALOGOAREAADMINISTRATIVA','ACCESAR')"
+                         id="puesto" name="puesto" placeholder="" required="">
+                </div>
+
+				<div class="col-md-3">
+                  <label for="curp_titular">CURP: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.curp_titular" class="form-control"
+                         id="puesto" name="curp_titular" placeholder="" required="">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="rfc_titular">RFC: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.rfc_titular" class="form-control"
+                         id="puesto" name="rfc_titular" placeholder="" required="">
+                </div>
+                <!-- Lista de Entidades Federativas -->
+                <div class="col-md-3">
+                  <label for="entidadFederativa">Entidad Federativa: *</label>
+                  <ng-select id="entidadFederativa" class="customSelect" name="entidadFederativa" (change)="getMunicipioByEntidadFederativa()"
+                             [items]="listaEntidadesFederativas" bindLabel="descripcion" bindValue="id"
+                             [(ngModel)]="idEntidadFederativa" required="">
+                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                      <p style="white-space: inherit" class="text-justify">
+                        {{item.descripcion}}
+                      </p>
+                    </ng-template>
+                  </ng-select>
+                </div>
+
+                <!-- Lista de Municipios -->
+                <div class="col-md-3">
+                  <label for="municipio">Municipio: *</label>
+                  <ng-select id="idMunicipio" class="customSelect" name="municipio"
+                             [items]="listaMunicipios" bindLabel="descripcion" bindValue="id"
+                             (change)="onMunicipioSelected()"
+                             [(ngModel)]="idMunicipio" required="">
+                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                      <p style="white-space: inherit" class="text-justify">
+                        {{item.descripcion}}
+                      </p>
+                    </ng-template>
+                  </ng-select>
+                </div>
+
+                <div class="col-md-3">
+                  <label for="calle">Calle: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.calle" class="form-control"
+                         id="calle" name="calle" placeholder="" required="">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="numero">Número: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.numero" class="form-control"
+                         id="numero" name="numero" placeholder="" required="">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="colonia">Colonia: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.colonia" class="form-control"
+                         id="colonia" name="colonia" placeholder="" required="">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="localidad">Localidad: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.localidad" class="form-control"
+                         id="localidad" name="localidad" placeholder="" required="">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="codigoPostal">Código Postal: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.codigoPostal" class="form-control"
+                         id="codigoPostal" name="codigoPostal" placeholder="" required="">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="telefonoOficina">Teléfono de Oficina: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.telefonoOficina" class="form-control"
+                         id="telefonoOficina" name="telefonoOficina" placeholder="" required="">
+                </div>
+
+                <div class="col-md-3">
+                  <label for="extension">Extensión: *</label>
+                  <input type="text" [(ngModel)]="areaAdministrativa.extension" class="form-control"
+                         id="extension" name="extension" placeholder="" required="">
+                </div>
+              </div>
+
+              <div class="form-row">
+
+              </div>
+
+            </div>
+            <div class="modal-footer">
+              <button id="btnRegistrar" type="submit" class="btn btn-success"
+                      data-loading-text="Registrando..." *ngIf="!areaAdministrativa.id" [disabled] ="!areaAdministrativaForm.form.valid"
+                      (click)="guardar()">Guardar
+              </button>
+
+              <button id="btnActualizar" type="submit" class="btn btn-primary"
+                      data-loading-text="Registrando..."
+                      *ngIf="areaAdministrativa.id" [disabled] ="!areaAdministrativaForm.form.valid"
+                      (click)="actualizar()">Actualizar
+              </button>
+              <button class="btn btn-secondary" type="button"
+                      (click)="modalCatAreaAdministrativaService.cerrarModal()">Cancelar</button>
+            </div>
+          </form>
+          <!-- Termina Form Areas Administrativas -->
+
+        </div>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,81 @@
+<div *ngIf="modalDocumentoRequeridoService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!documentoRequerido.id">Nueva Configuración Documento Requerido</h5>
+          <h5 class="modal-title" *ngIf="documentoRequerido.id">Editar Configuración Documento Requerido</h5>
+          <button (click)="modalDocumentoRequeridoService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #documentoRequeridoForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="form-group col-md-12">
+                    <label for="partidaSelect">Documento: <span style="color: darkred"> *</span></label>
+                    <ng-select id="partidaSelect" class="customSelect" name="partidaSelect"
+                               class="ng-pristine"
+                               [items]="listaDocumentos" bindLabel="descripcion" bindValue="id"
+                               [(ngModel)]="idDocumento">
+                      <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                        <p style="white-space: inherit" class="text-justify">
+                         {{item.descripcion}}
+                        </p>
+                      </ng-template>
+                    </ng-select>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="tipoAnuencia">Tipo Anuencia:<span style="color: darkred"> *</span></label>
+                      <ng-select id="tipoAnuencia" class="customSelect" name="partidaSelect"
+                                 class="ng-pristine"
+                                 [items]="listaTipoAnuencia" bindLabel="formatoSalida" bindValue="id"
+                                 [(ngModel)]="idTipoAnuencia">
+                        <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                          <p style="white-space: inherit" class="text-justify">
+                            {{item.formatoSalida}}
+                          </p>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="form-row">
+                    <div class="col-md-6">
+                      <h6 class="text-right">¿Optional?<span style="color: darkred"> *</span></h6>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" id="requiereProveedorTrue" name="requiereProveedorOptions" [(ngModel)]="documentoRequerido.opcional" [value]="true">
+                      <label class="form-check-label" for="optionalTrue">Sí</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" id="requiereProveedorFalse" name="requiereProveedorOptions" [(ngModel)]="documentoRequerido.opcional" [value]="false">
+                      <label class="form-check-label" for="optionalFalse">No</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" *ngIf="!documentoRequerido.id" (submit)="submitted == true" [disabled] ="!documentoRequeridoForm.form.valid" class="btn btn-success"
+                    data-loading-text="Registrando...">Guardar
+            </button>
+            <button id="btnActualizar"  *ngIf="documentoRequerido.id" type="submit" (submit)="submitted == true" [disabled] ="!documentoRequeridoForm.form.valid" class="btn btn-primary"
+                    data-loading-text="Registrando...">Actualizar
+            </button>
+            <button class="btn btn-secondary" type="button" (click)="modalDocumentoRequeridoService.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

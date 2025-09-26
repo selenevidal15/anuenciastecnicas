@@ -1,0 +1,335 @@
+<validacion
+  *ngIf="validacionService.modal"
+  [anuenciaValidacion]="anuenciaValidacionSend"
+  (refreshDataSourceBandeja)="refresBandeja($event)"
+  (openModalSeguimientoAtajo)="openModalSeguimiento($event)">
+</validacion>
+<search-anuencia
+  *ngIf="modalBusquedaAnuencia.modal"
+  (listaAnuenciasFound)="renderBandeja($event)">
+</search-anuencia>
+<div class="container-fluid pt-3">
+  <div class="card border-default">
+    <div class="text-white">
+      <div class="row alineacionRow">
+        <div class="col-md-6 p-2 bg-secondary">
+          <div class="col-md-12 text-left">
+            <h6 class="">
+              Bandeja
+            </h6>
+          </div>
+        </div>
+        <div class="col-md-6 bg-secondary">
+          <div class="row">
+            <div class="col-md-4">
+            </div>
+            <div class="col-md-2 text-left">
+            </div>
+            <div class="col-md-6 text-right">
+              <button type="button" class="btn btn-link text-white" (click)="filtroBandejaActivar()" aria-hidden="true" data-placement="top" title="Filtrar"><span class="fa fa-filter"></span> Filtrar</button>
+              <button type="button" class="btn btn-link text-white" (click)="obtenerAnuencias()" aria-hidden="true" data-placement="top" title="Ver Todo"><span class="fa fa-history"></span>&nbsp;Ver Todos</button>
+              <button type="button" class="btn btn-link text-white" (click)="openSearch()" aria-hidden="true" data-placement="top" title="Buscar"><span class="fa fa-search"></span>Buscar</button>
+              <i class="fa fa-question-circle-o fa-lg" aria-hidden="true"  aria-hidden="true" data-placement="top" title="Ayuda" appTooltip (click)="ayudaServiceModal.abrirModal()"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="card-body">
+          <div class="container-fluid container-table">
+            <div clas="container-fluid">
+              <div class="input-group-append" *ngIf="banderaFiltro">
+                <mat-form-field >
+                  <input matInput [(ngModel)]="valor" (keyup)="filterBandeja($event)" placeholder="Filtro">
+                </mat-form-field>
+                <button  style="height: 39px;" class="btn btn-primary btn-sm" type="button"  aria-hidden="true" data-placement="top" title="Limpiar" (click)="limpiarFilter()">
+                  <i class="fa fa-eraser"></i>
+                </button>
+              </div>
+              <table #tableBandeja mat-table [dataSource]="listaAnuenciasDataSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+                <ng-container matColumnDef="#">
+
+                  <th mat-header-cell *matHeaderCellDef class="text-light text-center" style="width: 5em"> <h6>Menú</h6> </th>
+                  <td mat-cell *matCellDef="let element; let i = index" style="width: 5em">
+                    <mat-menu #appMenu="matMenu">
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="Editar"  *ngIf="
+                      ((element.codigoTipoAnuencia == 'DICTAMEN'
+                      && element.codigoEstatusAnuencia !== estatus.ESTATUS_AUTORIZADA
+                      && permisoService.getPermission('BANDEJA','VISUALIZAR_MENU_RESTRINGIDO'))
+                      || (permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU')
+                       && element.codigoTipoAnuencia == 'DICTAMEN')
+                      || (element.codigoTipoAnuencia == 'DICTAMEN'
+                      && element.codigoEstatusAnuencia !== estatus.ESTATUS_AUTORIZADA
+                      && permisoService.getPermission('BANDEJA','MENU_RECEPCION')))
+                      || (validaMenuSolicitante(element) && element.codigoTipoAnuencia == 'DICTAMEN')"
+
+                         (click)="redireccionAnuencia(element)" style="cursor: pointer"
+                      aria-hidden="true" data-placement="top" title="Editar">
+                        <i class="fa fa-pencil" aria-hidden="true"> </i> Ver Anuencia
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="Editar" *ngIf="(element.codigoTipoAnuencia == 'VISTOBUENO'
+                       && element.codigoEstatusAnuencia !== estatus.ESTATUS_AUTORIZADA
+                      && permisoService.getPermission('BANDEJA','VISUALIZAR_MENU_RESTRINGIDO'))
+                      || (permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU') && element.codigoTipoAnuencia == 'VISTOBUENO')
+                      || (element.codigoTipoAnuencia == 'VISTOBUENO' && element.codigoEstatusAnuencia !== estatus.ESTATUS_AUTORIZADA
+                      && permisoService.getPermission('BANDEJA','MENU_RECEPCION'))
+                      || (validaMenuSolicitante(element) && element.codigoTipoAnuencia == 'VISTOBUENO')"
+
+                         (click)="redireccionAnuencia(element)" style="cursor: pointer"
+                      aria-hidden="true" data-placement="top" title="Editar">
+                        <i class="fa fa-pencil" aria-hidden="true"> </i> Ver Visto Bueno
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="Revisar"
+                         *ngIf="((element.codigoEstatusAnuencia !== estatus.OBSERVACIONES_SOLVENTADAS
+                      && element.codigoEstatusAnuencia !== estatus.ESTATUS_ANUENCIA_CONOBSERVACION
+                      && element.codigoEstatusAnuencia !== estatus.ESTATUS_AUTORIZADA
+                      && permisoService.getPermission('BANDEJA','VISUALIZAR_MENU_RESTRINGIDO'))
+                      || permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU') ||
+                      (element.codigoEstatusAnuencia !== estatus.OBSERVACIONES_SOLVENTADAS
+                      && element.codigoEstatusAnuencia !== estatus.ESTATUS_ANUENCIA_CONOBSERVACION
+                      && element.codigoEstatusAnuencia !== estatus.ESTATUS_AUTORIZADA
+                      && permisoService.getPermission('BANDEJA','MENU_RECEPCION'))) && validaMenuSolicitante(element) && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA"
+
+                         (click)="openModalSeguimiento(element)" style="cursor: pointer" aria-hidden="true" data-placement="top" title="Seguimiento">
+                        <i class="fa fa-eye" aria-hidden="true"> </i> Seguimiento
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="Validar" (click)="openModalValidacion(element)" style="cursor: pointer"
+                         *ngIf="(permisoService.getPermission('BANDEJA','VALIDAR_SOLICITUD')
+                         || permisoService.getPermission('BANDEJA','REVISAR_VALIDACION')
+                         || permisoService.getPermission('BANDEJA','APROBAR_VALIDACION'))
+                          && validaMenuSolicitante(element) &&  element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA"
+                      aria-hidden="true" data-placement="top" title="Validación">
+                        <i class="fa fa-check-circle" aria-hidden="true"> </i> Validación
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-controls="anuencia" data-toggle="tab" role="tab" (click)="openObservacionDetalle(element)"
+                         *ngIf="((element.codigoEstatusAnuencia !== estatus.ESTATUS_AUTORIZADA
+                         && permisoService.getPermission('BANDEJA','VISUALIZAR_MENU_RESTRINGIDO')
+                         && permisoService.getPermission('CAPTURA','SOLVENTAR_OBSERVACION')
+                          && permisoService.getPermission('CAPTURA','ENVIAR_CORRECCIONES')
+                          && permisoService.getPermission('CAPTURA','RECIBIR_OBSERVACIONES'))
+                         || permisoService.getPermission('CAPTURA','RECIBIR_OBSERVACIONES_SOLVENTADAS') ||
+                         permisoService.getPermission('CAPTURA','GENERAR_OBSERVACIONES')
+                            || permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU'))
+                            && validaMenuSolicitante(element) && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA">
+
+
+                        <i class="fa fa-bookmark" aria-hidden="true" data-placement="top" title="Clic para ver observaciones" appTooltip aria-hidden="true">
+                        </i> Observaciones
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-controls="clone" (click)="convertToDictamenTecnico(element)"
+                          *ngIf="(element.codigoTipoAnuencia == 'VISTOBUENO'
+                          && permisoService.getPermission('BANDEJA','VISUALIZAR_MENU_RESTRINGIDO')
+                           || (element.codigoTipoAnuencia == 'VISTOBUENO'
+                          && permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU')))
+                         && (element.codigoEstatusAnuencia === 'AUTORIZADA' || element.codigoEstatusAnuencia === 'FINALIZADA')">
+
+                        <i class="fa fa-retweet" aria-hidden="true" data-placement="top" title="Clic para crear dictamen" appTooltip aria-hidden="true">
+                        </i> Convertir a Dictamen técnico
+                      </a>
+
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-controls="cancelar" (click)="cancelarAnuencia(element)"
+                         *ngIf="((element.codigoEstatusAnuencia !== estatus.ESTATUS_AUTORIZADA
+                         && element.codigoEstatusAnuencia !== estatus.ESTATUS_FINALIZADA
+                         && element.codigoEstatusAnuencia !== estatus.ESTATUS_FINALIZADA_RECHAZADA)
+
+                          && permisoService.getPermission('BANDEJA','CANCELAR_ANUENCIA'))
+                          && validaMenuSolicitante(element) && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA">
+                        <i class="fa fa-times" aria-hidden="true" data-placement="top" title="Clic para cancelar anuencia." appTooltip aria-hidden="true">
+                        </i> Cancelar Anuencia
+                      </a>
+                      <mat-divider style="height:5px"></mat-divider>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="Imprimir" (click)="imprimirSolicitud(element.id, element.codigoEstatusAnuencia,'NO')" style="cursor: pointer" aria-hidden="true" data-placement="top"
+                         title="Imprimir"
+                         *ngIf="((permisoService.getPermission('BANDEJA','VISUALIZAR_MENU_RESTRINGIDO') ||
+                                 permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU'))
+                                  || validaMenuSolicitante(element)) && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA">
+                        <i class="fa fa-print" aria-hidden="true"></i> Ver Solicitud
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="Imprimir" (click)="imprimirSolicitud(element.id, element.codigoEstatusAnuencia,'SI')" style="cursor: pointer" aria-hidden="true" data-placement="top"
+                         title="Imprimir"
+                         *ngIf="((permisoService.getPermission('BANDEJA','VISUALIZAR_MENU_RESTRINGIDO') ||
+                                 permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU'))
+                                  || validaMenuSolicitante(element)) && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA">
+                        <i class="fa fa-print" aria-hidden="true"></i> Ver Solicitud (Detallada)
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="ImprimirDictamen" (click)="imprimir(element.id, element.codigoEstatusAnuencia,'NO')" style="cursor: pointer" aria-hidden="true" data-placement="top"
+                         *ngIf="(element.codigoTipoAnuencia == 'DICTAMEN' && permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU') && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA)" title="Imprimir Dictamen">
+                        <i class="fa fa-print" aria-hidden="true"></i> Imprimir Dictamen
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="ImprimirDictamen" (click)="imprimir(element.id, element.codigoEstatusAnuencia,'SI')" style="cursor: pointer" aria-hidden="true" data-placement="top"
+                         *ngIf="(element.codigoTipoAnuencia == 'DICTAMEN' && permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU') && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA)" title="Imprimir Dictamen">
+                        <i class="fa fa-print" aria-hidden="true"></i> Imprimir Dictamen (Detallada)
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="ImprimirVistoBueno" (click)="imprimir(element.id, element.codigoEstatusAnuencia,'NO')" style="cursor: pointer" aria-hidden="true" data-placement="top"
+                         *ngIf="(element.codigoTipoAnuencia == 'VISTOBUENO' && permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU') && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA)" title="Imprimir Vo.Bo.">
+                        <i class="fa fa-print" aria-hidden="true"></i> Imprimir Visto Bueno
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="ImprimirVistoBueno" (click)="imprimir(element.id, element.codigoEstatusAnuencia,'SI')" style="cursor: pointer" aria-hidden="true" data-placement="top"
+                         *ngIf="(element.codigoTipoAnuencia == 'VISTOBUENO' && permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU') && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA)" title="Imprimir Vo.Bo.">
+                        <i class="fa fa-print" aria-hidden="true"></i> Imprimir Visto Bueno (Detallada)
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="Imprimir" (click)="imprimirOficio(element.id, element.codigoEstatusAnuencia)" style="cursor: pointer" aria-hidden="true"
+                         *ngIf="(permisoService.getPermission('BANDEJA','VALIDAR_SOLICITUD') || permisoService.getPermission('BANDEJA','REVISAR_VALIDACION')
+                                 || permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU')) && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA"
+                       data-placement="top" title="Imprimir Oficio de Respuesta">
+                        <i class="fa fa-file-text" aria-hidden="true"></i> Imprimir Oficio de Respuesta
+                      </a>
+                      <a mat-menu-item class="btn btn-light btn-sm" aria-label="Imprimir" (click)="imprimirOficioEnAusencia(element.id, element.codigoEstatusAnuencia)" style="cursor: pointer" aria-hidden="true"
+                         *ngIf="(permisoService.getPermission('BANDEJA','VALIDAR_SOLICITUD') || permisoService.getPermission('BANDEJA','REVISAR_VALIDACION')
+                                 || permisoService.getPermission('BANDEJA','VISUALIZAR_LISTA_MENU')) && element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA"
+                       data-placement="top" title="Imprimir Oficio de Respuesta">
+                        <i class="fa fa-file-text" aria-hidden="true"></i> Imprimir Oficio de Respuesta ACP
+                      </a>
+                    </mat-menu>
+                    <button mat-icon-button [matMenuTriggerFor]="appMenu" aria-hidden="true" data-placement="top" title="Menú" *ngIf="( (element.codigoEstatusAnuencia == estatus.ESTATUS_CANCELADA
+                         && permisoService.getPermission('BANDEJA','VISUALIZAR_INFORMACION_CANCELADA')) || element.codigoEstatusAnuencia !== estatus.ESTATUS_CANCELADA)">
+
+                      <mat-icon><i class="fa fa-list" aria-hidden="true"></i></mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="id">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 5em" class="text-light text-center"><h6>No.</h6>  </th>
+                  <td mat-cell *matCellDef="let element" class="text-center" style="width: 5em" (click)="expandedElement = expandedElement === element ? null : element">
+                  <label for="idAnuenciaLabel" class="btn-link">{{element.id}}</label></td>
+                </ng-container>
+
+                <ng-container matColumnDef="numeroAutorizacionAnuencia">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 15em" class="text-light text-center"> <h6> Oficio de Autorización</h6></th>
+                  <td mat-cell *matCellDef="let element" style="width: 15em" class="text-left" >
+                    {{element.numeroOficioRespuestaAnuencia}}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="fechaSolicitud">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 12em" class="text-light text-center"> <h6>Fecha Registro</h6></th>
+                  <td mat-cell *matCellDef="let element" style="width: 12em" class="text-center"> {{element.fechaSolicitud | date: 'dd\'/\'MM\'/\'y :HH:mm' | lowercase}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="fechaMovimiento">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 12em" class="text-light text-center"> <h6>Fecha Movimiento</h6></th>
+                  <td mat-cell *matCellDef="let element" style="width: 12em" class="text-center"> {{element.fechaMovimiento | date: 'dd\'/\'MM\'/\'y :HH:mm' | lowercase}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="catalogoEntidadesDto">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 35em" class="text-light text-center"><h6>Dependencia</h6>  </th>
+                  <td mat-cell *matCellDef="let element" style="width: 35em" class="text-left"> {{element.formatoSalidaEntidad}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="tipoAnuenciaDto">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 8em" class="text-light text-center"><h6>Tipo</h6> </th>
+                  <td mat-cell *matCellDef="let element" style="width: 8em" class="text-center">
+                    <h6>
+                      <span class="badge badge-pill"
+                      [ngClass]="{'badge-dictamen': element.codigoTipoAnuencia == 'DICTAMEN',
+                                  'badge-visto-bueno': element.codigoTipoAnuencia == 'VISTOBUENO'}">
+                        {{element.formatoSalidaTipoAnuencia}}
+                      </span>
+                    </h6>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="usuarioSolicitante">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 12em" class="text-light text-center"> <h6>Responsable</h6> </th>
+                  <td mat-cell *matCellDef="let element" style="width: 12em" class="text-left" > {{element.usuarioSolicitante}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="lotes">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 6em" class="text-light text-center"> <h6>Lotes</h6> </th>
+                  <td mat-cell *matCellDef="let element" style="width: 6em" class="text-center"><label class="mb-0" *ngIf="element.cantidadLotesAnuencia !== null">{{element.cantidadLotesAnuencia | number}}</label>
+                  <label class="mb-0" *ngIf="element.cantidadLotesAnuencia === null">0</label></td>
+                </ng-container>
+
+                <ng-container matColumnDef="montoTotalAnuencia">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 11em" class="text-light text-center">
+                    <h6>Total</h6>
+                  </th>
+                  <td mat-cell *matCellDef="let element" style="width: 11em" class="text-right" ><label class="mb-0" *ngIf="element.montoTotalAnuencia !== null">{{element.montoTotalAnuencia.toFixed(2) | currency: 'es': ''}}</label>
+                   <label class="mb-0" *ngIf="element.montoTotalAnuencia === null">0.00</label></td>
+                </ng-container>
+
+                <ng-container matColumnDef="estado">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 12em" class="text-light text-center"> <h6>Estatus</h6> </th>
+                  <td mat-cell *matCellDef="let element" style="width: 12em" class="text-center" >
+                    <h6><span class="badge badge-pill"
+                      [ngClass]="{'badge-primary': element.codigoEstatusAnuencia == 'ENVALIDACION',
+                                  'badge-secondary': element.codigoEstatusAnuencia == 'REGISTROINTERNO',
+                                  'badge-success': element.codigoEstatusAnuencia == 'AUTORIZADA' || element.codigoEstatusAnuencia == 'FINALIZADA',
+                                  'badge-danger': element.codigoEstatusAnuencia == 'RECHAZADA' || element.codigoEstatusAnuencia == 'CANCELADA' || element.codigoEstatusAnuencia == 'FINALIZADA_RECHAZADA',
+                                  'badge-warning': element.codigoEstatusAnuencia == 'CONOBSERVACIONES',
+                                  'badge-info-2': element.codigoEstatusAnuencia == 'RECIBIDA',
+                                  'badge-info': element.codigoEstatusAnuencia == 'FIRMADICTAMEN' || element.codigoEstatusAnuencia == 'FIRMAOFICIO',
+                                  'badge-valida-firma': element.codigoEstatusAnuencia == 'VALIDADAPARAFIRMA',
+                                  'badge-mdb-default': element.codigoEstatusAnuencia == 'ENVIADA',
+                                  'badge-dark-unique': element.codigoEstatusAnuencia == 'CALIFICADA',
+                                  'badge-wall-2': element.codigoEstatusAnuencia == 'PRE_VALIDADA',
+                                  'badge-warning-dark': element.codigoEstatusAnuencia == 'OBSERVACIONESSOLVENTADAS'}">
+                      {{element.formatoSalidaEstatusAnuencia}}
+                    </span></h6>
+                </ng-container>
+
+                <ng-container matColumnDef="proceso">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 3em" class="text-light text-center"><h6></h6> </th>
+                  <td mat-cell *matCellDef="let element" style="width: 3em" class="text-center">
+                    <h6 *ngIf="element.codigoEstatusAnuencia != 'REGISTROINTERNO'">
+                      <span class="badge badge-pill dot text-white"
+                      [ngClass]="{'bg-warning' : element.preValidacion && element.codigoEstatusAnuencia != 'REGISTROINTERNO',
+                                  'bg-primary': !element.preValidacion && element.codigoEstatusAnuencia != 'REGISTROINTERNO'}"
+                                  style="cursor: pointer"  title= "{{element.preValidacion ? 'Pre-Validación' : 'Validación'}}"  >
+                        {{element.preValidacion ? 'P' : 'V'}}
+                      </span>
+                    </h6>
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="cuentaObservacion">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header style="width: 3em" class="text-light text-center"><h6># Observ</h6> </th>
+                    <td mat-cell *matCellDef="let element" style="width: 3em" class="text-center">
+                      <h6>
+                        <span *ngIf="element.cuentaObservacion > 1">
+                          {{element.cuentaObservacion}}
+                          <span class="fa fa-calendar fa-lg text-danger"></span>
+                        </span>
+                      </h6>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="expandedDetail">
+                  <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsAnuencia.length">
+                    <div class="example-element-detail"
+                         [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                      <div class="example-element-description text-left">
+                        {{element.justificacion}}
+                      </div>
+                    </div>
+                  </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumnsAnuencia" class="encabezado"></tr>
+                <tr mat-row *matRowDef="let element; columns: displayedColumnsAnuencia;"
+                    class="example-element-row"
+                    [class.example-expanded-row]="expandedElement === element">{{element}}
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+              </table>
+              <mat-paginator [pageSizeOptions]="[10, 20]" showFirstLastButtons></mat-paginator>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-observacion-detalle
+        *ngIf="modalObservacionDetalleService.modal"
+        [paramObservacionDetalle]="paramObservacionSend"
+        (refreshDataSourceBandejaReceive)="refresBandeja($event)"
+        (abrirModalSeguimiento)="abrirModalSegumientoFuncion($event)">
+</app-observacion-detalle>
+
+<seguimiento
+        *ngIf="seguimientoService.modal"
+        [paqueteUpdateSeguimiento]="paqueteSeguimientoSend"
+        [anuenciaSeguimiento]="anuenciaSeguimientoSend"
+        (refreshDataSourceBandeja)="refresBandeja($event)"
+        (openDetalleObservacion)="openDetalleObservacion($event)">
+</seguimiento>
+<app-ayuda *ngIf="ayudaServiceModal.modal"></app-ayuda>

@@ -1,0 +1,67 @@
+<div *ngIf="modalProgramaService.modal" class="abrir-modal">
+  <div class="modal" style="display:block; z-index:1010!important;" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl" style="background-color: white;pointer-events: auto;">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white text-left">
+          <h5 *ngIf="programa.id; else emptyId" class="modal-title">Editar programa: {{ programa.codigo }}</h5>
+          <ng-template #emptyId>
+            <h5 class="modal-title">Alta de programa</h5>
+          </ng-template>
+          <button type="button" class="close" aria-label="Close"
+            (click)="modalProgramaService.cerrarModal()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+      <form #programaForm="ngForm" (ngSubmit)="onSubmit()" autocomplete="off">
+        <div class="modal-body text-left">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="codigo">Código<span style="color:darkred"> *</span></label>
+                  <input type="text" id="codigo" name="codigo"
+                    [(ngModel)]="programa.codigo" #codigo="ngModel"
+                    class="form-control form-control-sm">
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="descripcion">Descripción<span style="color:darkred"> *</span></label>
+                  <input id="descripcion" name="descripcion" type="text"
+                    class="form-control form-control-sm"
+                    [(ngModel)]="programa.descripcion" #descripcion="ngModel">
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <div class="form-group">
+                  <label for="orden">Orden<span style="color:darkred"> *</span></label>
+                  <input id="orden" name="orden"
+                    type="text" maxlength="2"
+                    class="form-control form-control-sm"
+                    [(ngModel)]="programa.orden" #orden="ngModel"
+                    (keypress)="maxLengthCheck($event, orden)">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" id="btnRegistrar" #btnRegistrar
+            [ngClass]="programa.id ? 'btn btn-primary' : 'btn btn-success'"
+            (submit)="submitted == true"
+            [disabled]="activarBotonRegistrar"
+            data-loading-text="Registrando...">{{ programa.id ? 'Actualizar' : 'Guardar' }}
+          </button>
+          <button type="button" class="btn btn-secondary"
+            (click)="modalProgramaService.cerrarModal()">Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

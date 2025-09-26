@@ -1,0 +1,135 @@
+<div *ngIf="modalSubtipoDocumentoService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-lg modal-wide">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!subtipoDocumento.id">Nuevo Subtipo</h5>
+          <h5 class="modal-title" *ngIf="subtipoDocumento.id">Editar Subtipo</h5>
+          <button (click)="modalSubtipoDocumentoService.cerrarModal()"
+            type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <!-- Inicia Form Subtipos de Documento -->
+        <form #subtipoDocumentoForm="ngForm" ngSubmit="onSubmit()">
+          <div class="modal-body text-left">
+            <div class="form-group">
+              <div class="row">
+
+                <!-- Lista de Tipos de Documento -->
+                <div class="col-md-4">
+                  <label for="selectTipoDocumento">Tipo: <span style="color:darkred"> *</span></label>
+                  <ng-select id="selectTipoDocumento" class="customSelect"
+                    name="selectTipoDocumento"
+                    [items]="listaTiposDocumento" bindLabel="descripcion" bindValue="id"
+                    [(ngModel)]="idTipoDocumento" (change)="onTipoDocumentoSelected()">
+                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                      <p style="white-space: inherit" class="text-justify">
+                        {{item.descripcion}}
+                      </p>
+                    </ng-template>
+                  </ng-select>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                  <label for="descripcion">Nombre: <span style="color:darkred"> *</span></label>
+                  <input type="text" [(ngModel)]="subtipoDocumento.descripcion"
+                    class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                     id="descripcion" name="descripcion"
+                    placeholder="" required="" #descripcion="ngModel">
+                    <span class="text-danger"
+                          [hidden]="descripcion.valid || descripcion.pristine">Campo requerido</span>
+                </div>
+                </div>
+
+                <div class="col-md-2">
+                  <div class="form-group">
+                  <label for="orden">Orden: <span style="color:darkred"> *</span></label>
+                  <input type="number" [(ngModel)]="subtipoDocumento.orden"
+                    class="form-control" id="orden" name="orden"
+                    placeholder="" required="" #orden="ngModel">
+                    <span class="text-danger"
+                          [hidden]="orden.valid || orden.pristine">Campo requerido</span>
+                </div>
+                </div>
+                  </div>
+                  <br>
+                <div class="row">
+                <div class="col-md-5">
+                  <label for="colorSelect">Nombre del Color:</label>
+                  <div class="input-group">
+                    <ng-select id="colorSelect" class="customSelect" name="colorSelect" style="width: 89%"
+                               class="ng-pristine"
+                               [items]="listaColores" bindLabel="nombre" bindValue="id"
+                               (change)="onColorSelected($event)"
+                               [(ngModel)]="idColor">
+                      <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                        <p style="white-space: inherit" class="text-justify">
+                         {{item.nombre}}
+                        </p>
+                      </ng-template>
+                    </ng-select>
+                    <div class="input-group-prepend">
+                         <button class="btn btn-secondary btn-sm" type="button" (click)="nuevoColor()">
+                           <span class="fa fa-plus"></span></button>
+                     </div>
+                  </div>
+                </div>
+
+                <div class="col-md-1">
+                  <div class="form-group">
+                    <label for="txtOrden">Color:</label>
+                    <input name="txtcolor"  disabled = "true" id="txtcolor" class="form-control form-control-sm circleColorsCustomm"
+                           [style.background]="codigoColor">
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == true" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                  <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == false" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                  <div>
+                  <label class="btn btn-secondary btn-sm mt-0 hand"  for="nuevaImagen" aria-hidden="true"  [ngClass]="{'btn-success': (catalogoImagen != null && catalogoImagen.id)}">
+                    <i *ngIf="catalogoImagen == null" class="fa fa-cloud-upload" (click) = "abrirModalCatImagen()" aria-hidden="true" data-placement="top" title="Buscar Imagen">Nueva Imagen</i>
+                    <i *ngIf="catalogoImagen != null && catalogoImagen.id" class="fa fa-cloud-upload" (click)="editarImagen(catalogoImagen)" aria-hidden="true" data-placement="top" title="Buscar Imagen">Editar</i>
+                  </label>
+                  <!-- <label *ngIf="imgURL != null" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': archivoSeleccionado || catalogoImagenes.id}">
+                    <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagenTemporal()"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                  </label> -->
+                  <label *ngIf="catalogoImagen != null && catalogoImagen.id" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': catalogoImagen.id}">
+                    <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagen(subtipoDocumento)"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                  </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" class="btn btn-success"
+              data-loading-text="Registrando..." *ngIf="!subtipoDocumento.id"
+              (click)="guardar()" [disabled] ="!subtipoDocumentoForm.form.valid">
+              Guardar
+            </button>
+
+            <button id="btnActualizar" type="submit" class="btn btn-primary"
+              data-loading-text="Actualizando..." *ngIf="subtipoDocumento.id"
+              (click)="actualizar()" [disabled] ="!subtipoDocumentoForm.form.valid">
+              Actualizar
+            </button>
+
+            <button class="btn btn-secondary" type="button"
+              (click)="modalSubtipoDocumentoService.cerrarModal()">
+              Cancelar
+            </button>
+          </div>
+        </form>
+        <!-- Termina Form Subtipos de Documento -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-alta-edicion-colores *ngIf="modalAltaEdicionColores.modal"  [catalogoColoresReceive]="catColoresSend"  (catalogoColoresSaved)='recibirCatColores($event)'></app-alta-edicion-colores>
+<app-alta-edicion-catalogo-imagen *ngIf="modalCatalogoImagen.modal"  [catalogoImagenesReceive]="catImagenesSend"  [moduloReceive]="moduloSend"  (catalogoImagenesDelete)='deleteCatImagenes($event)' (catalogoImagenesSaved)='recibirCatImagenes($event)'></app-alta-edicion-catalogo-imagen>

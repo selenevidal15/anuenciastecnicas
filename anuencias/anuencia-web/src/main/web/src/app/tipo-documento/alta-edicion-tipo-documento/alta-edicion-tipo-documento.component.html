@@ -1,0 +1,133 @@
+<div *ngIf="modalTipoDocumentoService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-lg modal-wide">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!tipoDocumento.id">
+            Nuevo Tipo de Documento
+          </h5>
+          <h5 class="modal-title" *ngIf="tipoDocumento.id">
+            Editar Tipo de Documento
+          </h5>
+          <button type="button" class="close" aria-label="Close"
+            (click)="modalTipoDocumentoService.cerrarModal()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <!-- Inicia Form TipoDocumento -->
+        <form #tipoDocumentoForm="ngForm" ngSubmit="onSubmit()">
+          <div class="modal-body text-left">
+            <div class="form-group">
+              <div class="form-row">
+                <div class="col-md-9">
+                  <label for="txtDescripcion">
+                    Nombre: <span style="color: darkred">*</span>
+                  </label>
+                  <input id="txtDescripcion" name="txtDescripcion" type="text" required
+                    class="form-control ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                    placeholder="Nombre del tipo de documento"
+                    [(ngModel)]="tipoDocumento.descripcion"
+                    #descripcion="ngModel">
+                    <span class="text-danger"
+                      [hidden]="descripcion.valid || descripcion.pristine">
+                      Campo requerido
+                    </span>
+                  </div>
+                <div class="col-md-3">
+                  <label for="txtCodigo">
+                    Orden: <span style="color: darkred">*</span>
+                  </label>
+                  <input id="txtCodigo" name="txtCodigo" type="number" required
+                         class="form-control"
+                         placeholder="Orden"
+                         [(ngModel)]="tipoDocumento.orden"
+                         #codigo="ngModel">
+                </div>
+                  </div>
+                  <br>
+                <div class="row">
+                  <div class="col-md-9">
+                  <label for="colorSelect">Nombre del Color:</label>
+                  <div class="input-group">
+                    <ng-select id="colorSelect" class="customSelect" name="colorSelect" style="width: 89%"
+                               class="ng-pristine"
+                               [items]="listaColores" bindLabel="nombre" bindValue="id"
+                               (change)="onColorSelected($event)"
+                               [(ngModel)]="idColor">
+                      <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                        <p style="white-space: inherit" class="text-justify">
+                         {{item.nombre}}
+                        </p>
+                      </ng-template>
+                    </ng-select>
+                    <div class="input-group-prepend">
+                         <button class="btn btn-secondary btn-sm" type="button" (click)="nuevoColor()">
+                           <span class="fa fa-plus"></span></button>
+                     </div>
+                  </div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label for="txtOrden">Color:</label>
+                      <input name="txtcolor"  disabled = "true" id="txtcolor" class="form-control form-control-sm circleColorsCustomm"
+                             [style.background]="codigoColor">
+                    </div>
+                  </div>
+                </div>
+                <br>
+                <div class="row">
+                  <div class="col-md 12 text-center">
+                  <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == true" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                  <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == false" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                  <div>
+                  <label class="btn btn-secondary btn-sm mt-0 hand"  for="nuevaImagen" aria-hidden="true"  [ngClass]="{'btn-success': (catalogoImagen != null && catalogoImagen.id)}">
+                    <i *ngIf="catalogoImagen == null" class="fa fa-cloud-upload" (click) = "abrirModalCatImagen()" aria-hidden="true" data-placement="top" title="Buscar Imagen">Nueva Imagen</i>
+                    <i *ngIf="catalogoImagen != null && catalogoImagen.id" class="fa fa-cloud-upload" (click)="editarImagen(catalogoImagen)" aria-hidden="true" data-placement="top" title="Buscar Imagen">Editar</i>
+                  </label>
+                  <!-- <label *ngIf="imgURL != null" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': archivoSeleccionado || catalogoImagenes.id}">
+                    <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagenTemporal()"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                  </label> -->
+                  <label *ngIf="catalogoImagen != null && catalogoImagen.id" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': catalogoImagen.id}">
+                    <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagen(tipoDocumento)"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                  </label>
+                  </div>
+                </div>
+                </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" class="btn btn-success"
+              data-loading-text="Registrando..."
+              *ngIf="!tipoDocumento.id"
+              [disabled]="!tipoDocumentoForm.form.valid"
+              (click)="guardar()"
+              (submit)="submitted == true">
+              Guardar
+            </button>
+
+            <button id="btnActualizar" type="submit" class="btn btn-primary"
+              data-loading-text="Actualizando..."
+              *ngIf="tipoDocumento.id"
+              [disabled]="!tipoDocumentoForm.form.valid"
+              (click)="actualizar()"
+              (submit)="submitted == true">
+              Actualizar
+            </button>
+            <button class="btn btn-secondary" type="button"
+              (click)="modalTipoDocumentoService.cerrarModal()">
+              Cancelar
+            </button>
+          </div>
+        </form>
+        <!-- Termina form TipoDocumento -->
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-alta-edicion-colores *ngIf="modalAltaEdicionColores.modal"  [catalogoColoresReceive]="catColoresSend"  (catalogoColoresSaved)='recibirCatColores($event)'></app-alta-edicion-colores>
+<app-alta-edicion-catalogo-imagen *ngIf="modalCatalogoImagen.modal"  [catalogoImagenesReceive]="catImagenesSend"  [moduloReceive]="moduloSend"  (catalogoImagenesDelete)='deleteCatImagenes($event)' (catalogoImagenesSaved)='recibirCatImagenes($event)'></app-alta-edicion-catalogo-imagen>

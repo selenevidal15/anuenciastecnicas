@@ -1,0 +1,279 @@
+<div *ngIf="validacionService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title">Validación</h5>
+          <!--h5 class="modal-title pl-4">{{anuenciaValidacion.descripcion}}</h5-->
+          <i class="fa fa-question-circle-o fa-lg" aria-hidden="true"  aria-hidden="true" data-placement="top" title="Ayuda" appTooltip></i>
+        </div>
+
+        <div class="modal-body">
+          <div class="card">
+            <!--div class="card-header text-left">
+
+            </div-->
+
+            <div class="card-body pb-0">
+              <div class="row">
+                <div class="col-md-7 d-flex align-items-stretch">
+                  <div class="card mb-3">
+                    <div class="card-header text-left py-1">
+                      <!--b *ngIf="actividad.nodoDto"><span class="text-danger">Actividad pendiente</span> </b-->
+                      <b><span class="text-dark">Datos de la solicitud</span></b>
+                    </div>
+
+                    <div class="card-body py-1 text-left">
+                      <div class="row pt-3">
+                        <div class="col-sm-6">
+                          <div class="row">
+                            <!-- <div class="col-sm-4 pr-0 pb-1">
+                              <small><b>Folio interno:</b></small>
+                            </div>
+                            <div class="col-sm-8 pr-0 pb-1">
+                              <small>{{anuenciaValidacion.folioInternoSolicitud}}</small>
+                            </div> -->
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>No. Oficio Sol:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaValidacion.numeroOficioSolicitud}}</small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>No. Requisicion:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaValidacion.numeroRequisicion}}</small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>No. Anuencia:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaValidacion.id}}</small>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 px-1">
+                          <div class="row">
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Fecha solicitud:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaValidacion.fechaSolicitud | date: 'dd/MM/yyyy HH:mm' | lowercase}}</small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Fecha oficio:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaValidacion.fechaOficioSolicitud | date: 'dd/MM/yyyy HH:mm' | lowercase}}</small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Tipo:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small><span class="badge badge-pill"
+                              [ngClass]="{'badge-dictamen': anuenciaValidacion.tipoAnuenciaDto.codigo == 'DICTAMEN',
+                                          'badge-visto-bueno': anuenciaValidacion.tipoAnuenciaDto.codigo == 'VISTOBUENO'}">
+                                {{anuenciaValidacion.tipoAnuenciaDto != null ? anuenciaValidacion.tipoAnuenciaDto.formatoSalida: ''}}
+                              </span></small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Estatus:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small><span class="badge badge-pill" [ngClass]="{'badge-primary': anuenciaValidacion.estatusAnuenciaDto.codigo == 'ENVALIDACION',
+                                          'badge-secondary': anuenciaValidacion.estatusAnuenciaDto.codigo == 'REGISTROINTERNO',
+                                          'badge-success': anuenciaValidacion.estatusAnuenciaDto.codigo == 'AUTORIZADA' || anuenciaValidacion.estatusAnuenciaDto.codigo == 'FINALIZADA',
+                                          'badge-danger': anuenciaValidacion.estatusAnuenciaDto.codigo == 'RECHAZADA' || anuenciaValidacion.estatusAnuenciaDto.codigo == 'CANCELADA' || anuenciaValidacion.estatusAnuenciaDto.codigo == 'FINALIZADA_RECHAZADA',
+                                          'badge-warning': anuenciaValidacion.estatusAnuenciaDto.codigo == 'CONOBSERVACIONES',
+                                          'badge-info-2': anuenciaValidacion.estatusAnuenciaDto.codigo == 'RECIBIDA',
+                                          'badge-info': anuenciaValidacion.estatusAnuenciaDto.codigo == 'FIRMADICTAMEN' || anuenciaValidacion.estatusAnuenciaDto.codigo == 'FIRMAOFICIO',
+                                          'badge-valida-firma': anuenciaValidacion.estatusAnuenciaDto.codigo == 'VALIDADAPARAFIRMA',
+                                          'badge-mdb-default': anuenciaValidacion.estatusAnuenciaDto.codigo == 'ENVIADA',
+                                          'badge-dark-unique': anuenciaValidacion.estatusAnuenciaDto.codigo == 'CALIFICADA',
+                                          'badge-wall-2': anuenciaValidacion.estatusAnuenciaDto.codigo == 'PRE_VALIDADA',
+                                          'badge-warning-dark': anuenciaValidacion.estatusAnuenciaDto.codigo == 'OBSERVACIONESSOLVENTADAS'}">
+                                {{anuenciaValidacion.estatusAnuenciaDto != null ? anuenciaValidacion.estatusAnuenciaDto.formatoSalida: ''}}
+                              </span></small>
+                              <i class="fa fa-flag-checkered fa-lg text-success" aria-hidden="true" *ngIf="anuenciaValidacion.finalizada" aria-hidden="true" data-placement="top" title="Finalizada" appTooltip></i>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-5 pl-0">
+                  <div class="card mb-3" [ngClass]="{'border-primary': canCalificar, 'border-success': !canCalificar}">
+                    <div class="card-header text-left py-1">
+                      <!--b *ngIf="actividad.nodoDto"><span class="text-danger">Actividad pendiente</span> </b-->
+                      <b><span class="text-dark">Validación </span> <span class="fa fa-check-circle text-success fa-lg" *ngIf="!canCalificar && (anuenciaValidacion.estatusAnuenciaDto.codigo == 'CALIFICADA' || anuenciaValidacion.estatusAnuenciaDto.codigo == 'AUTORIZADA' || anuenciaValidacion.estatusAnuenciaDto.codigo == 'RECHAZADA')"></span></b>
+                      <div class="float-right pr-0 py-0">
+                        <div class="d-flex flex-row-reverse bd-highlight py-0 text-center">
+                          <span class="border border-success mr-2 order-2 py-0 head-calificacion rounded">Si</span>
+                          <span class="border border-danger order-1 py-0 head-calificacion rounded">No</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="card-body p-0">
+                      <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-1">
+                          Cumple con documentos:
+                          <div class="form-check form-check-inline p-0 m-0">
+                            <div class="custom-control custom-radio pr-4">
+                              <input type="radio" class="custom-control-input" id="cumpleDocsRadioYes" name="cumpleDocsRadio"
+                              (click)="setCumpleDocs(true)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumpleDocsRadioYes>
+                              <label class="custom-control-label" for="cumpleDocsRadioYes"></label>
+                            </div>
+
+                            <div class="custom-control custom-radio">
+                              <input type="radio" class="custom-control-input" id="cumpleDocsRadioNo" name="cumpleDocsRadio"
+                              (click)="setCumpleDocs(false)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumpleDocsRadioNo>
+                              <label class="custom-control-label" for="cumpleDocsRadioNo"></label>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-1">
+                          Cumple con lineamientos:
+                          <div class="form-check form-check-inline p-0 m-0">
+                            <div class="custom-control custom-radio pr-4">
+                              <input type="radio" class="custom-control-input" id="cumpleLinesYes" name="cumpleLines"
+                              (click)="setCumpleLines(true)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumpleLinesYes>
+                              <label class="custom-control-label" for="cumpleLinesYes"></label>
+                            </div>
+
+                            <div class="custom-control custom-radio">
+                              <input type="radio" class="custom-control-input" id="cumpleLinesNo" name="cumpleLines"
+                              (click)="setCumpleLines(false)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumpleLinesNo>
+                              <label class="custom-control-label" for="cumpleLinesNo"></label>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-1">
+                          Cumple con precio de mercado:
+                          <div class="form-check form-check-inline p-0 m-0">
+                            <div class="custom-control custom-radio pr-4">
+                              <input type="radio" class="custom-control-input" id="cumplePrecioYes" name="cumplePrecio"
+                              (click)="setCumplePrecio(true)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumplePrecioYes>
+                              <label class="custom-control-label" for="cumplePrecioYes"></label>
+                            </div>
+
+                            <div class="custom-control custom-radio">
+                              <input type="radio" class="custom-control-input" id="cumplePrecioNo" name="cumplePrecio"
+                              (click)="setCumplePrecio(false)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumplePrecioNo>
+                              <label class="custom-control-label" for="cumplePrecioNo"></label>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center py-1">
+                          Cumple con análisis de factibilidad:
+                          <div class="form-check form-check-inline p-0 m-0">
+                            <div class="custom-control custom-radio pr-4">
+                              <input type="radio" class="custom-control-input" id="cumpleFactYes" name="cumpleFact"
+                              (click)="setCumpleFact(true)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumpleFactYes>
+                              <label class="custom-control-label" for="cumpleFactYes"></label>
+                            </div>
+
+                            <div class="custom-control custom-radio">
+                              <input type="radio" class="custom-control-input" id="cumpleFactNo" name="cumpleFact"
+                              (click)="setCumpleFact(false)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumpleFactNo>
+                              <label class="custom-control-label" for="cumpleFactNo"></label>
+                            </div>
+                          </div>
+                        </li>
+                        <li *ngIf="anuenciaValidacion.tipoAnuenciaDto.codigo == 'DICTAMEN'" class="list-group-item d-flex justify-content-between align-items-center py-1">
+                          Cumple con presupuesto autorizado:
+                          <div class="form-check form-check-inline p-0 m-0">
+                            <div class="custom-control custom-radio pr-4">
+                              <input type="radio" class="custom-control-input" id="cumplePresupuestoYes" name="cumplePresupuesto"
+                                     (click)="setCumplePresupuesto(true)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumplePresupuestoYes>
+                              <label class="custom-control-label" for="cumplePresupuestoYes"></label>
+                            </div>
+
+                            <div class="custom-control custom-radio">
+                              <input type="radio" class="custom-control-input" id="cumplePresupuestoNo" name="cumplePresupuesto"
+                                     (click)="setCumplePresupuesto(false)" [disabled]="!canCalificar || (!permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') && !permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))" #cumplePresupuestoNo>
+                              <label class="custom-control-label" for="cumplePresupuestoNo"></label>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="container-fluid container-table">
+                <table class="table table-bordered table-condensed table-sm">
+                  <thead class="bg-secondary text-white">
+                    <tr class="row row-table">
+                      <th class="col-sm-1"></th>
+                      <th class="col-sm-2">Descripción</th>
+                      <th class="col-sm-2">Fecha Registro</th>
+                      <th class="col-sm-2">Usuario Realiza</th>
+                      <th class="col-sm-2">Fecha Realiza</th>
+                      <th class="col-sm-3">Observación</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item of actividades" class="row row-table">
+                      <td class="col-sm-1 text-center align-middle">
+                        <i class="fa fa-arrow-circle-right text-danger fa-lg" *ngIf="item.codigoTipoActividad == 'TAREA_ENVIAR'"></i>
+                        <i class="fa fa-arrow-circle-down text-info fa-lg" *ngIf="item.codigoTipoActividad == 'TAREA_RECIBIR'"></i>
+                        <i class="fa fa-user text-primary fa-lg" *ngIf="item.codigoTipoActividad == 'TAREA_USUARIO'"></i>
+                      </td>
+                      <td class="col-sm-2 text-left">{{item.nodoDto.descripcion}}</td>
+                      <td class="col-sm-2">{{item.fechaRegistro | date: 'dd/MM/yyyy HH:mm' | lowercase}}</td>
+                      <td class="col-sm-2 text-left">{{item.codigoUsuarioRealiza ? item.codigoUsuarioRealiza : 'sistema'}}</td>
+                      <td class="col-sm-2">{{item.fechaRealiza| date: 'dd/MM/yyyy HH:mm' | lowercase}}</td>
+                      <td class="col-sm-3 text-left">
+                        <p *ngIf="item.observacion" class="text-danger">{{item.observacion}}</p>
+                        <p *ngIf="!item.observacion">Sin observación</p>
+                  </tbody>
+                </table>
+                <div class="col-md-12 text-left px-0 mx-0" *ngIf="canCalificar && permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD')">
+                  <div class="form-group input-group-sm">
+                    <label for="textObservacion">Observación</label>
+                    <textarea [(ngModel)]="anuenciaValidacion.observacionAutorizacion" [maxLength]="250" placeholder="Capturar observación" class="form-control" id="textObservacion" rows="2"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="calificar" name="calificar"
+          (click)="calificar()" *ngIf="canCalificar && (permisoService.getPermission('BANDEJA', 'VALIDAR_SOLICITUD') || permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD'))">Validar</button>
+
+          <button type="button" class="btn btn-info" id="calificar" name="calificar"
+          (click)="habilitarCalificacion()" *ngIf="canEditar && permisoService.getPermission('BANDEJA', 'RE_VALIDAR_SOLICITUD')">Editar</button>
+
+          <button type="button" class="btn btn-warning" id="des_validar" name="des_validar"
+          (click)="desValidar()" *ngIf="canDesValidar && permisoService.getPermission('BANDEJA', 'DES_VALIDAR')">Des-validar</button>
+
+          <button type="button" class="btn btn-success" id="aprobar" name="aprobar"
+          (click)="aprobarCalificacion()" *ngIf="canAprobar && permisoService.getPermission('BANDEJA', 'APROBAR_VALIDACION')">Aprobar Validación</button>
+
+         <button type="button" class="btn btn-success" id="seguimiento" name="seguimiento"
+                  (click)="openModalSeguimiento()" *ngIf="anuenciaValidacion.id">Seguimiento</button>
+          <button type="button"  class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<seguimiento *ngIf="modalSeguimientoService.modal" [anuenciaSeguimiento]="anuenciaSeguimientoSend"></seguimiento>
+<firmar-anuencia *ngIf="modalFirma.modal" [paramAnuenciaUpl]="anuenciaValidacion" [hashDoc]="hashDocumentosAnuencia" [hashLote]="hashDocumentosLote" (validaFirma)='autorizarAnuencia($event)'></firmar-anuencia>
+<div id="widgets"></div>

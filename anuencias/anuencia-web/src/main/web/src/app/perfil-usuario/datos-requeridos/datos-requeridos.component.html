@@ -1,0 +1,111 @@
+<router-outlet></router-outlet>
+<div class="container-fluid pt-3">
+  <div class="card border-default">
+    <div class="row alineacionRow text-white">
+      <div class="col-md-12 p-2 bg-secondary">
+        <div class="col-md-12 text-left">
+          <h6 class="">
+            Editar datos de Contacto: {{usuarioobj.usuario}}
+          </h6>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="row" *ngIf="paso1">
+        <div class="card border-dark mb-3">
+          <div class="card-body text-dark">
+            <div class="row" *ngIf="medioContacto=='SMS'">
+              <div class="input-group col-md-12">
+                <label for="txtTelefonoPersonal">Teléfono Personal: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</label>
+                <input type="number" name="txtTelefonoPersonal"  id="txtTelefonoPersonal" class="form-control form-control-sm"
+                [(ngModel)]="telefonoPersonal" >
+              </div>
+            </div>
+            <br>
+            <div class="row" *ngIf="medioContacto=='SMS'">
+              <div class="input-group col-md-12">
+                <label for="txtTelefonoPersonalConfirm">Confirmar Teléfono Personal: &nbsp;</label>
+                <input type="number" name="txtTelefonoPersonalConfirm"  id="txtTelefonoPersonalConfirm" class="form-control form-control-sm"
+                [(ngModel)]="telefonoPersonalConfirm">
+              </div>
+            </div>
+            <div class="row" *ngIf="medioContacto == 'EMAIL1'">
+              <div class="input-group col-md-12">
+                <label for="txtTelefonoPersonal">Correo Institucional: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</label>
+                <input type="text" name="txtCorreoInstitucional"  id="txtCorreoInstitucional" class="form-control form-control-sm"
+                [(ngModel)]="correoInstitucional" >
+              </div>
+            </div>
+            <div class="row" *ngIf="medioContacto =='EMAIL1'">
+              <div class="input-group col-md-12">
+                <label for="txtTelefonoPersonalConfirm">Confirmar Correo Institucional: &nbsp;</label>
+                <input type="text" name="txtCorreoInstitucionalConfirm"  id="txtCorreoInstitucionalConfirm" class="form-control form-control-sm"
+                [(ngModel)]="correoInstitucionalConfirm">
+              </div>
+            </div>
+            <div class="row" *ngIf="medioContacto == 'EMAIL2'">
+              <div class="input-group col-md-12">
+                <label for="txtTelefonoPersonal">Correo Alterno: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</label>
+                <input type="text" name="txtCorreo"  id="txtCorreo" class="form-control form-control-sm"
+                [(ngModel)]="correo" >
+              </div>
+            </div>
+            <div class="row" *ngIf="medioContacto =='EMAIL2'">
+              <div class="input-group col-md-12">
+                <label for="txtTelefonoPersonalConfirm">Confirmar Correo Alterno: &nbsp;</label>
+                <input type="text" name="txtCorreoConfirm"  id="txtCorreoConfirm" class="form-control form-control-sm"
+                [(ngModel)]="correoConfirm">
+              </div>
+            </div>
+         </div>
+
+         <div class="card-footer bg-transparent border-light  text-right">
+           <button type="button" class="btn btn-warning ml-2" *ngIf="medioContacto == 'SMS' || medioContacto == 'EMAIL2'" name="noPreguntar" (click)="onNoPreguntar()">&nbsp;No volver a preguntar</button>
+           <button type="button" class="btn btn-success ml-2" name="sendCodigo" (click)="onCodigoVerificacion()">&nbsp;Verificar</button>
+         </div>
+
+         <div class="alert alert-danger" role="alert" *ngIf="loginError">
+           <span>{{errorMessage}}</span>
+         </div>
+
+        </div>
+      </div>
+
+      <br>
+        <div class="card-body text-dark" *ngIf="paso2">
+          <div class="row" style="max-width: 50rem;">
+            <h4 *ngIf="medioContacto=='SMS'">Verificación del número telefónico</h4>
+            <h4 *ngIf="medioContacto=='EMAIL1' || medioContacto=='EMAIL2'">Verificación de la cuenta de correo electrónico</h4>
+          </div>
+          <div *ngIf="medioContacto=='SMS'" class="row" style="max-width: 50rem;">
+            <p class="text-justify">Se ha enviado un código de verificación a su número telefónico: <strong>{{medioContactoHTML}}</strong>
+              Ingrese el código para continuar con la confirmación de su información.
+            </p>
+          </div>
+          <div *ngIf="medioContacto=='EMAIL1' || medioContacto=='EMAIL2'" style="max-width: 50rem;">
+            <p class="text-justify">Se ha enviado un código de verificación a su correo electrónico: <strong>{{medioContactoSeleccionado}} </strong>
+            Ingrese el código para continuar con la confirmación de su información.</p>
+          </div>
+          <br>
+          <div class="row" style="max-width: 50rem;">
+            <label class="form-label font-field-required" for="codigoVerificacion">Código de verificación - 6 dígitos (con vencimiento de 3 minutos)</label>
+            <input type="text" name="txtcodigoVerificacion" id="txtcodigoVerificacion" class="form-control form-control-sm" [(ngModel)]="codigoVerificacion">
+          </div>
+          <br>
+          <div class="row form-group col-md-12">
+          <div class="alert alert-danger" role="alert" *ngIf="codigoVerificacionStatus">
+          <span>{{errorMessage}}</span>
+          </div>
+          </div>
+          <br>
+          <div class="row card-footer bg-transparent border-light  text-right" style="max-width: 50rem;">
+            <button type="button" class="btn btn-success ml-2" name="sendCodigo" (click)="onComprobacion()"><i class="fa fa-check"></i>&nbsp;Validar código</button>
+            <button type="button" class="btn btn-warning ml-2" name="omitir" (click)="onOmitir()"><i class=""></i>&nbsp;Omitir</button>
+          </div>
+        </div>
+
+    </div>
+
+  </div>
+  </div>

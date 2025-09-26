@@ -1,0 +1,239 @@
+<div *ngIf="seguimientoService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white">
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="py-0 my-0">Seguimiento</h5>
+            <!--h6 class="py-0 my-0">Número de solicitud: <span class="badge badge-pill badge-light text-primary">{{anuenciaSeguimiento.id}}</span></h6-->
+            <!--h6 class="py-0 my-0">Estado: <span class="badge badge-pill" [ngClass]="{'badge-primary': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'ENVALIDACION',
+                        'badge-secondary': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'REGISTROINTERNO',
+                        'badge-success': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'AUTORIZADA',
+                        'badge-danger': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'RECHAZADA',
+                        'badge-warning': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'CONOBSERVACIONES',
+                        'badge-info': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'RECIBIDA',
+                        'badge-mdb-default': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'ENVIADA',
+                        'badge-dark-unique': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'CALIFICADA',
+                        'badge-warning-dark': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'OBSERVACIONESSOLVENTADAS'}">{{anuenciaSeguimiento.estatusAnuenciaDto.formatoSalida}}</span></h6-->
+          </div>
+          <i class="fa fa-question-circle-o fa-lg" aria-hidden="true"  aria-hidden="true" data-placement="top" title="Ayuda" appTooltip></i>
+        </div>
+
+        <div class="modal-body">
+          <!-- <div class="card"> -->
+            <!-- <div class="card-body pb-0"> -->
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card mb-3">
+                    <div class="card-header text-left py-1">
+                      <!--b *ngIf="actividad.nodoDto"><span class="text-danger">Actividad pendiente</span> </b-->
+                      <b><span class="text-dark">Datos de la solicitud</span></b>
+                    </div>
+
+                    <div class="card-body py-1 text-left">
+                      <div class="row pt-2">
+                        <div class="col-sm-6">
+                          <div class="row">
+                            <!-- <div class="col-sm-4 pr-0 pb-1">
+                              <small><b>Folio interno:</b></small>
+                            </div>
+                            <div class="col-sm-8 pr-0 pb-1">
+                              <small>{{anuenciaSeguimiento.folioInternoSolicitud}}</small>
+                            </div> -->
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>No. Oficio Sol:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaSeguimiento.numeroOficioSolicitud}}</small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Requisicion:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaSeguimiento.numeroRequisicion}}</small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>No. Anuencia:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaSeguimiento.id}}</small>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6 px-1">
+                          <div class="row">
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Fecha solicitud:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaSeguimiento.fechaSolicitud | date: 'dd/MM/yyyy HH:mm' | lowercase}}</small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Fecha oficio:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>{{anuenciaSeguimiento.fechaOficioSolicitud | date: 'dd/MM/yyyy HH:mm' | lowercase}}</small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Tipo:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>
+                                <span class="badge badge-pill"
+                                [ngClass]="{'badge-dictamen': anuenciaSeguimiento.tipoAnuenciaDto.codigo == 'DICTAMEN',
+                                            'badge-visto-bueno': anuenciaSeguimiento.tipoAnuenciaDto.codigo == 'VISTOBUENO'}">
+                                  {{anuenciaSeguimiento.tipoAnuenciaDto != null ? anuenciaSeguimiento.tipoAnuenciaDto.formatoSalida: ''}}
+                                </span>
+                              </small>
+                            </div>
+
+                            <div class="col-sm-5 pr-0 pb-1">
+                              <small><b>Estatus:</b></small>
+                            </div>
+                            <div class="col-sm-7 pr-0 pb-1">
+                              <small>
+                                <span class="badge badge-pill" [ngClass]="{'badge-primary': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'ENVALIDACION',
+                                            'badge-secondary': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'REGISTROINTERNO',
+                                            'badge-success': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'AUTORIZADA' || anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'FINALIZADA',
+                                            'badge-danger': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'RECHAZADA' || anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'CANCELADA' || anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'FINALIZADA_RECHAZADA',
+                                            'badge-warning': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'CONOBSERVACIONES',
+                                            'badge-info-2': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'RECIBIDA',
+                                            'badge-mdb-default': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'ENVIADA',
+                                            'badge-dark-unique': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'CALIFICADA',
+                                            'badge-valida-firma': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'VALIDADAPARAFIRMA',
+                                            'badge-info': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'FIRMADICTAMEN' || anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'FIRMAOFICIO',
+                                            'badge-wall-2': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'PRE_VALIDADA',
+                                            'badge-warning-dark': anuenciaSeguimiento.estatusAnuenciaDto.codigo == 'OBSERVACIONESSOLVENTADAS'}">
+                                  {{anuenciaSeguimiento.estatusAnuenciaDto != null ? anuenciaSeguimiento.estatusAnuenciaDto.formatoSalida: ''}}
+                                </span>
+                              </small>
+                              <i class="fa fa-flag-checkered fa-lg text-success" aria-hidden="true" *ngIf="anuenciaSeguimiento.finalizada != undefined  && anuenciaSeguimiento.finalizada != null && anuenciaSeguimiento.finalizada" aria-hidden="true" data-placement="top" title="Finalizada" appTooltip></i>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-6 pl-0">
+                  <div class="card mb-3" [ngClass]="{'border-default': true}">
+                    <div class="card-header text-left py-1"
+                         [ngClass]="{'bg-warning': anuenciaSeguimiento.preValidacion,
+                                     'bg-primary': !anuenciaSeguimiento.preValidacion && anuenciaSeguimiento.estatusAnuenciaDto.codigo != 'REGISTROINTERNO'}">
+                      <div class="d-flex justify-content-between">
+                        <b>
+                          <span class="badge badge-pill bg-white dot mr-3">
+                            <i *ngIf="actividad.id && permisoService.getPermission('BANDEJA', actividad.codigoAccion) && permisoService.getPermission('BANDEJA', 'VISUALIZAR_LISTA_MENU')" class="fa fa-university" aria-hidden="true"></i>
+                          </span>
+                          <span class="badge badge-pill bg-white dot mr-3">
+                            <i *ngIf="actividad.id && permisoService.getPermission('BANDEJA', actividad.codigoAccion) && !permisoService.getPermission('BANDEJA', 'VISUALIZAR_LISTA_MENU')" class="fa fa-sitemap" aria-hidden="true"></i>
+                          </span>
+
+                          <span [ngClass]="{'text-white': anuenciaSeguimiento.estatusAnuenciaDto.codigo != 'REGISTROINTERNO'}">Observación *</span>
+                        </b>
+                        <b *ngIf="anuenciaSeguimiento.estatusAnuenciaDto.codigo != 'REGISTROINTERNO'"><span class="badge badge-pill bg-white">
+                          {{anuenciaSeguimiento.preValidacion ? 'Pre-validación' : 'Validación'}}
+                        </span></b>
+                      </div>
+
+                      <!-- <b *ngIf="actividad.nodoDto && (permisoService.getPermission('CAPTURA', actividad.codigoAccion) || permisoService.getPermission('BANDEJA', actividad.codigoAccion))"><span class="text-danger">Actividad pendiente</span> </b>
+                      <b *ngIf="!actividad.id || (!permisoService.getPermission('CAPTURA', actividad.codigoAccion) && !permisoService.getPermission('BANDEJA', actividad.codigoAccion))"><span class="text-success">Sin actividad</span></b> -->
+                    </div>
+
+                    <div class="card-body p-1">
+                      <!-- <div class="row">
+                        <div class="col-md-12 text-left">
+                          <label for="textObservacion">Observación:</label>
+                        </div>
+                      </div> -->
+
+                      <div class="row">
+                        <div class="col-md-12">
+                          <div class="form-group mb-1">
+                            <textarea [(ngModel)]="actividad.observacion" class="form-control" id="textObservacion" name="textObservacion" placeholder="Escriba su observación aqui" rows="3" [disabled]="!actividad.id"></textarea>
+                          </div>
+                        </div>
+
+                        <div class="col-md-12 text-right">
+                          <button type="button" class="btn btn-sm btn-info btn-block hand" (click)="realizarActividad()" [disabled]="banderaValidar"
+                          *ngIf="actividad.codigoTipoActividad == 'TAREA_RECIBIR' && (permisoService.getPermission('CAPTURA', actividad.codigoAccion) || permisoService.getPermission('BANDEJA', actividad.codigoAccion))"
+                          aria-hidden="true" data-placement="top" title="Realizar Actividad">
+                            <i class="fa fa-arrow-circle-down fa-lg"></i>
+                            {{ actividad.nodoDto.formatoSalida }}
+                          </button>
+
+                          <button type="button" class="btn btn-sm btn-info btn-block hand" (click)="realizarActividad()"
+                          *ngIf="actividad.codigoTipoActividad == 'TAREA_ENVIAR' && (permisoService.getPermission('CAPTURA', actividad.codigoAccion) || permisoService.getPermission('BANDEJA', actividad.codigoAccion))"
+                          aria-hidden="true" data-placement="top" title="Realizar Actividad">
+                            <i class="fa fa-arrow-circle-right fa-lg"></i>
+                            {{ actividad.nodoDto.formatoSalida }}
+                          </button>
+
+                          <button type="button" class="btn btn-sm btn-info btn-block hand" (click)="realizarActividad()"
+                          *ngIf="actividad.codigoTipoActividad == 'TAREA_USUARIO' && (permisoService.getPermission('CAPTURA', actividad.codigoAccion) || permisoService.getPermission('BANDEJA', actividad.codigoAccion))"
+                          aria-hidden="true" data-placement="top" title="Realizar Actividad">
+                            <i class="fa fa-user fa-lg"></i>
+                            {{ actividad.nodoDto.formatoSalida }}
+                          </button>
+
+                          <button type="button" class="btn btn-sm btn-success btn-block hand" *ngIf="!actividad.id || (!permisoService.getPermission('CAPTURA', actividad.codigoAccion) && !permisoService.getPermission('BANDEJA', actividad.codigoAccion))" [disabled]="true"
+                          aria-hidden="true" data-placement="top">
+                            <i class="fa fa-check-circle fa-lg"></i>
+
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="container-fluid container-table">
+                <table class="table table-bordered table-condensed table-sm">
+                  <thead class="bg-secondary text-white">
+                    <tr class="row row-table">
+                      <th class="col-sm-1"></th>
+                      <th class="col-sm-2">Descripción</th>
+                      <th class="col-sm-2">Fecha Registro</th>
+                      <th class="col-sm-2">Usuario Realiza</th>
+                      <th class="col-sm-2">Fecha Realiza</th>
+                      <th class="col-sm-3">Observación</th>
+                    </tr>
+                  </thead>
+                  <tbody style="overflow-y:auto; height: 450!important;">
+                    <tr *ngFor="let item of actividades" class="row row-table">
+                      <td class="col-sm-1 text-center align-middle">
+                        <i class="fa fa-arrow-circle-right text-danger fa-lg" *ngIf="item.codigoTipoActividad == 'TAREA_ENVIAR'"></i>
+                        <i class="fa fa-arrow-circle-down text-info fa-lg" *ngIf="item.codigoTipoActividad == 'TAREA_RECIBIR'"></i>
+                        <i class="fa fa-user text-primary fa-lg" *ngIf="item.codigoTipoActividad == 'TAREA_USUARIO'"></i>
+                      </td>
+                      <td class="col-sm-2 text-left">{{item.nodoDto.descripcion}}</td>
+                      <td class="col-sm-2">{{item.fechaRegistro | date: 'dd/MM/yyyy HH:mm' | lowercase}}</td>
+                      <td class="col-sm-2 text-left">{{item.codigoUsuarioRealiza ? item.codigoUsuarioRealiza : 'sistema'}}</td>
+                      <td class="col-sm-2">{{item.fechaRealiza| date: 'dd/MM/yyyy HH:mm' | lowercase}}</td>
+                      <td class="col-sm-3 text-left">{{item.observacion ? item.observacion : 'Sin observacion'}}</td>
+                    </tr>
+                  </tbody>
+
+                </table>
+              </div>
+            <!-- </div> -->
+          <!-- </div> -->
+
+        </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-success" (click)="irAnuencia()">Ir Anuencia</button>
+            <button type="button"  class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+          </div>
+
+      </div>
+    </div>
+  </div>
+</div>

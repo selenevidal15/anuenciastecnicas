@@ -1,0 +1,93 @@
+<!--<app-confirm-dialog></app-confirm-dialog>-->
+<div *ngIf="modalObservacionService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white text-left">
+          <h5 class="modal-title" *ngIf="!anuenciaObservacion.id">Nueva observación</h5>
+          <h5 class="modal-title" *ngIf="anuenciaObservacion.id">Editar observación</h5>
+          <button (click)="modalObservacionService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #observacionForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                <label>Dato de la columna</label>
+                  <ckeditor name="richText" id="richText"[(ngModel)]="datoInicialTemp" [editor]="Editor" style="height: 255px !important;"
+                            #richText></ckeditor>
+                    <!--<ul class="list-group">
+                        <li class="list-group-item" [innerHTML]="paramObservacion.datoInicial">
+                        </li>
+                    </ul>-->
+              </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label for="selectTipoObservacion">Tipo Observacion: <span
+                          style="color:darkred"> *</span></label>
+
+                  <select class="form-control"  [compareWith]="selectATipoObservacion" id="selectTipoObservacion" name="selectTipoObservacion"
+                          [(ngModel)]="anuenciaObservacion.tipoObservacion" #tipoObservacion="ngModel" required>
+
+                    <option
+                            *ngFor="let tipo of tiposObservaciones"
+                            [ngValue]="tipo">{{tipo.formatoSalida}}
+                    </option>
+
+                  </select>
+
+                  <span class="text-danger" [hidden]="tipoObservacion.valid || tipoObservacion.pristine">El tipo de observacion es requerido</span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+
+                  <!-- <label *ngIf="tablaColumna.datoOpcional != null && (tablaColumna.etiqueta == null || tablaColumna.etiqueta =='')">
+                    {{tablaColumna.datoOpcional}}
+                  </label>
+
+                  <label *ngIf="tablaColumna.etiqueta !== null || tablaColumna.etiqueta != ''">
+                    {{tablaColumna.etiqueta}}
+                    <span style="color:darkred"> *</span>
+                  </label> -->
+
+                  <label>Observación</label>
+
+                  <textarea id="txtDescripcion" name="txtDescripcion" type="text" required="" [(ngModel)]="anuenciaObservacion.observacion"
+                            class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                            placeholder="Capture su observacion" rows="4" #observacion="ngModel">
+                  </textarea>
+
+                  <span class="text-danger" [hidden]="observacion.valid || observacion.pristine">
+                    Campo requerido
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" *ngIf="!anuenciaObservacion.id" (submit)="submitted == true" [disabled] ="!observacionForm.form.valid" class="btn btn-success"
+                    data-loading-text="Registrando...">Guardar
+            </button>
+
+            <button id="btnActualizar"  *ngIf="anuenciaObservacion.id" type="submit" (submit)="submitted == true" [disabled] ="!observacionForm.form.valid" class="btn btn-primary"
+                    data-loading-text="Registrando...">Actualizar
+            </button>
+
+            <button id="btnEliminar" *ngIf="anuenciaObservacion.id" type="button"  (click)="eliminarObservacion()"  class="btn btn-danger"
+                    data-loading-text="Registrando...">Eliminar
+            </button>
+            <button class="btn btn-secondary" type="button" (click)="modalObservacionService.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

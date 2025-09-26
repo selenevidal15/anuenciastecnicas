@@ -1,0 +1,31 @@
+.alineacionRow {
+  margin-left: 0px;
+  width: 100%;
+}
+
+th {
+  padding-left: 0.25rem !important;
+  padding-right: 0.25rem !important;
+}
+
+td {
+  padding-right: 0rem !important;
+  padding-left: 0.25rem !important;
+}
+
+::ng-deep .mat-sort-header-arrow {
+  color: #fff;
+}
+
+::ng-deep .mat-sort-header-container {
+  display: flex;
+  justify-content: center;
+}
+
+tr.mat-footer-row, tr.mat-row {
+  height: 27px;
+}
+
+.mat-input-element {
+  color: #000000 !important;
+}

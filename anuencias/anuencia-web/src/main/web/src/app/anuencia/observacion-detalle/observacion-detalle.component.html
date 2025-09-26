@@ -1,0 +1,961 @@
+
+<div *ngIf="modalObservacionDetalle.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title">Observaciones Generales de la Anuencia: {{this.paramObservacionDetalle != null ? this.paramObservacionDetalle.anuencia.id: ''}}</h5>
+          <i class="fa fa-question-circle-o fa-lg" aria-hidden="true"  aria-hidden="true" data-placement="top" title="Ayuda" appTooltip></i>
+        </div>
+        <form #observacionForm="ngForm">
+              <div class="modal-body text-left">
+            <div class="row">
+              <div class="col-md-2">
+                <div class="card mb-3 small">
+                  <div class="card-header text-left py-0">
+                    <label><strong>Estatus:&nbsp;</strong><span class="badge badge-pill badge-success">{{paqueteSeleccionado.paquete.formatoSalidaEstatus}}</span></label>
+                  </div>
+                  <div class="card-body py-1 text-left">
+                    <div class="row">
+                          <div class="col-sm-12">
+                            <div class="form-group">
+                                 <select class="form-control form-control-sm small" id="tipoAnuencia"  name="tipoAnuencia"
+                                      [(ngModel)]="paqueteSeleccionado" [compareWith] = "selectPaquete" (change)="onOptionsSelected($event,paqueteSeleccionado)">
+                                <option *ngFor="let observacion of listaPaquetes"
+                                        [ngValue]="observacion"> <strong>{{observacion.paquete.fechaRegistro| date: 'dd/MM/yyyy HH:mm' | lowercase}}</strong>
+                                </option>
+                              </select>
+                            </div>
+                          </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-10 pl-0">
+                <div class="card mb-3">
+                  <div class="card-header text-left py-1 small">
+                    <b><span class="text-dark">Datos Observacion Paquete </span></b>
+                  </div>
+
+                  <div class="card-body p-0">
+                    <div class="form-row small">
+                      <div class="col-sm-3">
+                        <label data-placement="top" title="{{paqueteSeleccionado.paquete.nombreUsuarioRegistro}}" appTooltip><strong>Observa: </strong>{{paqueteSeleccionado.paquete.usuarioRegistro}}</label>
+                      </div>
+                      <div class="col-sm-3">
+                        <label data-placement="top" title="{{paqueteSeleccionado.paquete.nombreUsuarioEnvio}}" appTooltip><strong>Envio: </strong>{{paqueteSeleccionado.paquete.usuarioEnvio}}</label>
+                      </div>
+                      <div class="col-sm-3">
+                        <label data-placement="top" title="{{paqueteSeleccionado.paquete.nombreSolventa}}" appTooltip><strong>Solventa: </strong> {{paqueteSeleccionado.paquete.usuarioSolventa}}</label>
+                      </div>
+                      <div class="col-sm-3">
+                        <label data-placement="top" title="{{paqueteSeleccionado.paquete.nombreAprueba}}" appTooltip><strong>Revisor: </strong>{{paqueteSeleccionado.paquete.usuarioAprueba}}</label>
+                      </div>
+                    </div>
+                    <div class="form-row small">
+                      <div class="col-sm-3">
+                        <label><strong>Registro:</strong> {{paqueteSeleccionado.paquete.fechaRegistro| date: 'dd/MM/yyyy HH:mm' | lowercase}}</label>
+                      </div>
+                      <div class="col-sm-3">
+                        <label><strong>Envio: </strong>{{paqueteSeleccionado.paquete.fechaEnvio| date: 'dd/MM/yyyy HH:mm' | lowercase}}</label>
+                      </div>
+                      <div class="col-sm-3">
+                        <label><strong>Solventa:</strong> {{paqueteSeleccionado.paquete.fechaSolventa| date: 'dd/MM/yyyy HH:mm' | lowercase}}</label>
+                      </div>
+                      <div class="col-sm-3">
+                        <label><strong>Revisa:</strong> {{paqueteSeleccionado.paquete.fechaAprueba| date: 'dd/MM/yyyy HH:mm' | lowercase}}</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md small">
+                  <ul class="nav nav-tabs mb-2" role="tablist">
+                    <li class="nav-item">
+                      <a class="nav-link active" href="#anuencia" role="tab" data-toggle="tab">
+                        <i class="fa fa-filter" aria-hidden="true" (click)="verFiltradoAnuencia(true)" data-placement="top" title="Filtrar Observaciones" appTooltip ></i>&nbsp;&nbsp;
+                        <i class="fa fa-files-o" aria-hidden="true"></i> Anuencia</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#anuencia-documento" role="tab" data-toggle="tab">
+                        <i class="fa fa-filter" aria-hidden="true" (click)="verFiltradoDoc(true)"  data-placement="top" title="Filtrar Observaciones" appTooltip></i>&nbsp;&nbsp;
+                        <i class="fa fa-folder-open" aria-hidden="true"></i> Anuencia Documento</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#anuencia-lote" role="tab" data-toggle="tab">
+                        <i class="fa fa-filter" aria-hidden="true" (click)="verFiltradoLote(true)"  data-placement="top" title="Filtrar Observaciones" appTooltip></i>&nbsp;&nbsp;
+                        <i class="fa fa-list-alt" aria-hidden="true"></i> Anuencia Lote</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link" href="#anuencia-insumo-documento" role="tab" data-toggle="tab">
+                        <i class="fa fa-filter" aria-hidden="true" (click)="verFiltradoSubcat(true)"  data-placement="top" title="Filtrar Observaciones" appTooltip></i>&nbsp;&nbsp;
+                        <i class="fa fa-folder-open" aria-hidden="true"></i>Lote Documento</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="tab-content small">
+                <div role="tabpanel" class="tab-pane active" id="anuencia">
+                  <div class="container-fluid container-table">
+                    <div clas="container-fluid">
+
+                        <div class="form-row small" *ngIf="activarFiltroAnuencia">
+                          <div class="col-sm-3 my-1">
+
+                            <div class="input-group input-group-sm">
+                              <div class="input-group-prepend">
+                                <div class="input-group-text">Columna:</div>
+                              </div>
+                              <select class="form-control" id="columnasAnuencia"  name="tipoAnuencia"
+                                      [(ngModel)]="columnaSeleccionadoAnuencia">
+                                <option *ngFor="let columna of listaColumnaFiltroAnuencia"
+                                        [ngValue]="columna"> <strong>{{columna.etiqueta}}</strong>
+                                </option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="col-sm-2 my-1">
+                            <div class="input-group input-group-sm">
+                              <div class="input-group-prepend">
+                                <div class="input-group-text">Estatus:</div>
+                              </div>
+                              <select class="form-control" id="estatusAnuencia"  name="estatusAnuencia"
+                                      [(ngModel)]="estatusSeleccionadoAnuencia">
+                                <option *ngFor="let estatus of listaEstatus"
+                                        [ngValue]="estatus"> <strong>{{estatus.formatoSalida}}</strong>
+                                </option>
+                              </select>
+                            </div>
+                          </div>
+                          <div class="col-auto my-1 btn-group input-group-sm">
+                            <div class="px-1">
+                              <button type="button" class="btn btn-success btn-sm" (click)="iniciarFiltro(columnaSeleccionadoAnuencia,estatusSeleccionadoAnuencia,'ANUENCIA')">
+                                Filtrar
+                              </button>
+                            </div>
+                            <div class="px-1">
+                              <button type="button" class="btn btn-info btn-sm" (click)="limpiarFiltro('ANUENCIA')">
+                                Limpiar
+                              </button>
+                            </div>
+                            <div class="px-1">
+                              <button type="button" class="btn btn-secondary btn-sm" (click)="verFiltradoAnuencia(false)">
+                                Cerrar
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+
+                      <table #tableAnuenciaObs mat-table [dataSource]="listaAnuenciaObsDataSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered small">
+                        <ng-container matColumnDef="opcion">
+                          <th mat-header-cell *matHeaderCellDef class="text-light text-left">
+                            <h6 *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Basic example"
+                                 *ngIf="this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                  this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS">
+                              <a  class="btn btn-light btn-sm" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA && (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                            this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)">
+                                <input type="checkbox" id="checkAllAnuencia" name="checkAllAnuencia" [(ngModel)]="checkAnuencia" (click)="checkAllAnuencia()" class="check-input" >
+                              </a>
+                              <span class="badge badge-light" data-placement="top" title="Aprobar observacion(es)" appTooltip (click)="aprobarRechazarObservaciones(MODULO.ANUENCIA,this.ESTATUS.ESTATUS_OBSERVACION_APROBADA)"><i class="fa fa-check text-info fa-lg" aria-hidden="true"></i></span>
+                              <span class="badge badge-light" data-placement="top" title="Rechazar observacion(es)" appTooltip (click)="aprobarRechazarObservaciones(MODULO.ANUENCIA,this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA)"> <i class="fa fa-times  text-danger fa-lg" aria-hidden="true"></i></span>
+                            </div>
+                          </h6>
+                          </th>
+                          <td mat-cell *matCellDef="let element; let i = index" style="width: 7%;" class="text-center">
+                          <!--  <i class="fa fa-check text-info fa-lg" aria-hidden="true" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_APROBADA"></i>
+                            <i class="fa fa-times  text-danger fa-lg" aria-hidden="true" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA"></i>
+-->
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Basic example" *ngIf="element.anuenciaObservacion != null && element.anuenciaObservacion.codigoEstatusObservacion != 'REOBSERVADO'">
+                              <a  class="btn btn-light btn-sm" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA && (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                  this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)">
+                                <input  type="checkbox" id="checkObservacion{{element.anuenciaObservacion.id}}" name="checkObservacion{{element.anuenciaObservacion.id}}" [(ngModel)]="element.checked" class="check-input" >
+                              </a>
+                              <a class="btn btn-light btn-sm" aria-label="Editar" style="cursor: pointer"
+                                 *ngIf="element.observacionPaquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_ENVIADA &&
+                                 (element.anuenciaObservacion.datoFinal === '' || element.anuenciaObservacion.datoFinal === null) && permisoService.getPermission('CAPTURA' ,'SOLVENTAR_OBSERVACION')"
+                                 aria-hidden="true" data-placement="top" title="Editar" (click)="capturarJustiticacion(element.anuenciaObservacion)">
+                                <i class="fa fa-pencil" aria-hidden="true"> </i>
+                              </a>
+                              <a class="btn btn-light btn-sm text-decoration cssObservar" aria-label="Reobservar" style="cursor: pointer;"
+                                 (click)="openReorservacion(element.anuenciaObservacion.modulo,element.tablaColumna.columna,element.anuenciaObservacion.idAnuencia,element.anuenciaObservacion.datoFinal,element.anuenciaObservacion.datoInicial, element.anuenciaObservacion)"
+                                 *ngIf="element.observacionPaquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_REVISADA && (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                            this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                                 data-placement="top" title="Clic para Re observar" appTooltip>
+                                <i class="fa fa-sticky-note" aria-hidden="true"></i>
+                              </a>
+                              <a (click)="expandedElement = expandedElement === element ? null : element" class="btn btn-light btn-sm" style="cursor: pointer;" *ngIf="element.anuenciaObservacion.justificacion != null && element.anuenciaObservacion.justificacion != ''"
+                                 data-placement="top" title="Ver Justififación" appTooltip>
+                                <i class="fa fa-check-square" aria-hidden="true"></i>
+                              </a>
+                              <a  class="btn btn-light btn-sm" (click)="expandedElement = expandedElement === element ? null : element" data-placement="top" title="Ver Observación" appTooltip>
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                              </a>
+                            </div>
+
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="columna">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 12%;"><h6>Columna</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-left" > {{element.tablaColumna.etiqueta}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="usuarioDatoFinal">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Modificó</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand">
+                            <label  class="text-left text-primary hand"  data-placement="top" title="{{element.anuenciaObservacion.nombreDatoFinal}}" appTooltip>
+                              {{element.anuenciaObservacion.usuarioDatoFinal}}
+                            </label>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="datoInicial">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Dato Anterior</h6> </th>
+                          <td (click)="expandedElement = expandedElement === element ? null : element" mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand"  [innerHTML]="element.anuenciaObservacion.datoInicial"> </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="datoFinal">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Dato Nuevo</h6> </th>
+                          <td (click)="expandedElement = expandedElement === element ? null : element" mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand" [innerHTML]="element.anuenciaObservacion.datoFinal">
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="observador">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Observador</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert">
+                            <label  class="text-left text-primary hand"  data-placement="top" title="{{element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DATO' ?  '':element.observacionPaquete.nombreUsuarioRegistro}}" appTooltip>
+                              {{element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DATO' ?  '':element.observacionPaquete.usuarioRegistro}}
+                            </label>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="fechaRegistro">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center" style="width: 8%;"><h6>Fecha Observación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center"> {{element.anuenciaObservacion.fechaRegistro| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="fechaSolventacion">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"  style="width: 8%;"><h6>Fecha Solventación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.fechaDatoFinal| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                        </ng-container>
+
+                          <ng-container matColumnDef="fechaApruebaRechaza">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center" style="width: 8%;"><h6>Fecha Validación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center"> {{element.anuenciaObservacion.fechaApruebaRechaza| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                      </ng-container>
+
+                        <ng-container matColumnDef="tipoObs">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 12%;"><h6>Tipo Observación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center"> {{element.anuenciaObservacion.tipoObservacion.formatoSalida}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="estado">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"><h6>Estatus</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center" style="width: 5%;">
+                            <span class="badge badge-pill badge-success" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_APROBADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                            <span class="badge badge-pill badge-danger" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                            <span class="badge badge-pill badge-info" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion !== this.ESTATUS.ESTATUS_OBSERVACION_APROBADA &&
+                             element.anuenciaObservacion.codigoEstatusObservacion !== this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                          <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsGeneric.length">
+                            <div class="example-element-detail d-block"
+                                 [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                              <div class="example-element-description">
+                                <ul class="list-group">
+                                  <li class="list-group-item"> <b>Observación: </b>{{element.anuenciaObservacion.observacion}}</li>
+                                  <li class="list-group-item">
+                                    <b>Dato Anterior: </b>
+                                    <p [innerHTML]="element.anuenciaObservacion.datoInicial" ></p>
+                                  </li>
+                                  <li class="list-group-item">
+                                    <b>Dato Nuevo: </b>
+                                    <p [innerHTML]="element.anuenciaObservacion.datoFinal"></p>
+                                  </li>
+
+                                  <li class="list-group-item">
+                                    <b>Justificacion: </b>{{element.anuenciaObservacion.justificacion}}
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumnsGeneric" class="encabezado"></tr>
+                        <tr mat-row *matRowDef="let element; columns: displayedColumnsGeneric;"
+                            class="example-element-row"
+                            [class.example-expanded-row]="expandedElement === element"
+                            (dblclick)="expandedElement = expandedElement === element ? null : element">{{element}}
+                        </tr>
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                      </table>
+                      <mat-paginator [pageSizeOptions]="[10, 15]" showFirstLastButtons></mat-paginator>
+                    </div>
+                  </div>
+                </div>
+
+                <div role="tabpanel" class="tab-pane" id="anuencia-documento">
+                  <div class="container-fluid container-table">
+                    <div clas="container-fluid">
+                      <div class="form-row small" *ngIf="activarFiltroDoc">
+                        <div class="col-sm-3 my-1">
+
+                          <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                              <div class="input-group-text">Columna:</div>
+                            </div>
+                            <select class="form-control" id="columnasDoc"  name="columnasDoc"
+                                    [(ngModel)]="columnaSeleccionadoDoc">
+                              <option *ngFor="let columna of listaColumnaFiltroDocumento"
+                                      [ngValue]="columna"> <strong>{{columna.etiqueta}}</strong>
+                              </option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-sm-2 my-1">
+                          <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                              <div class="input-group-text">Estatus:</div>
+                            </div>
+                            <select class="form-control" id="estatusDoc"  name="estatusDoc"
+                                    [(ngModel)]="estatusSeleccionadoDoc">
+                              <option *ngFor="let estatus of listaEstatus"
+                                      [ngValue]="estatus"> <strong>{{estatus.formatoSalida}}</strong>
+                              </option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-auto my-1 btn-group input-group-sm">
+                          <div class="px-1">
+                            <button type="button" class="btn btn-success btn-sm" (click)="iniciarFiltro(columnaSeleccionadoDoc,estatusSeleccionadoDoc,'DOCUMENTO')">
+                              Filtrar
+                            </button>
+                          </div>
+                          <div class="px-1">
+                            <button type="button" class="btn btn-info btn-sm" (click)="limpiarFiltro('DOCUMENTO')">
+                              Limpiar
+                            </button>
+                          </div>
+                          <div class="px-1">
+                            <button type="button" class="btn btn-secondary btn-sm" (click)="verFiltradoDoc(false)">
+                              Cerrar
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <table #tableDocObs mat-table [dataSource]="listaAnuDocObsDataSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+                        <ng-container matColumnDef="opcion">
+                          <th mat-header-cell *matHeaderCellDef class="text-light text-left">
+
+                              <h6 *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA &&
+                            (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                            this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)&& permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')">
+
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Basic example"
+                                   *ngIf="this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                  this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS">
+                                  <a  class="btn btn-light btn-sm" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA &&
+                                    (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                        this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)">
+
+                                    <input type="checkbox" id="checkAllDoc" name="checkAllDoc" [(ngModel)]="checkDoc" (click)="checkAllDoc()" class="check-input" >
+                                  </a>
+                                    <span class="badge badge-light" data-placement="top" title="Aprobar observacion(es)" appTooltip (click)="aprobarRechazarObservaciones(MODULO.ANUENCIA_DOC,this.ESTATUS.ESTATUS_OBSERVACION_APROBADA)"><i class="fa fa-check text-info fa-lg" aria-hidden="true"></i></span>
+                                    <span class="badge badge-light" data-placement="top" title="Rechazar observacion(es)" appTooltip (click)="aprobarRechazarObservaciones(MODULO.ANUENCIA_DOC,this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA)"> <i class="fa fa-times  text-danger fa-lg" aria-hidden="true"></i></span>
+                              </div>
+                            </h6>
+                          </th>
+                          <td mat-cell *matCellDef="let element; let i = index" style="width: 5%;" class="text-center">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Basic example" *ngIf="element.anuenciaObservacion != null && element.anuenciaObservacion.codigoEstatusObservacion != 'REOBSERVADO'">
+                              <a class="btn btn-light btn-sm" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA &&
+                                (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)">
+
+                                <input  type="checkbox" id="checkObservacionDoc{{element.anuenciaObservacion.id}}" name="checkObservacionDoc{{element.anuenciaObservacion.id}}" [(ngModel)]="element.checked" class="check-input" >
+                              </a>
+                              <a class="btn btn-light btn-sm" aria-label="Editar" style="cursor: pointer"
+                               *ngIf="element.observacionPaquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_ENVIADA &&
+                                 (element.anuenciaObservacion.datoFinal === '' || element.anuenciaObservacion.datoFinal === null) && permisoService.getPermission('CAPTURA' ,'SOLVENTAR_OBSERVACION')"
+                               aria-hidden="true" data-placement="top" title="Editar" (click)="capturarJustiticacion(element.anuenciaObservacion)">
+                              <i class="fa fa-pencil" aria-hidden="true"> </i>
+                            </a>
+
+                            <a class="btn btn-light btn-sm text-decoration cssObservar" aria-label="Reobservar" style="cursor: pointer;"
+                               (click)="openReorservacion(element.anuenciaObservacion.modulo,element.tablaColumna.columna,element.anuenciaObservacion.idAnuenciaDocumento,element.anuenciaObservacion.datoFinal,element.anuenciaObservacion.datoInicial, element.anuenciaObservacion)"
+                               *ngIf="element.observacionPaquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_REVISADA && (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                            this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)"
+                               data-placement="top" title="Clic para Reobservar" appTooltip>
+
+                                <i class="fa fa-sticky-note" aria-hidden="true"></i>
+                            </a>
+
+                            <a (click)="expandedElement = expandedElement === element ? null : element" class="btn btn-light btn-sm" style="cursor: pointer;" *ngIf="element.anuenciaObservacion.justificacion != null && element.anuenciaObservacion.justificacion != ''"
+                               data-placement="top" title="Ver Justififación" appTooltip>
+                              <i class="fa fa-check-square" aria-hidden="true"></i>
+                            </a>
+                              <a  class="btn btn-light btn-sm" (click)="expandedElement = expandedElement === element ? null : element" data-placement="top" title="Ver Observación" appTooltip>
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                              </a>
+                            </div>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="columna">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"  style="width: 12%;"><h6>Columna</h6> </th>
+                          <td  mat-cell *matCellDef="let element" class="text-left" > {{element.tablaColumna.etiqueta}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="usuarioDatoFinal">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Modificó</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand">
+                            <label  class="text-left text-primary hand"  data-placement="top" title="{{element.anuenciaObservacion.nombreDatoFinal}}" appTooltip>
+                              {{element.anuenciaObservacion.usuarioDatoFinal}}
+                            </label>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="datoInicial">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Dato Anterior</h6> </th>
+                          <td (click)="expandedElement = expandedElement === element ? null : element" mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand"  [innerHTML]="element.anuenciaObservacion.datoInicial"> </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="datoFinal">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Dato Nuevo</h6> </th>
+                          <td (click)="expandedElement = expandedElement === element ? null : element" mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand" [innerHTML]="element.anuenciaObservacion.datoFinal">
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="observador">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Observador</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert">
+                            <label class="text-left text-primary hand"  data-placement="top" title="{{element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DATO'
+                            || element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DOCUMENTO'
+                            || element.anuenciaObservacion.tipoObservacion.codigo === 'ELIMINO_DOCUMENTO'?
+                                    '':element.observacionPaquete.usuarioRegistro}}" appTooltip>
+                              {{element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DATO'
+                            || element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DOCUMENTO'
+                            || element.anuenciaObservacion.tipoObservacion.codigo === 'ELIMINO_DOCUMENTO'?
+                                    '':element.observacionPaquete.usuarioRegistro}}</label>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="fechaRegistro">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"  style="width: 8%;"><h6>Fecha Observación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center"> {{element.anuenciaObservacion.fechaRegistro| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="fechaSolventacion">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"  style="width: 8%;"><h6>Fecha Solventación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.fechaDatoFinal| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                        </ng-container>
+
+                          <ng-container matColumnDef="fechaApruebaRechaza">
+                              <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center" style="width: 8%;"><h6>Fecha Validación</h6> </th>
+                              <td mat-cell *matCellDef="let element" class="text-center"> {{element.anuenciaObservacion.fechaApruebaRechaza| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                          </ng-container>
+
+                        <ng-container matColumnDef="tipoObs">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 8%;"><h6>Tipo Observación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.tipoObservacion.formatoSalida}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="estado">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"><h6>Estatus</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center" style="width: 5%;">
+                            <span class="badge badge-pill badge-success" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_APROBADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                            <span class="badge badge-pill badge-danger" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                            <span class="badge badge-pill badge-info" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion !== this.ESTATUS.ESTATUS_OBSERVACION_APROBADA &&
+                             element.anuenciaObservacion.codigoEstatusObservacion !== this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA ">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                          <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsGeneric.length">
+                            <div class="example-element-detail d-block"
+                                 [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                              <div class="example-element-description">
+                                <ul class="list-group">
+                                  <li class="list-group-item"> <b>Observación: </b>{{element.anuenciaObservacion.observacion}}</li>
+                                  <li class="list-group-item">
+                                    <b>Dato Anterior: </b>
+                                    <p [innerHTML]="element.anuenciaObservacion.datoInicial"></p>
+                                  </li>
+                                  <li class="list-group-item">
+                                    <b>Dato Nuevo: </b>
+                                    <p [innerHTML]="element.anuenciaObservacion.datoFinal"></p>
+                                  </li>
+
+                                  <li class="list-group-item">
+                                    <b>Justificacion: </b>{{element.anuenciaObservacion.justificacion}}
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumnsGeneric" class="encabezado"></tr>
+                        <tr mat-row *matRowDef="let element; columns: displayedColumnsGeneric;"
+                            class="example-element-row"
+                            [class.example-expanded-row]="expandedElement === element">{{element}}
+                        </tr>
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                      </table>
+                      <mat-paginator [pageSizeOptions]="[10, 15]" showFirstLastButtons></mat-paginator>
+                    </div>
+                  </div>
+                </div>
+                  <div role="tabpanel" class="tab-pane" id="anuencia-lote">
+                  <div class="container-fluid container-table">
+                    <div clas="container-fluid">
+
+                      <div class="form-row small" *ngIf="activarFiltroLote">
+                        <div class="col-sm-3 my-1">
+
+                          <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                              <div class="input-group-text">Columna:</div>
+                            </div>
+                            <select class="form-control" id="columnasLote"  name="columnasLote"
+                                    [(ngModel)]="columnaSeleccionadoLote">
+                              <option *ngFor="let columna of listaColumnaFiltroLote"
+                                      [ngValue]="columna"> <strong>{{columna.etiqueta}}</strong>
+                              </option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-sm-2 my-1">
+                          <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                              <div class="input-group-text">Estatus:</div>
+                            </div>
+                            <select class="form-control" id="estatusLote"  name="estatusLote"
+                                    [(ngModel)]="estatusSeleccionadoLote">
+                              <option *ngFor="let estatus of listaEstatus"
+                                      [ngValue]="estatus"> <strong>{{estatus.formatoSalida}}</strong>
+                              </option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-auto my-1 btn-group input-group-sm">
+                          <div class="px-1">
+                            <button type="button" class="btn btn-success btn-sm" (click)="iniciarFiltro(columnaSeleccionadoLote,estatusSeleccionadoLote,'LOTE')">
+                              Filtrar
+                            </button>
+                          </div>
+                          <div class="px-1">
+                            <button type="button" class="btn btn-info btn-sm" (click)="limpiarFiltro('LOTE')">
+                              Limpiar
+                            </button>
+                          </div>
+                          <div class="px-1">
+                            <button type="button" class="btn btn-secondary btn-sm" (click)="verFiltradoLote(false)">
+                              Cerrar
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <table #tableLoteObs mat-table [dataSource]="listaLotesObsDataSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+                        <ng-container matColumnDef="opcion">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-left" style="width: 8pt;">
+
+                              <h6 *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA &&
+                                (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')">
+
+                                  <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+                                    <a  class="btn btn-light btn-sm" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA && (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                        this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)">
+
+                                      <input type="checkbox" id="checkAllLote" name="checkAllLote" [(ngModel)]="checkLote" (click)="checkAllLote()" class="check-input" >
+                                    </a>
+                                      <span class="badge badge-light text-info" data-placement="top" title="Aprobar observacion(es)" appTooltip (click)="aprobarRechazarObservaciones(MODULO.ANUENCIA_LOT,this.ESTATUS.ESTATUS_OBSERVACION_APROBADA)">
+                                        <i class="fa fa-check text-info fa-lg" aria-hidden="true"></i></span>
+                                      <span class="badge badge-light" data-placement="top" title="Rechazar observacion(es)" appTooltip (click)="aprobarRechazarObservaciones(MODULO.ANUENCIA_LOT,this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA)">
+                                        <i class="fa fa-times  text-danger fa-lg" aria-hidden="true"></i></span>
+                            </div>
+                          </h6>
+                          </th>
+
+                          <td mat-cell *matCellDef="let element" class="text-left" >
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Basic example" *ngIf="element.anuenciaObservacion != null && element.anuenciaObservacion.codigoEstatusObservacion != 'REOBSERVADO'">
+
+                              <a  class="btn btn-light btn-sm" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA && (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)">
+                                <input type="checkbox" id="checkObservacionLote{{element.anuenciaObservacion.id}}" name="checkObservacionLote{{element.anuenciaObservacion.id}}" [(ngModel)]="element.checked" class="check-input" >
+                              </a>
+                                <a class="btn btn-light btn-sm" aria-label="Editar" style="cursor: pointer"
+                                   *ngIf="element.observacionPaquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_ENVIADA &&
+                                     (element.anuenciaObservacion.datoFinal === '' || element.anuenciaObservacion.datoFinal === null) && permisoService.getPermission('CAPTURA' ,'SOLVENTAR_OBSERVACION')"
+                                   aria-hidden="true" data-placement="top" title="Editar" (click)="capturarJustiticacion(element.anuenciaObservacion)">
+                                    <i class="fa fa-pencil" aria-hidden="true"> </i>
+                                </a>
+
+                                <a class="btn btn-light btn-sm text-decoration cssObservar" aria-label="Reobservar" style="cursor: pointer;"
+                                   (click)="openReorservacion(element.anuenciaObservacion.modulo,element.tablaColumna.columna,element.anuenciaObservacion.idAnuenciaLote,element.anuenciaObservacion.datoFinal,element.anuenciaObservacion.datoInicial, element.anuenciaObservacion)"
+                                   *ngIf="element.observacionPaquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_REVISADA &&
+                                   (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                    this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                                    data-placement="top" title="Clic para Reobservar" appTooltip>
+                                    <i class="fa fa-sticky-note" aria-hidden="true"></i>
+                                </a>
+
+                                <a (click)="expandedElement = expandedElement === element ? null : element" class="btn btn-light btn-sm" style="cursor: pointer;" *ngIf="element.anuenciaObservacion.justificacion != null && element.anuenciaObservacion.justificacion != ''"
+                                   data-placement="top" title="Ver Justififación" appTooltip>
+                                  <i class="fa fa-check-square" aria-hidden="true"></i>
+                                </a>
+                              <a  class="btn btn-light btn-sm" (click)="expandedElement = expandedElement === element ? null : element" data-placement="top" title="Ver Observación" appTooltip>
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                              </a>
+                            </div>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="numeroLote">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 4%;"><h6>Lote</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center" >  {{element.anuenciaObservacion.numeroLote}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="columna">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 12%;"><h6>Columna</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-left" > {{element.tablaColumna.etiqueta}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="usuarioDatoFinal">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Modificó</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand">
+                            <label  class="text-left text-primary hand"  data-placement="top" title="{{element.anuenciaObservacion.nombreDatoFinal}}" appTooltip>
+                              {{element.anuenciaObservacion.usuarioDatoFinal}}
+                            </label>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="datoInicial">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Dato Anterior</h6> </th>
+                          <td (click)="expandedElement = expandedElement === element ? null : element" mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand"
+                          [innerHTML]="(element.anuenciaObservacion.datoInicial && element.anuenciaObservacion.datoInicial.length > 50) ? (element.anuenciaObservacion.datoInicial | slice:0:50)+ '...' : (element.anuenciaObservacion.datoInicial)"> </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="datoFinal">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Dato Nuevo</h6> </th>
+                          <td (click)="expandedElement = expandedElement === element ? null : element" mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand"
+                          [innerHTML]="(element.anuenciaObservacion.datoFinal && element.anuenciaObservacion.datoFinal.length > 50) ? (element.anuenciaObservacion.datoFinal | slice:0:50)+ '...' : (element.anuenciaObservacion.datoFinal)">
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="observador">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Observador</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert">
+                            <label  class="text-left text-primary hand"  data-placement="top" title="{{element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DATO' ?  '':element.observacionPaquete.nombreUsuarioRegistro}}" appTooltip>
+                              {{element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DATO' ?  '':element.observacionPaquete.usuarioRegistro}}
+                            </label>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="fechaRegistro">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center" style="width: 8%;"><h6>Fecha Observación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.fechaRegistro| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="fechaSolventacion">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"  style="width: 8%;"><h6>Fecha Solventación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.fechaDatoFinal| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                        </ng-container>
+                          <ng-container matColumnDef="fechaApruebaRechaza">
+                              <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center" style="width: 8%;"><h6>Fecha Validación</h6> </th>
+                              <td mat-cell *matCellDef="let element" class="text-center"> {{element.anuenciaObservacion.fechaApruebaRechaza| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                          </ng-container>
+                        <ng-container matColumnDef="tipoObs">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 8%;"><h6>Tipo Observación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.tipoObservacion.formatoSalida}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="estado">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"><h6>Estatus</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center" style="width: 5%;">
+                            <span class="badge badge-pill badge-success" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_APROBADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                            <span class="badge badge-pill badge-danger" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                            <span class="badge badge-pill badge-info" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion !== this.ESTATUS.ESTATUS_OBSERVACION_APROBADA &&
+                             element.anuenciaObservacion.codigoEstatusObservacion !== this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA ">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                          <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnLote.length">
+                            <div class="example-element-detail d-block"
+                                 [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                              <div class="example-element-description">
+                                <ul class="list-group">
+                                  <li class="list-group-item"> <b>Observación: </b>{{element.anuenciaObservacion.observacion}}</li>
+                                  <li class="list-group-item">
+                                    <b>Dato Anterior: </b>
+                                    <p [innerHTML]="element.anuenciaObservacion.datoInicial"></p>
+                                  </li>
+                                  <li class="list-group-item">
+                                    <b>Dato Nuevo: </b>
+                                    <p [innerHTML]="element.anuenciaObservacion.datoFinal"></p>
+                                  </li>
+
+                                  <li class="list-group-item">
+                                    <b>Justificacion: </b>{{element.anuenciaObservacion.justificacion}}
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumnLote" class="encabezado"></tr>
+                        <tr mat-row *matRowDef="let element; columns: displayedColumnLote;"
+                            class="example-element-row"
+                            [class.example-expanded-row]="expandedElement === element">{{element}}
+                        </tr>
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                      </table>
+                      <mat-paginator [pageSizeOptions]="[5,10,20]" showFirstLastButtons></mat-paginator>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="anuencia-insumo-documento">
+                  <div class="container-fluid container-table">
+                    <div clas="container-fluid">
+
+                      <div class="form-row small" *ngIf="activarFiltroSubCat">
+                        <div class="col-sm-3 my-1">
+
+                          <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                              <div class="input-group-text">Columna:</div>
+                            </div>
+                            <select class="form-control" id="columnasSubcat"  name="columnasSubcat"
+                                    [(ngModel)]="columnaSeleccionadoSubCat">
+                              <option *ngFor="let columna of listaColumnaFiltroSubCatDocumen"
+                                      [ngValue]="columna"> <strong>{{columna.etiqueta}}</strong>
+                              </option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-sm-2 my-1">
+                          <div class="input-group input-group-sm">
+                            <div class="input-group-prepend">
+                              <div class="input-group-text">Estatus:</div>
+                            </div>
+                            <select class="form-control" id="estatusSubCat"  name="estatusSubCat"
+                                    [(ngModel)]="estatusSeleccionadoSubCat">
+                              <option *ngFor="let estatus of listaEstatus"
+                                      [ngValue]="estatus"> <strong>{{estatus.formatoSalida}}</strong>
+                              </option>
+                            </select>
+                          </div>
+                        </div>
+                        <div class="col-auto my-1 btn-group input-group-sm">
+                          <div class="px-1">
+                            <button type="button" class="btn btn-success btn-sm" (click)="iniciarFiltro(columnaSeleccionadoSubCat,estatusSeleccionadoSubCat,'SUBCAT')">
+                              Filtrar
+                            </button>
+                          </div>
+                          <div class="px-1">
+                            <button type="button" class="btn btn-info btn-sm" (click)="limpiarFiltro('SUBCAT')">
+                              Limpiar
+                            </button>
+                          </div>
+                          <div class="px-1">
+                            <button type="button" class="btn btn-secondary btn-sm" (click)="verFiltradoSubcat(false)">
+                              Cerrar
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <table #tableInsumoDocObs mat-table [dataSource]="listaInsuDocObsDataSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+                        <ng-container matColumnDef="opcion">
+                          <th mat-header-cell *matHeaderCellDef class="text-light text-left">
+
+                            <h6 *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA &&
+                            (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                            this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')">
+
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Basic example">
+                                  <a  class="btn btn-light btn-sm" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA &&
+                                    (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                     this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)">
+                                    <input type="checkbox" id="checkAllSubCat" name="checkAllSubCat" [(ngModel)]="checkSubCat" (click)="checkAllSubCat()" class="check-input" >
+                                  </a>
+                                  <span class="badge badge-light" data-placement="top" title="Aprobar observacion(es)" appTooltip (click)="aprobarRechazarObservaciones(MODULO.ANUENCIA_SUB_CAT_DOC,this.ESTATUS.ESTATUS_OBSERVACION_APROBADA)"><i class="fa fa-check text-info fa-lg" aria-hidden="true"></i></span>
+                                <span class="badge badge-light" data-placement="top" title="Rechazar observacion(es)" appTooltip (click)="aprobarRechazarObservaciones(MODULO.ANUENCIA_SUB_CAT_DOC,this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA)"> <i class="fa fa-times  text-danger fa-lg" aria-hidden="true"></i></span>
+                              </div>
+                            </h6>
+                          </th>
+                          <td mat-cell *matCellDef="let element; let i = index" style="width: 5%;" class="text-center">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Basic example" *ngIf="element.anuenciaObservacion != null && element.anuenciaObservacion.codigoEstatusObservacion != 'REOBSERVADO'">
+
+                              <a  class="btn btn-light btn-sm" *ngIf="this.paqueteSeleccionado.paquete.estatusPaquete === this.ESTATUS.ESTATUS_OBSERVACION_REVISADA &&
+                               (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS)">
+                                <input type="checkbox" id="checkObservacionSubCat{{element.anuenciaObservacion.id}}" name="checkObservacionSubCat{{element.anuenciaObservacion.id}}" [(ngModel)]="element.checked" class="check-input" >
+                              </a>
+                                <a class="btn btn-light btn-sm" aria-label="Editar" style="cursor: pointer"
+                                   *ngIf="element.observacionPaquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_ENVIADA &&
+                                     (element.anuenciaObservacion.datoFinal === '' || element.anuenciaObservacion.datoFinal === null) && permisoService.getPermission('CAPTURA' ,'SOLVENTAR_OBSERVACION')"
+                                   aria-hidden="true" data-placement="top" title="Editar" (click)="capturarJustiticacion(element.anuenciaObservacion)">
+                                  <i class="fa fa-pencil" aria-hidden="true"> </i>
+                                </a>
+
+                                <a class="btn btn-light btn-sm text-decoration cssObservar" aria-label="Reobservar" style="cursor: pointer;"
+                                   (click)="openReorservacion(element.anuenciaObservacion.modulo,element.tablaColumna.columna,element.anuenciaObservacion.idSubCatDocumento,element.anuenciaObservacion.datoFinal,element.anuenciaObservacion.datoInicial, element.anuenciaObservacion)"
+                                   *ngIf="element.observacionPaquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_REVISADA && (this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                                this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+                                   data-placement="top" title="Clic para Reobservar" appTooltip>
+                                  <i class="fa fa-sticky-note" aria-hidden="true"></i>
+                                </a>
+
+                                <a (click)="expandedElement = expandedElement === element ? null : element" class="btn btn-light btn-sm" style="cursor: pointer;" *ngIf="element.anuenciaObservacion.justificacion != null && element.anuenciaObservacion.justificacion != ''"
+                               data-placement="top" title="Ver Justififación" appTooltip>
+                                    <i class="fa fa-check-square" aria-hidden="true"></i>
+                                </a>
+                              <a  class="btn btn-light btn-sm" (click)="expandedElement = expandedElement === element ? null : element" data-placement="top" title="Ver Observación" appTooltip>
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                              </a>
+                            </div>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="columna">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"  style="width: 12%;"><h6>Columna</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-left" > {{element.tablaColumna.etiqueta}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="usuarioDatoFinal">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Modificó</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand">
+                            <label  class="text-left text-primary hand"  data-placement="top" title="{{element.anuenciaObservacion.nombreDatoFinal}}" appTooltip>
+                              {{element.anuenciaObservacion.usuarioDatoFinal}}
+                            </label>
+                        </ng-container>
+
+                        <ng-container matColumnDef="datoInicial">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Dato Anterior</h6> </th>
+                          <td (click)="expandedElement = expandedElement === element ? null : element" mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand"  [innerHTML]="element.anuenciaObservacion.datoInicial"> </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="datoFinal">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Dato Nuevo</h6> </th>
+                          <td (click)="expandedElement = expandedElement === element ? null : element" mat-cell *matCellDef="let element" class="text-left widthCustom text-primary hand" [innerHTML]="element.anuenciaObservacion.datoFinal">
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="justificacion">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Justificación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-left"> {{element.anuenciaObservacion.justificacion}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="observador">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Observador</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert">
+                            <label class="text-left text-primary hand"  data-placement="top" title="{{element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DATO'
+                            || element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DOCUMENTO'
+                            || element.anuenciaObservacion.tipoObservacion.codigo === 'ELIMINO_DOCUMENTO'?
+                                    '':element.observacionPaquete.usuarioRegistro}}" appTooltip>
+                              {{element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DATO'
+                            || element.anuenciaObservacion.tipoObservacion.codigo === 'MODIFICO_DOCUMENTO'
+                            || element.anuenciaObservacion.tipoObservacion.codigo === 'ELIMINO_DOCUMENTO'?
+                                    '':element.observacionPaquete.usuarioRegistro}}</label>
+                          </td>
+                      <!--    <td mat-cell *matCellDef="let element" class="text-centert"> {{element.observacionPaquete.usuarioRegistro}} </td>-->
+                        </ng-container>
+
+                        <ng-container matColumnDef="fechaRegistro">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"  style="width: 8%;"><h6>Fecha Observación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.fechaRegistro| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="fechaSolventacion">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"  style="width: 8%;"><h6>Fecha Solventación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.fechaDatoFinal| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                        </ng-container>
+
+                          <ng-container matColumnDef="fechaApruebaRechaza">
+                              <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center" style="width: 8%;"><h6>Fecha Validación</h6> </th>
+                              <td mat-cell *matCellDef="let element" class="text-center"> {{element.anuenciaObservacion.fechaApruebaRechaza| date: 'dd/MM/yyyy HH:mm' | lowercase}} </td>
+                          </ng-container>
+
+                        <ng-container matColumnDef="tipoObs">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center" style="width: 8%;"><h6>Tipo Observación</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-centert"> {{element.anuenciaObservacion.tipoObservacion.formatoSalida}} </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="estado">
+                          <th mat-header-cell *matHeaderCellDef mat-sort-header="" class="text-light text-center"><h6>Estatus</h6> </th>
+                          <td mat-cell *matCellDef="let element" class="text-center" style="width: 5%;">
+                            <span class="badge badge-pill badge-success" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_APROBADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                            <span class="badge badge-pill badge-danger" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion === this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                            <span class="badge badge-pill badge-info" *ngIf="element.anuenciaObservacion.codigoEstatusObservacion !== this.ESTATUS.ESTATUS_OBSERVACION_APROBADA &&
+                             element.anuenciaObservacion.codigoEstatusObservacion !== this.ESTATUS.ESTATUS_OBSERVACION_RECHAZADA ">{{element.anuenciaObservacion.salidaEstatusObservacion}}</span>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="expandedDetail">
+                          <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumnsGeneric.length">
+                            <div class="example-element-detail d-block"
+                                 [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                              <div class="example-element-description">
+                                <ul class="list-group">
+                                  <li class="list-group-item"> <b>Observación: </b>{{element.anuenciaObservacion.observacion}}</li>
+                                  <li class="list-group-item">
+                                    <b>Dato Anterior: </b>
+                                    <p [innerHTML]="element.anuenciaObservacion.datoInicial"></p>
+                                  </li>
+                                  <li class="list-group-item">
+                                    <b>Dato Nuevo: </b>
+                                    <p [innerHTML]="element.anuenciaObservacion.datoFinal"></p>
+                                  </li>
+
+                                  <li class="list-group-item">
+                                    <b>Justificacion: </b>{{element.anuenciaObservacion.justificacion}}
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumnsGeneric" class="encabezado"></tr>
+                        <tr mat-row *matRowDef="let element; columns: displayedColumnsGeneric;"
+                            class="example-element-row"
+                            [class.example-expanded-row]="expandedElement === element">{{element}}
+                        </tr>
+                        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+                      </table>
+                      <mat-paginator [pageSizeOptions]="[15, 20]" showFirstLastButtons></mat-paginator>
+                    </div>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" *ngIf="paqueteSeleccionado.paquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_REGISTRADA && permisoService.getPermission('CAPTURA', 'ENVIAR_OBSERVACIONES')"
+                    (click)="actualizarGenerico(ESTATUS.ESTATUS_OBSERVACION_ENVIADA)">Enviar
+            </button>
+            <button type="button" class="btn btn-success" *ngIf="paqueteSeleccionado.paquete.estatusPaquete === ESTATUS.ESTATUS_OBSERVACION_ENVIADA && permisoService.getPermission('CAPTURA' ,'SOLVENTAR_OBSERVACION')"
+                    (click)="actualizarGenerico(ESTATUS.ESTATUS_OBSERVACION_SOLVENTADA)">Solventar
+            </button>
+            <button type="button" class="btn btn-success" (click)="irAnuencia()">Ir Anuencia
+            </button>
+         <!--   <button type="button" class="btn btn-success" *ngIf="this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.ESTATUS_ANUENCIA_CONOBSERVACION ||
+                            this.anuenciaSeguimiento.estatusAnuenciaDto.codigo === this.ESTATUS.OBSERVACIONES_SOLVENTADAS"
+                    (click)="irAnuencia()">Editar Anuencia
+            </button>-->
+            <button class="btn btn-secondary" type="button" (click)="cerrarModal()">Cerrar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<app-observaciones *ngIf="modalObservacion.modal" [paramObservacion]="paramObservacionSend" (refreshDataObservacionesGeneric)="refresObservaciones($event)"></app-observaciones>

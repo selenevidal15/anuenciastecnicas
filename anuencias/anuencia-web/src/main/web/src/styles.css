@@ -1,0 +1,165 @@
+/* You can add global styles to this file, and also import other style files */
+@import '~@angular/material/prebuilt-themes/indigo-pink.css';
+@import "~@ng-select/ng-select/themes/default.theme.css";
+@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.custom-checkbox{
+  margin-left: 6px;
+}
+
+.custom-checkbox .custom-control-input:checked~.custom-control-label::before{
+  background-color:LightSeaGreen;
+  border-color: LightSeaGreen;
+}
+
+.hand {
+  cursor: pointer;
+}
+
+/*Semaforizacion de los estatusAnuenciaDto;*/
+.badge-valida-firma {
+  color: white;
+  background-color: #5d0ee8;
+}
+
+.badge-mdb-default {
+  color: white;
+  background-color: #2BBBAD;
+}
+
+.badge-dark-unique {
+  color: white;
+  background-color: #3F729B;
+}
+
+.badge-warning-dark {
+  color: white;
+  background-color: #FF8800;
+}
+
+.badge-wall-2 {
+  color: white;
+  background-color: #8d6e63;
+}
+
+.badge-info-2 {
+    color: #fff;
+    background-color: #17a2b8;
+}
+
+.badge-light-2 {
+    color: #fff;
+    background-color: white;
+}
+
+.badge-dictamen {
+  color: white;
+  background-color: #9575cd;
+}
+
+.badge-visto-bueno {
+  color: white;
+  background-color: #7986cb;
+}
+
+.customSelect {
+  width: 100%;
+  font-size: 14px;
+}
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  box-sizing: border-box;
+  cursor: pointer;
+  display: block;
+  font-size: 9pt !important;
+  height: 32pt !important;
+  white-space: pre-line !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/**
+estilos para el componete de search
+ */
+
+.container {
+  width: 476px;
+  font: 17px Calibri;
+  color: #1f0000;
+  font-size: 15px;
+}
+
+.mat-option-text {
+  display: inline-block;
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+
+.mat-option {
+  white-space: pre-line;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  line-height: 15px;
+  height: 48px;
+  padding: 0 16px;
+  text-align: left;
+  text-decoration: none;
+  max-width: 100%;
+  position: relative;
+  cursor: pointer;
+  outline: 0;
+  display: flex;
+  flex-direction: row;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 17px!important;
+}
+
+.mat-input-element {
+    caret-color: #4CAF50 !important;
+}
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  /* background-color: blue;*/
+  background: rgba(221, 221, 221,1);
+  box-shadow: 3px 3px 10px rgba(0,0,0,.25) inset;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  /*    background-color: rgba(0, 0, 0, 0.2);*/
+  background: rgba(221, 221, 221,1);
+  border-radius: 10px;
+  border:1px solid rgba(0,0,0,0.3);
+  box-shadow: -3px -3px 6px rgba(238, 238, 238,1)  inset,3px 3px 3px rgba(221, 221, 221,1) inset;
+}
+
+.modal-wide-sololectura {
+  max-width: 60% !important;
+}
+
+.modal-wide-copia-user {
+  max-width: 45% !important;
+}
+/* You can add global styles to this file, and also import other style files */
+.custom-checkbox{
+  margin-left: 6px;
+}
+
+.custom-checkbox .custom-control-input:checked~.custom-control-label::before{
+  background-color:LightSeaGreen;
+  border-color: LightSeaGreen;
+}
+
+.hand {
+  cursor: pointer;
+}

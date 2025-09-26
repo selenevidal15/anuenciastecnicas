@@ -1,0 +1,42 @@
+
+@import '~@angular/material/prebuilt-themes/deeppurple-amber.css';
+
+.container {
+    width: 476px;
+    font: 17px Calibri;
+    color: #1f0000;
+    font-size: 15px;
+}
+
+
+.mat-option-text {
+    display: inline-block;
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 10px;
+}
+
+.mat-option {
+    white-space: pre-line;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    line-height: 15px;
+    height: 48px;
+    padding: 0 16px;
+    text-align: left;
+    text-decoration: none;
+    max-width: 100%;
+    position: relative;
+    cursor: pointer;
+    outline: 0;
+    display: flex;
+    flex-direction: row;
+    max-width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    -webkit-tap-highlight-color: transparent;
+    font-size: 12px!important;
+}
+

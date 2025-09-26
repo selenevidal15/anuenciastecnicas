@@ -1,0 +1,30 @@
+<div class="modal abrir-modal" *ngIf="modalAyudaService.modal" tabindex="-1" role="dialog" style="display:block;"   aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white text-left">
+        <h5 class="modal-title">Ayuda</h5>
+        <button  type="button" class="close" aria-label="Close">
+          <span aria-hidden="true" (click)="modalAyudaService.cerrarModal()">&times;</span>
+        </button>
+      </div>
+      <form>
+        <div class="modal-body text-left">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                <div class="alert alert-success" role="alert">
+                  Modal de ayuda en construcción...
+                </div>
+
+              
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="modalAyudaService.cerrarModal()">Cerrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

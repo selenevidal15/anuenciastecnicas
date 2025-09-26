@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.11.0.final using JasperReports Library version 6.11.0-0c4056ccaa4d25a5a8c45672d2f764ea3498bebb  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="oficioDictamenTecnico" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="532" leftMargin="40" rightMargin="40" topMargin="20" bottomMargin="20" isSummaryNewPage="true" isSummaryWithPageHeaderAndFooter="true" uuid="fc177891-8e56-4dbd-b919-a81075567952">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="com.jaspersoft.studio.report.description" value=""/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<style name="Table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_TH" mode="Opaque" backcolor="#C3CFD9">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 2_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 2_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 2_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="listaConCopia" uuid="ecb983ab-3493-4761-ad0a-e478871e4a08">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="orden" class="java.lang.Long"/>
+		<field name="nombreCompleto" class="java.lang.String"/>
+		<field name="cargo" class="java.lang.String"/>
+		<field name="titulo" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="styleDir" class="java.lang.String">
+		<parameterDescription><![CDATA[]]></parameterDescription>
+	</parameter>
+	<parameter name="logo" class="java.lang.String"/>
+	<parameter name="listaConCopia" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource">
+		<parameterDescription><![CDATA[]]></parameterDescription>
+	</parameter>
+	<parameter name="codigoCCP" class="java.lang.String"/>
+	<parameter name="fondo" class="java.lang.String"/>
+	<parameter name="marcaAguaPreVisualizacion" class="java.lang.String"/>
+	<queryString language="JSON">
+		<![CDATA[]]>
+	</queryString>
+	<field name="descripcion" class="java.lang.String"/>
+	<field name="numeroSolicitud" class="java.lang.String"/>
+	<field name="fechaSolicitud" class="java.util.Date"/>
+	<field name="numeroOficioSolicitud" class="java.lang.String"/>
+	<field name="estatusAnuencia.codigo" class="java.lang.String"/>
+	<field name="numeroRequisicion" class="java.lang.String"/>
+	<field name="usuarioSolicitante.nombreCompleto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.label" value=""/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="nombreUsuario"/>
+	</field>
+	<field name="catalogoEntidade.formatoSalida" class="java.lang.String"/>
+	<field name="tipoAnuencia.codigo" class="java.lang.String"/>
+	<field name="usuarioSolicitante.areaAdministrativa.puesto" class="java.lang.String"/>
+	<field name="numeroOficioRespuestaAnuencia" class="java.lang.String"/>
+	<field name="numeroAutorizacionAnuencia" class="java.lang.String"/>
+	<field name="direccionOficioVistoBueno" class="java.lang.String"/>
+	<field name="telefonoOficioVistoBueno" class="java.lang.String"/>
+	<field name="numeroExtOficioVistoBueno" class="java.lang.String"/>
+	<field name="usuarioEncabezadoOficioVistoBueno" class="java.lang.String"/>
+	<field name="puestoUsuarioOficioVistoBueno" class="java.lang.String"/>
+	<field name="estatusAnuencia.formatoSalida" class="java.lang.String"/>
+	<field name="id" class="java.lang.Long"/>
+	<field name="folioTemp" class="java.lang.String"/>
+	<field name="contenidoPlantillaOficioVistoBueno" class="java.lang.String"/>
+	<field name="fechaOficioRespuestaAnuencia" class="java.util.Date"/>
+	<field name="usuarioSolicitante.areaAdministrativa.formatoSalida" class="java.lang.String"/>
+	<field name="usuarioSolicitante.areaAdministrativa.entidadPropia" class="java.lang.Object"/>
+	<field name="folioOficioRespuesta" class="java.lang.String"/>
+	<field name="usuarioSolicitante.areaAdministrativa.entidadPropia.formatoSalida" class="java.lang.String"/>
+	<field name="selloDigital" class="java.lang.String"/>
+	<field name="selloDigitalOficio" class="java.lang.String"/>
+	<field name="leyendaOficio" class="java.lang.String"/>
+	<field name="hashCadenaOriginalOficio" class="java.lang.String"/>
+	<background>
+		<band height="690" splitType="Stretch">
+			<image scaleImage="FillFrame">
+				<reportElement positionType="FixRelativeToBottom" mode="Opaque" x="-20" y="0" width="569" height="690" uuid="ebb651f8-a18c-4dea-9d2b-16d7a1d61779">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{fondo}]]></imageExpression>
+			</image>
+			<image scaleImage="FillFrame" onErrorType="Blank">
+				<reportElement x="-20" y="0" width="570" height="690" uuid="03e272e2-ccfa-412e-81c7-9a13a7a9d1cb">
+					<printWhenExpression><![CDATA[!$F{estatusAnuencia.codigo}.equals("AUTORIZADA") && !$F{estatusAnuencia.codigo}.equals("FINALIZADA")]]></printWhenExpression>
+				</reportElement>
+				<imageExpression><![CDATA[$P{marcaAguaPreVisualizacion}]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<pageHeader>
+		<band height="119" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<image scaleImage="FillFrame" onErrorType="Blank">
+				<reportElement x="0" y="0" width="189" height="53" isPrintInFirstWholeBand="true" uuid="40034c9c-8943-484d-8f3f-8582fc720a8e">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<graphicElement fill="Solid"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<textField isBlankWhenNull="true">
+				<reportElement x="260" y="0" width="270" height="16" uuid="b4199f4c-5bdd-402d-95bc-425778396dd6">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box leftPadding="2">
+					<pen lineColor="#FF0400"/>
+					<leftPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left">
+					<font fontName="SansSerif" size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{usuarioEncabezadoOficioVistoBueno}.replaceAll("Lic. ","").replaceAll("Ing. ","").replaceAll("Lic.","").replaceAll("Ing.","")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="260" y="16" width="270" height="16" isPrintWhenDetailOverflows="true" uuid="f55c324a-7ff5-4d6d-82ba-da32dad522bf">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2">
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#FF0400"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="SansSerif" size="10" isBold="false"/>
+					<paragraph lineSpacingSize="2.0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{puestoUsuarioOficioVistoBueno}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1" y="90" width="529" height="14" uuid="122c08df-361d-4d67-a8eb-72ace3799312">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right" markup="styled">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["<style isBold='true'>"+"No. de Oficio: " + "</style>" + $F{folioOficioRespuesta}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd &apos;de&apos; MMMM &apos;del&apos; yyyy" isBlankWhenNull="true">
+				<reportElement x="0" y="74" width="530" height="16" uuid="140eccd0-a798-4667-9f91-3a9c4d648dbb"/>
+				<textElement textAlignment="Right">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Villahermosa, Tabasco a "+ new SimpleDateFormat("dd 'de' MMMM 'del' yyyy").format($F{fechaOficioRespuestaAnuencia})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="361" y="104" width="169" height="14" uuid="a8b46512-7692-4e60-85a9-6d79f108cf93"/>
+				<textElement textAlignment="Right" markup="styled">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[<style isBold='true'>Asunto:</style> Visto Bueno]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="93" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="530" height="14" forecolor="#000000" uuid="2f2b620b-6993-4e56-a639-4922f542b39d">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{usuarioSolicitante.nombreCompleto}.toUpperCase().replaceAll("Lic. ","").replaceAll("Ing. ","")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="14" width="530" height="14" uuid="9305fe73-3fc9-4c99-bee3-0222790c49b6">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{usuarioSolicitante.areaAdministrativa.puesto}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="42" width="530" height="14" isRemoveLineWhenBlank="true" uuid="12810852-42bd-4915-a89b-c984b3097940">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{catalogoEntidade.formatoSalida}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="76" width="80" height="16" uuid="d62f58eb-b00d-4855-a625-1da89681f88a">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Presente.]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="28" width="530" height="14" isRemoveLineWhenBlank="true" uuid="f0588ecb-fe8f-472e-9bcc-16c5359d579b">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{usuarioSolicitante.areaAdministrativa.formatoSalida}.toUpperCase()]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="173">
+			<staticText>
+				<reportElement mode="Transparent" x="0" y="141" width="530" height="20" uuid="6b11f313-9456-4f5c-9ae4-1cebd2cd9d05">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="styled">
+					<font size="10" isBold="false"/>
+					<paragraph lineSpacingSize="0.0"/>
+				</textElement>
+				<text><![CDATA[A t e n t a m e n t e]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="0" y="11" width="530" height="126" uuid="61b772e0-c435-4903-9113-ab095afe1c06">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{contenidoPlantillaOficioVistoBueno}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="50">
+			<staticText>
+				<reportElement x="0" y="2" width="80" height="20" uuid="676da294-3d1e-4605-8a23-c5bcd99651f2">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$F{selloDigitalOficio} != null && $F{selloDigitalOficio} != ""]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Sello Digital:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="68" y="2" width="462" height="48" uuid="637360e6-4d00-4e0e-b2d8-8db4fe737e5a">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$F{selloDigitalOficio} != null && $F{selloDigitalOficio} != ""]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{selloDigitalOficio}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+		<band height="129">
+			<printWhenExpression><![CDATA[$F{hashCadenaOriginalOficio} != null && $F{hashCadenaOriginalOficio} != ""]]></printWhenExpression>
+			<staticText>
+				<reportElement x="1" y="2" width="61" height="16" uuid="2bd47372-702a-44a1-aa9a-a86eea84bf2d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$F{hashCadenaOriginalOficio} != null && $F{hashCadenaOriginalOficio} != ""]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Resumen:]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="62" y="2" width="469" height="16" uuid="9909c4fb-92ee-468c-8313-2dfda8b429cf">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$F{hashCadenaOriginalOficio} != null && $F{hashCadenaOriginalOficio} != ""]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="styled">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hashCadenaOriginalOficio}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement x="3" y="23" width="113" height="99" uuid="f918f502-abc0-49bc-afa3-a558d9c8cae2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.margin" value="px"/>
+				</reportElement>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" margin="0">
+					<jr:codeExpression><![CDATA["https://anuenciastecnicas.tabasco.gob.mx/#/verificarQR/"+$F{hashCadenaOriginalOficio}]]></jr:codeExpression>
+				</jr:QRCode>
+			</componentElement>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="120" y="23" width="409" height="90" uuid="0c4b2b37-cbf4-4abc-900b-c3ef6aad1080">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Justified">
+					<font fontName="SansSerif" size="9" isItalic="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["El presente " + ($F{tipoAnuencia.codigo}.toString().equals("VISTOBUENO") ? "Visto Bueno ":"Dictamen de Anuencia Técnica ") +
+"ha sido firmado de forma electrónica por un certificado vigente a la fecha de su emisión y es válido de conformidad con lo dispuesto en el Artículo Quinto del Acuerdo por el que se establecen las directrices temporales para la solicitud y emisión de los dictámenes de anuencia técnica a los que se refieren los estándares técnicos mínimos de bienes informáticos, redes y conectividad para el gobierno del Estado de Tabasco y el artículo 25 fracción VI del reglamento interior de la Secretaría de Administración e Innovación Gubernamental y en la Ley de Gobierno Digital y Firma Electrónica para el Estado de Tabasco y sus Municipios."]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="21">
+			<componentElement>
+				<reportElement key="" positionType="Float" x="0" y="0" width="528" height="9" isPrintWhenDetailOverflows="true" uuid="5c3c00e0-d13c-4e63-976b-2b1ae1f89428">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="listaConCopia" uuid="2090d051-de59-48eb-b377-410fd92fcede">
+						<dataSourceExpression><![CDATA[$P{listaConCopia}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="9" width="528">
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement x="0" y="0" width="528" height="9" uuid="3a05b01e-07cc-466e-b129-693a1bc135c5">
+								<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+							</reportElement>
+							<textElement>
+								<font fontName="SansSerif" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA["c.c.p.-"+$F{nombreCompleto}+ "-"+$F{cargo}+".-Presente"]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<staticText>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" mode="Transparent" x="0" y="9" width="170" height="12" uuid="b5ed5e8d-e890-43ad-a417-5e984368ac1e"/>
+				<textElement textAlignment="Justified" verticalAlignment="Top" rotation="None" markup="styled">
+					<font fontName="SansSerif" size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[c.c.p.Archivo]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="32">
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="15" width="530" height="17" isPrintWhenDetailOverflows="true" uuid="67b9bea3-c35f-43c3-b98a-510b27be1bf9"/>
+				<textElement textAlignment="Center">
+					<font fontName="SansSerif" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direccionOficioVistoBueno}   +    " Tels:" +$F{telefonoOficioVistoBueno} + " ext."+$F{numeroExtOficioVistoBueno}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="1" y="2" width="532" height="12" uuid="3f8c0548-442e-4eae-aa84-37a68651fddb"/>
+				<textElement textAlignment="Center">
+					<font fontName="SansSerif" size="8" isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{leyendaOficio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

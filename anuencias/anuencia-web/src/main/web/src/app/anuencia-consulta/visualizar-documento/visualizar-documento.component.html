@@ -1,0 +1,29 @@
+<div *ngIf="modalVerDocumentoService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title">Consulta de Documento</h5>
+          <button (click)="modalVerDocumentoService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #visualizarDocumentoForm="ngForm">
+          <div class="modal-body">
+            <!-- <div class="container-fluid"> -->
+                  <div id="wrap" *ngIf="this.pdfViewer != null">
+                    <iframe id="frame" class="" width="100%" height="700" [src]="this.pdfViewer"></iframe>
+                  </div>
+                  <div class="container-fluid" *ngIf=" this.pdfViewer == null">
+                    <div class="alert-success">Sin datos que visualizar</div>
+                  </div>
+            <!-- </div> -->
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" (click)="modalVerDocumentoService.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<div class="container-fluid pt-3">
+  <div class="card">
+    <div class="text-white">
+
+      <div class="row alineacionRow">
+        <div class="col-md-6 p-2 bg-secondary">
+          <div class="col-md-12 text-left">
+            <h6>Administracion de programas</h6>
+          </div>
+        </div>
+        <div class="col-md-6 bg-secondary">
+          <div class="row">
+            <div class="col-md-4"></div>
+            <div class="col-md-4 text-left"></div>
+            <div class="col-md-4 text-right">
+              <div class="btn-group pt-1">
+                <button type="button" class="btn btn-link text-white" aria-hidden="true"
+                  data-placement="top" title="Filtrar"
+                  (click)="filtroProgramaEstado()">
+                  <span class="fa fa-filter"></span> Filtrar
+                </button>
+                <button type="button" class="btn btn-light btn-sm"
+                  (click)="abrirModalPrograma()">
+                  <span class="fa fa-plus-square text-right"></span> Nuevo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="container-fluid container-table">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="container-fluid">
+                <div *ngIf="banderaFiltroPrograma" class="input-group-append">
+                  <mat-form-field>
+                    <input matInput [(ngModel)]="valor" (keyup)="filtroPrograma($event)" placeholder="Filtro">
+                  </mat-form-field>
+                  <button type="button" class="btn btn-primary btn-sm" style="height: 39px;"
+                    aria-hidden="true" data-placement="top" title="Limpiar"
+                    (click)="limpiarFiltroPrograma()">
+                    <i class="fa fa-eraser"></i>
+                  </button>
+                </div>
+                <table #tablePrograma mat-table [dataSource]="listaProgramaSource" matSort multiTemplateDataRows class="mat-elevation-z8 table-bordered">
+                  <ng-container matColumnDef="#">
+                    <th mat-header-cell *matHeaderCellDef class="text-light text-center"></th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="text-center" style="width: 5%;">
+                      <div class="example-button-row">
+                        <a *ngIf="element.activo" class="btn btn-light btn-sm" style="cursor: pointer"
+                          aria-label="Editar" aria-hidden="true" data-placement="top" title="Editar"
+                          (click)="edicionPrograma(element)">
+                          <i class="fa fa-pencil" aria-hidden="true"></i>
+                        </a>
+                        <a class="btn btn-light btn-sm" style="cursor: pointer"
+                          aria-label="ActivarDesactivar" aria-hidden="true" data-placement="top" title="Activar/Desactivar"
+                          (click)="cambiarEstadoPrograma(element)">
+                          <i [ngClass]="!element.activo ? 'fa fa-ban text-danger' : 'fa fa-check text-success'" aria-hidden="true"></i>
+                        </a>
+                      </div>
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="codigo">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Código</h6></th>
+                    <td mat-cell *matCellDef="let element" class="text-left"> {{element.codigo}} </td>
+                  </ng-container>
+                  <ng-container matColumnDef="descripcion">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Descripción</h6></th>
+                    <td mat-cell *matCellDef="let element" class="text-left"> {{element.descripcion}} </td>
+                  </ng-container>
+                  <ng-container matColumnDef="activo">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header class="text-light text-center"><h6>Estado</h6></th>
+                    <td mat-cell *matCellDef="let element" class="text-center">
+                      <h6><span class="badge badge-success" *ngIf="element.activo">Activo</span></h6>
+                      <h6><span class="badge badge-secondary" *ngIf="!element.activo">Inactivo</span></h6>
+                    </td>
+                  </ng-container>
+                  <tr mat-header-row *matHeaderRowDef="displayedColumnsPrograma" class="encabezado"></tr>
+                  <tr mat-row *matRowDef="let row; columns: displayedColumnsPrograma;"></tr>
+                </table>
+                <mat-paginator [pageSizeOptions]="[5, 20]" showFirstLastButtons></mat-paginator>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-alta-edicion-programa *ngIf="modalProgramaService.modal"
+  [programaReceive]="programaSend"
+  [operacion]="operacion"
+  (onProgramaSaved)='recibirPrograma($event)'>
+</app-alta-edicion-programa>

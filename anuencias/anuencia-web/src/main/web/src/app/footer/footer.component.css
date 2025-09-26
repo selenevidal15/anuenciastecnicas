@@ -1,0 +1,18 @@
+.footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: auto; /* Set the fixed height of the footer here */
+  line-height: 30px; /* Vertically center the text there */
+  background-color: #333;
+}
+
+.color{
+  background-color: #b38e5d
+}
+.page-footer {
+  position: absolute;
+  bottom: 0px;
+  align-items: center;
+  width: 100%
+}

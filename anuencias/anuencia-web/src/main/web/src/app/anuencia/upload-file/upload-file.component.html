@@ -1,0 +1,131 @@
+<div *ngIf="modalUpload.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white text-left">
+          <h5 class="modal-title">Subir Archivo</h5>
+          <button type="button" class="close" aria-label="Close" (click)="cerrarModal()">
+            <span class="text-white">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-group text-left">
+            <label for="exampleInputEmail1">Nombre:<span style="color: darkred"> *</span></label>
+            <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuenciaUpl != null && this.validaService.botonObservable(paramAnuenciaUpl) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+               (click)="openObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_NOM_DOC,idDocumento,nombreDocumento)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip>
+              <i class="fa fa-sticky-note" aria-hidden="true"></i>
+            </a>
+            <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion() && validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_DOC,  idDocumento, MODULOCONF.ANU_DOC_NOM_DOC,paramAnuenciaUpl)"
+               (click)="detalleObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_NOM_DOC,idDocumento,nombreDocumento)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+            </a>
+            <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_DOC, MODULOCONF.ANU_DOC_NOM_DOC, idDocumento,paramAnuenciaUpl)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i>
+            </a>
+            <input type="text" class="form-control" id="nombreDocumento" [(ngModel)]="nombreDocumento" placeholder="Nombre del documento"
+                   (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_NOM_DOC,idDocumento,nombreDocumento)"
+                   [disabled]="this.validaService.campoConPrivilegios(paramAnuenciaUpl)">
+          </div>
+          <div class="form-group text-left">
+            <label for="fechaDocumento">Fecha:<span style="color: darkred"> *</span></label>
+            <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuenciaUpl != null && this.validaService.botonObservable(paramAnuenciaUpl) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+               (click)="openObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_FECHA_DOC,idDocumento,fechaDocumento)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip>
+              <i class="fa fa-sticky-note" aria-hidden="true"></i>
+            </a>
+            <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion() && validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_DOC,  idDocumento, MODULOCONF.ANU_DOC_FECHA_DOC,paramAnuenciaUpl)"
+               (click)="detalleObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_FECHA_DOC,idDocumento,fechaDocumento)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+            </a>
+            <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_DOC, MODULOCONF.ANU_DOC_FECHA_DOC, idDocumento,paramAnuenciaUpl)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i>
+            </a>
+
+            <input type="date" class="form-control" id="fechaDocumento" [max]="maxDate" [(ngModel)]="fechaDocumento"
+                   (blur)="obtieneSolventaObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_FECHA_DOC,idDocumento,fechaDocumento)"
+                   [disabled]="this.validaService.campoConPrivilegios(paramAnuenciaUpl)">
+          </div>
+          <div class="form-group text-left" *ngIf="this.requiereProveedor">
+
+            <label for="proveedor">Proveedor:<span style="color: darkred"> *</span></label>
+            <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuenciaUpl != null && this.validaService.botonObservable(paramAnuenciaUpl) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+               (click)="openObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_PROVEEDOR,idDocumento,proveedorSelected.nombre)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip>
+              <i class="fa fa-sticky-note" aria-hidden="true"></i>
+            </a>
+            <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion() && validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_DOC,  idDocumento, MODULOCONF.ANU_DOC_PROVEEDOR,paramAnuenciaUpl)"
+               (click)="detalleObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_PROVEEDOR,idDocumento,proveedorSelected.nombre)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+            </a>
+            <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_DOC, MODULOCONF.ANU_DOC_PROVEEDOR, idDocumento,paramAnuenciaUpl)"><i   class="fa fa-check text-success" aria-hidden="true"  data-placement="top" title="Solventado" ></i>
+            </a>
+         <!--   <fieldset>
+              <legend>Proveedor:</legend>
+            </fieldset>
+        -->
+              <mat-form-field class="container p-0">
+
+                <input type="text" id="proveedor" name="proveedor" class="form-control form-control-sm" placeholder="Buscar proveedor ..."
+                       matInput [formControl]="searchProveedor" [matAutocomplete]="auto"  [readonly]="validaService.campoObservable(paramAnuenciaUpl)">
+
+                <mat-autocomplete #auto="matAutocomplete" >
+                  <mat-option *ngFor="let result of proveedores" [value]="result.nombre"  (onSelectionChange)="elegirProveedor($event,result)" [disabled]="this.validaService.campoConPrivilegios(paramAnuenciaUpl)">
+                    <strong>{{ result.rfc }}</strong> -{{ result.nombre }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+          </div>
+
+          <div class="form-group text-left">
+            <label for="inputGroupFile04">Archivo:<span style="color: darkred"> *</span></label>
+            <a class="text-decoration cssObservar pl-1" *ngIf="paramAnuenciaUpl != null && this.validaService.botonObservable(paramAnuenciaUpl) && permisoService.getPermission('CAPTURA', 'GENERAR_OBSERVACIONES')"
+               (click)="openObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_DOC,idDocumento, descripcionDocumento)" aria-hidden="true" data-placement="top" title="Clic para observar" appTooltip>
+              <i class="fa fa-sticky-note" aria-hidden="true"></i>
+            </a>
+            <a class="text-decoration cssObservar pl-1" *ngIf="mostrarDetalleObservacion() && validaService.activeDetalleObservacion(validList, MODULOCONF.ANUENCIA_DOC,  idDocumento, MODULOCONF.ANU_DOC_DOC,paramAnuenciaUpl)"
+               (click)="detalleObservacion(MODULOCONF.ANUENCIA_DOC,MODULOCONF.ANU_DOC_DOC,idDocumento, descripcionDocumento)" aria-hidden="true" data-placement="top" title="Ver detalle de observacion a solventar" appTooltip><i class="fa fa-eye"                                                                                                                                                                                                                  aria-hidden="true"></i>
+            </a>
+            <a *ngIf="validaService.mostrarCheckSolventado(validList, MODULOCONF.ANUENCIA_DOC, MODULOCONF.ANU_DOC_DOC, idDocumento,paramAnuenciaUpl)"><i  class="fa fa-check text-success" aria-hidden="true" data-placement="top" title="Solventado" ></i>
+            </a>
+            <div class="input-group">
+              <div class="custom-file">
+                <input #fileInput (click)="limpiarFile()" (change)="seleccionarArchivo($event)" type="file" class="form-control-sm" id="inputGroupFile04" style="visibility:hidden; display: none"
+                       [disabled]="validaService.campoObservable(paramAnuenciaUpl)">
+                <label class="btn btn-secondary mt-2 hand"  for="inputGroupFile04" aria-hidden="true"  [ngClass]="{'btn-success': archivoSeleccionado}">
+                  <i class="fa fa-cloud-upload" aria-hidden="true" data-placement="top" title="Subir Archivo"></i>
+                </label>
+                <label class="form-control" placeholder="Seleccione un archivo" style="margin-bottom: 1px;">{{archivoSeleccionado ? archivoSeleccionado.name : descripcionDocumento}}</label>
+              </div>
+              <div class="input-group-append small">
+                <button *ngIf="!idDocumento" (click)="enviarArchivo()" class="btn btn-outline-secondary" [ngClass]="{'btn-outline-success': archivoSeleccionado}" [disabled]="!archivoSeleccionado">Guardar</button>
+                <button *ngIf="idDocumento" [disabled]="validaService.noObservable(paramAnuenciaUpl)" (click)="enviarArchivo()" class="btn btn-outline-primary">Actualizar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-observaciones *ngIf="modalObservacion.modal" [paramObservacion]="paramObservacionSend" (refreshObservacion)='refreshObservaciones($event)'></app-observaciones>
+<div class="modal abrir-modal" tabindex="-1" role="dialog" style="display:block;" id="detalleObserv"  aria-hidden="true">
+  <div class="modal-dialog modal-wide-sololectura" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white text-left">
+        <h5 class="modal-title">Observacion a solventar</h5>
+        <button  type="button" class="close" aria-label="Close">
+          <span aria-hidden="true" (click)="cerrarModalDetalle()">&times;</span>
+        </button>
+      </div>
+      <form>
+        <div class="modal-body text-left">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-group">
+                  <textarea id="txtDatoInicial" name="txtDatoInicial" type="text" required=""   rows="8" disabled
+                            class="form-control form-control-sm" [(ngModel)]="observacionDetalle.observacion"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="cerrarModalDetalle()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

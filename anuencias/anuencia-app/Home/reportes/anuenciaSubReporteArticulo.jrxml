@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.11.0.final using JasperReports Library version 6.11.0-0c4056ccaa4d25a5a8c45672d2f764ea3498bebb  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="anuenciaDictamenSubReporte" pageWidth="612" pageHeight="792" columnWidth="592" leftMargin="0" rightMargin="20" topMargin="0" bottomMargin="0" uuid="5a861eed-f2d9-47d6-abaf-39bda3bf7999">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sample DB"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="esDetallado" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[]]>
+	</queryString>
+	<field name="numeroLote" class="java.lang.Long"/>
+	<field name="descripcionLote" class="java.lang.String"/>
+	<field name="cantidad" class="java.lang.Long"/>
+	<field name="proyecto.nombre" class="java.lang.String"/>
+	<field name="partida.nombre" class="java.lang.String"/>
+	<field name="proyecto.codigo" class="java.lang.String"/>
+	<field name="partida.codigo" class="java.lang.String"/>
+	<field name="unidadMedida.descripcion" class="java.lang.String"/>
+	<field name="proyecto.gastoCorriente" class="java.lang.Boolean"/>
+	<field name="proyecto.programa.codigo" class="java.lang.String"/>
+	<field name="proyecto.programa.descripcion" class="java.lang.String"/>
+	<field name="proyecto.areaAdministrativa.codigo" class="java.lang.String"/>
+	<field name="proyecto.areaAdministrativa.descripcion" class="java.lang.String"/>
+	<field name="descripcionLoteAbrev" class="java.lang.String"/>
+	<field name="proyecto.entidad.codigo" class="java.lang.String"/>
+	<field name="proyecto.entidad.tipoEntidad.id" class="java.lang.Long"/>
+	<field name="articulo.codigoArticulo" class="java.lang.String"/>
+	<sortField name="numeroLote"/>
+	<group name="grupoProyecto">
+		<groupExpression><![CDATA[$F{proyecto.codigo}]]></groupExpression>
+		<groupHeader>
+			<band height="60">
+				<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				<frame>
+					<reportElement positionType="Float" x="0" y="0" width="530" height="20" uuid="1395b252-5c40-47f7-adde-c9b4409a3174">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					</reportElement>
+					<staticText>
+						<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="60" height="20" backcolor="#C3CFD9" uuid="83e1cf11-e34c-4889-bffb-de99bf67a385">
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						</reportElement>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement verticalAlignment="Middle">
+							<font isBold="true"/>
+						</textElement>
+						<text><![CDATA[Programa]]></text>
+					</staticText>
+					<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+						<reportElement stretchType="RelativeToTallestObject" x="130" y="0" width="400" height="20" uuid="5a10ce05-3484-43cf-b16a-e49ad5ef1ba3">
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						</reportElement>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement markup="styled"/>
+						<textFieldExpression><![CDATA[$F{proyecto.programa.descripcion}]]></textFieldExpression>
+					</textField>
+					<textField isBlankWhenNull="true">
+						<reportElement stretchType="RelativeToTallestObject" x="60" y="0" width="70" height="20" uuid="3fb3386b-6c52-41c2-bf67-a9ed5756b414">
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						</reportElement>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement markup="styled">
+							<font isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA[$F{proyecto.programa.codigo}]]></textFieldExpression>
+					</textField>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="0" y="20" width="530" height="20" uuid="6f17bffb-ac20-4a6e-ae75-81e74befd5d4">
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					</reportElement>
+					<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+						<reportElement stretchType="RelativeToTallestObject" x="130" y="0" width="400" height="20" uuid="a9a709fb-c439-4602-8676-6392e1075d91">
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						</reportElement>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement markup="styled"/>
+						<textFieldExpression><![CDATA[$F{proyecto.areaAdministrativa.descripcion}]]></textFieldExpression>
+					</textField>
+					<staticText>
+						<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="60" height="20" backcolor="#C3CFD9" uuid="a60dc7bb-27f6-49f4-ac87-affd563637f4">
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						</reportElement>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement verticalAlignment="Middle">
+							<font isBold="true"/>
+						</textElement>
+						<text><![CDATA[U. Adtva.]]></text>
+					</staticText>
+					<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+						<reportElement stretchType="RelativeToTallestObject" x="60" y="0" width="70" height="20" isPrintWhenDetailOverflows="true" uuid="043a9d7f-f67a-4452-830e-81c0978823b7"/>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement markup="styled">
+							<font isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA[$F{proyecto.areaAdministrativa.codigo}]]></textFieldExpression>
+					</textField>
+				</frame>
+				<frame>
+					<reportElement positionType="Float" x="0" y="40" width="530" height="20" isRemoveLineWhenBlank="true" uuid="fd6c7188-df5e-4ef4-b99a-f6de190b0126">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<printWhenExpression><![CDATA[$F{proyecto.gastoCorriente} == Boolean.TRUE]]></printWhenExpression>
+					</reportElement>
+					<staticText>
+						<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="60" height="20" isRemoveLineWhenBlank="true" backcolor="#C3CFD9" uuid="5a0b24b9-3009-4629-b065-931ef60067db">
+							<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						</reportElement>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement verticalAlignment="Middle">
+							<font isBold="true"/>
+						</textElement>
+						<text><![CDATA[Proyecto]]></text>
+					</staticText>
+					<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+						<reportElement stretchType="RelativeToTallestObject" x="130" y="0" width="400" height="20" isRemoveLineWhenBlank="true" uuid="24053d70-37d1-4022-ae38-f8616adccdb2">
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						</reportElement>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement markup="styled"/>
+						<textFieldExpression><![CDATA[$F{proyecto.nombre}]]></textFieldExpression>
+					</textField>
+					<textField isBlankWhenNull="true">
+						<reportElement stretchType="RelativeToTallestObject" x="60" y="0" width="70" height="20" isRemoveLineWhenBlank="true" uuid="50140e24-d12d-4bbb-864b-95392d066cbe"/>
+						<box padding="2">
+							<pen lineWidth="0.5"/>
+						</box>
+						<textElement markup="styled">
+							<font isBold="true"/>
+						</textElement>
+						<textFieldExpression><![CDATA[$F{proyecto.codigo}]]></textFieldExpression>
+					</textField>
+				</frame>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="partidaGroup">
+		<groupExpression><![CDATA[$F{partida.codigo}]]></groupExpression>
+		<groupHeader>
+			<band height="20">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToTallestObject" x="130" y="0" width="400" height="20" uuid="ce49ce59-e610-4753-aa7b-303a7de54f2f"/>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textFieldExpression><![CDATA[$F{partida.nombre}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement stretchType="RelativeToTallestObject" mode="Opaque" x="0" y="0" width="60" height="20" backcolor="#C3CFD9" uuid="0f92cf37-9dc6-43fa-81c0-ce4cbb735f95">
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Partida]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToTallestObject" x="60" y="0" width="70" height="20" uuid="38b1a654-6cee-467c-b6b5-d9529fe14542">
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{partida.codigo}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="grupoLoteEncabezado">
+		<groupExpression><![CDATA[$F{numeroLote}]]></groupExpression>
+		<groupHeader>
+			<band height="20">
+				<textField textAdjust="StretchHeight">
+					<reportElement x="60" y="0" width="40" height="20" uuid="4993a7b5-6260-4df5-a153-a1f0bd26e9c8">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center"/>
+					<textFieldExpression><![CDATA[$F{numeroLote}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight" pattern="#,##0.###">
+					<reportElement x="280" y="0" width="61" height="20" uuid="ba43f757-d553-474e-bf2b-68721f5bc51d">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center"/>
+					<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+				</textField>
+				<textField textAdjust="StretchHeight">
+					<reportElement x="430" y="0" width="100" height="20" uuid="47089ab5-343b-461e-8f6e-9e08261d46a8">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center"/>
+					<textFieldExpression><![CDATA[$F{unidadMedida.descripcion}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement mode="Opaque" x="0" y="0" width="60" height="20" backcolor="#C3CFD9" uuid="9fe1e148-c0cf-4011-b135-7d27de83f34e">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[No. Lote]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="219" y="0" width="61" height="20" backcolor="#C3CFD9" uuid="f4fd2b1d-0b8b-4ced-b2a6-41005a7d6105">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Cantidad]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="341" y="0" width="89" height="20" backcolor="#C3CFD9" uuid="4dd93e57-b021-47a8-9f67-b76be2b88612">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Unidad Medida]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="100" y="0" width="50" height="20" backcolor="#C3CFD9" uuid="1a0cd529-3277-4d38-b196-230f528158ac">
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Artículo]]></text>
+				</staticText>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true" hyperlinkTarget="">
+					<reportElement stretchType="RelativeToBandHeight" x="150" y="0" width="69" height="20" uuid="257fdcbd-8890-493f-aff6-1708be35bb32">
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement textAlignment="Center"/>
+					<textFieldExpression><![CDATA[$F{articulo.codigoArticulo}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="grupoLoteDescripcion">
+		<groupExpression><![CDATA[$F{numeroLote}]]></groupExpression>
+		<groupHeader>
+			<band height="39">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<staticText>
+					<reportElement mode="Opaque" x="0" y="0" width="70" height="20" backcolor="#C3CFD9" uuid="c8a55d05-04e8-4802-b814-6189436b3986">
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+					</box>
+					<textElement verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<text><![CDATA[Descripción]]></text>
+				</staticText>
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+					<reportElement isPrintRepeatedValues="false" x="0" y="21" width="530" height="18" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="0d573061-2ad7-4bb9-bd33-acb61e68faac">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box padding="2">
+						<pen lineWidth="0.5"/>
+						<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Justified" markup="html"/>
+					<textFieldExpression><![CDATA[( (!$F{descripcionLoteAbrev}.equals("<p></p>")?$F{descripcionLoteAbrev}.trim().replace("strong","b"):"") +	
+   (!$F{descripcionLote}.equals( "<p></p>" ) && !$F{descripcionLoteAbrev}.equals( "<p></p>" ) && $P{esDetallado}.equals( "SI" )?"<p></p><b>"+"Descripción Detallada"+"</b>":"")  +
+   (!$F{descripcionLote}.equals( "<p></p>" ) && $P{esDetallado}.equals("SI")?$F{descripcionLote}.trim().replace("strong","b"):"")
+)]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="grupoLoteDescripcionAbrev">
+		<groupExpression><![CDATA[$F{descripcionLoteAbrev}]]></groupExpression>
+		<groupHeader>
+			<band/>
+		</groupHeader>
+		<groupFooter>
+			<band/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="30">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<staticText>
+				<reportElement x="0" y="0" width="530" height="30" uuid="db34fee4-6f52-4df3-8dd9-ca8fde0dd2cd">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[ANEXO A]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+</jasperReport>

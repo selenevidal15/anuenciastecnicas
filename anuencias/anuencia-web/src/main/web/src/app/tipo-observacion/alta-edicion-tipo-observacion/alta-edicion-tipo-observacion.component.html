@@ -1,0 +1,56 @@
+<div *ngIf="modalAltaEdicionTipoObservacion.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!tipoObservacion.id">Nuevo Tipo de Observación</h5>
+          <h5 class="modal-title" *ngIf="tipoObservacion.id">Editar Tipo de Observación</h5>
+          <button (click)="modalAltaEdicionTipoObservacion.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #tipoObservacionForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="txtCodigo">Código: <span style="color:darkred"> *</span></label>
+                      <input type="text" name="txtCodigo"  id="txtCodigo" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                             [(ngModel)]="tipoObservacion.codigo" required="" #codigo="ngModel">
+                      <span class="text-danger"
+                            [hidden]="codigo.valid || codigo.pristine">Campo requerido</span>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="txtDescripcion">Descripción: <span style="color:darkred"> *</span></label>
+                      <input type="text" name="txtDescripcion"  id="txtDescripcion" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                             [(ngModel)]="tipoObservacion.formatoSalida" required="" #formatoSalida="ngModel">
+                      <span class="text-danger"
+                            [hidden]="formatoSalida.valid || formatoSalida.pristine">Campo requerido</span>
+                    </div>
+                  </div>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" *ngIf="!tipoObservacion.id" (submit)="submitted == true" [disabled] ="!tipoObservacionForm.form.valid" class="btn btn-success"
+                    data-loading-text="Registrando...">Guardar
+            </button>
+            <button id="btnActualizar"  *ngIf="tipoObservacion.id" type="submit" (submit)="submitted == true" [disabled] ="!tipoObservacionForm.form.valid" class="btn btn-primary"
+                    data-loading-text="Registrando...">Actualizar
+            </button>
+            <button class="btn btn-secondary" type="button" (click)="modalAltaEdicionTipoObservacion.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

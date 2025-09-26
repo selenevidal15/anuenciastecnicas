@@ -1,0 +1,84 @@
+<div *ngIf="modalAltaEdicionColores.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!catalogoColores.id">Nuevo Color</h5>
+          <h5 class="modal-title" *ngIf="catalogoColores.id">Editar Color</h5>
+          <button (click)="modalAltaEdicionColores.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #catalogoColoresForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="col-md-9">
+                    <div class="form-group">
+                      <label for="txtCodigo">Código: <span style="color:darkred"> *</span></label>
+                      <input type="text" name="txtCodigo"  id="txtCodigo" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                             [(ngModel)]="catalogoColores.color" required="" #color="ngModel">
+                      <span class="text-danger"
+                            [hidden]="color.valid || color.pristine">Campo requerido</span>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label for="txtOrden">Color:</label>
+                      <input name="txtcolor"  disabled = "true" id="txtcolor" class="form-control form-control-sm circleColorsCustomm"
+                             [style.background]="catalogoColores.color">
+                    </div>
+                  </div>
+                  </div>
+                  <div class="row">
+                  <div class="col-md-9">
+                    <div class="form-group">
+                      <label for="txtNombre">nombre: <span style="color:darkred"> *</span></label>
+                      <input type="text" name="txtNombre"  id="txtNombre" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                             [(ngModel)]="catalogoColores.nombre" required="" #nombre="ngModel">
+                      <span class="text-danger"
+                            [hidden]="nombre.valid || nombre.pristine">Campo requerido</span>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="form-group">
+                      <label for="txtOrden">Orden: <span style="color:darkred"> *</span></label>
+                      <input type="text" name="txtOrden"  id="txtOrden" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                             [(ngModel)]="catalogoColores.orden" required="" #orden="ngModel">
+                      <span class="text-danger"
+                            [hidden]="orden.valid || orden.pristine">Campo requerido</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+
+                  <div class="col-md-6">
+                    <div class="form-group">
+
+                      <button type="button"  name="txtcolor"  id="txtcolor" class="form-control form-control-sm btn btn-success"
+                       [(colorPicker)]="catalogoColores.color">Personalizado</button>
+                  </div>
+
+                  <!-- <div class="col-md-12">
+                    <input [(colorPicker)]="catalogoColores.color" [style.background]="catalogoColores.color"/>
+                  </div> -->
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" *ngIf="!catalogoColores.id" (submit)="submitted == true" [disabled] ="!catalogoColoresForm.form.valid" class="btn btn-success"
+                    data-loading-text="Registrando...">Guardar
+            </button>
+            <button id="btnActualizar"  *ngIf="catalogoColores.id" type="submit" (submit)="submitted == true" [disabled] ="!catalogoColoresForm.form.valid" class="btn btn-primary"
+                    data-loading-text="Registrando...">Actualizar
+            </button>
+            <button class="btn btn-secondary" type="button" (click)="modalAltaEdicionColores.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

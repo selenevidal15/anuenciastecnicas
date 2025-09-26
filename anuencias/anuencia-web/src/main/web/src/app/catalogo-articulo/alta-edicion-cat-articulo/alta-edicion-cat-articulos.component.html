@@ -1,0 +1,84 @@
+<div *ngIf="modalCatalogoArticulos.modal" class="abrir-modal">
+    <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+      <div class="modal-dialog modal-lg modal-wide">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white text-left">
+            <h5 class="modal-title" *ngIf="!articulo.id">Nuevo Articulo</h5>
+            <h5 class="modal-title" *ngIf="articulo.id">Editar Articulo</h5>
+            <button (click)="modalCatalogoArticulos.cerrarModal()" type="button" class="close" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+
+          <form #articuloForm="ngForm" ngSubmit="onSubmit()">
+            <div class="modal-body text-left">
+              <div class="form-row">
+                <div class="col-md-3">
+                  <label for="codigo">Código: *</label>
+                  <input type="number" [(ngModel)]="articulo.codigoArticulo"  maxlength="10"
+                         class="form-control ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                         [disabled]="articulo.id" id="codigo" name="codigo" required="" #codigo="ngModel"
+                         (keypress)="maxLengthCheck($event, codigo)" (blur)="cargarPartida($event, codigo)">
+                    <span class="text-danger"
+                         [hidden]="codigo.valid || codigo.pristine">El código requerido</span>
+                </div>
+
+                <div class="col-md-9">
+                  <label for="formatoSalida">Nombre: *</label>
+                  <input type="text" [(ngModel)]="articulo.nombreArticulo" class="form-control"
+                         id="formatoSalida" name="formatoSalida"  required="" #formatoSalida="ngModel">
+                    <span class="text-danger"
+                      [hidden]="formatoSalida.valid || formatoSalida.pristine">El articulo es requerido</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="col-md-3">
+                  <label for="selectPartida">Partida: *</label>
+                  <ng-select id="selectPartida" class="customSelect" name="selectPartida"
+                             [items]="listaPartida" bindLabel="formatoSalida" bindValue="id"
+                             [(ngModel)]="idPartida"  required="" #selectPartida="ngModel">
+                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                      <p style="white-space: inherit" class="text-justify">
+                        {{item.formatoSalida}}
+                      </p>
+                    </ng-template>
+                  </ng-select>                  
+                </div>
+
+                <div class="col-md-3">
+                  <label for="selectUnidadMedida">Unidad Medida: *</label>
+                  <ng-select id="selectUnidadMedida" class="customSelect" name="selectUnidadMedida"
+                             [items]="listaUnidadMedida" bindLabel="formatoSalida" bindValue="id" (change)="onunidadmedidaSelected($event)"
+                             [(ngModel)]="idUnidadMedida" required="" #selectUnidadMedida="ngModel">
+                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                      <p style="white-space: inherit" class="text-justify">
+                        {{item.formatoSalida}}
+                      </p>
+                    </ng-template>
+                  </ng-select>
+                  <span class="text-danger"
+                        [hidden]="selectUnidadMedida.valid || selectUnidadMedida.pristine">La unidad es requerida</span>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="modal-footer">
+              <button id="btnRegistrar" type="submit" class="btn btn-success"
+                      data-loading-text="Registrando..." *ngIf="!articulo.id" (submit)="submitted == true" [disabled] ="!articuloForm.form.valid" (click)="guardar()">Guardar
+              </button>
+
+              <button id="btnActualizar" type="submit" class="btn btn-primary"
+                      data-loading-text="Actualizando..." *ngIf="articulo.id" (submit)="submitted == true" [disabled] ="!articuloForm.form.valid" (click)="actualizar()">Actualizar
+              </button>
+              <button class="btn btn-secondary" type="button"
+                      (click)="modalCatalogoArticulos.cerrarModal()">Cancelar</button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+ </div>

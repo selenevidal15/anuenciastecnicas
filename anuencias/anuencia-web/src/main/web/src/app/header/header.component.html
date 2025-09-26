@@ -1,0 +1,89 @@
+<!--<app-alta-edicion-usuario *ngIf="modalUsuarioService2.modal" [userReceived]="usuarioSend"></app-alta-edicion-usuario>-->
+
+<!--<nav class="navbar navbar-light headerAnuecia  ">
+  <span class="navbar-brand mb-0 h1 py-0  fontstyleHeader">Secretaría de Administración</span>
+</nav>-->
+<!-- Navigation -->
+<nav class="navbar navbar-light bg-light py-0 my-0">
+
+  <!-- <a class="navbar-brand fontstyleHeader">{{periodoAdministracion.descripcion}}</a>
+  <div class="col-sm">
+    <img src="{{rutaImagen}}/periodoAdministracion/visualizar/img/{{periodoAdministracion.nombreLogotipoEstado}}" alt="" class="rounded float-left imagenCustomizada">
+  </div> -->
+
+  <div class="col-sm text-left" *ngIf="periodoAdministracion != undefined">
+    <img src="{{rutaImagen}}/periodoAdministracion/visualizar/img/{{periodoAdministracion.nombreLogotipoEstado}}" alt="" class="rounded float-left imagenCustomizada">
+      <a class="navbar-brand fontstyleHeader">{{periodoAdministracion.descripcion}}</a>
+  </div>
+  <!-- <span class="navbar-brand mb-0 h1 py-0  fontstyleHeader"><h2>Secretaría de Administración</h2></span>-->
+  <!--<a class="navbar-brand fontstyleHeader" href="#">
+  &lt;!&ndash;  <img src="assets/imagenes/cmaig.jpg" alt="" width="90" height="90">&ndash;&gt;
+    Secretaría de Administración
+  </a>-->
+  <form class="form-inline" *ngIf="validateAccess()">
+    <span class="fa fa-home fa-2x float-right mr-3 mt-1 hand" routerLink="/menu" tabindex="-1" aria-hidden="true" data-placement="top" title="Menú Principal"></span>
+
+    <div class="btn-group p-0 m-0" *ngIf="notifiacionesHistory != null && notifiacionesHistory.length >0">
+      <button type="button" class="btn btn-link py-1 my-1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-hidden="true" data-placement="top" title="Notificaciones">
+        <span class="fa fa-bell fa-lg mr-1 mt-1 text-white"></span>
+        <small><i class="fa fa-chevron-down mt-1 text-white"></i></small>
+      </button>
+      <div class="dropdown-menu dropdown-menu-right">
+        <div class="dropdown-item">
+          <h5><b>Notificaciones</b></h5>
+        </div>
+        <div class="list-group dropdown-item px-0" style="overflow-y: auto; max-height: 600px;">
+          <div class="list-group-item list-group-item-action flex-column align-items-start text-left"
+          [ngClass]="{'list-group-item-info': !item.fechaLectura}"
+          *ngFor="let item of notifiacionesHistory" (click)="showSolicitud(item.idAnuencia)" routerLink="/bandeja">
+            <div class="d-flex w-100 justify-content-between">
+              <h5 class="mb-1 hand text-primary pr-4 mr-4">
+                {{item.folioInterno}}
+              </h5>
+              <small class="hand pl-4 ml-4">{{item.fechaRegistro | date: 'dd/MM/yyyy HH:mm' | lowercase}}</small>
+            </div>
+            <p class="mb-1 text-left hand">{{item.mensaje}}</p>
+            <div class="d-flex w-100 justify-content-between">
+              <small class="hand">{{item.remitente}}</small>
+              <span class="badge badge-pill badge-success hand">{{item.formatoSalidaEstatus}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-group p-0 m-0">
+      <button type="button" class="btn btn-link py-1 my-1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-hidden="true" data-placement="top" title="Usuario">
+        <a aria-haspopup="true" class="text-white">
+          <img *ngIf="usuarioSesion != null && usuarioSesion.imagen == null" src="{{rutaImagen}}/periodoAdministracion/visualizar/img/usuarioDefaul.jpg" width="25" height="25" class="rounded-circle">
+          <img *ngIf="usuarioSesion != null && usuarioSesion.imagen != null" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{usuarioSesion.imagen.id}}" width="40" height="36" class="rounded-circle">
+        </a><small class="ml-1"><i class="fa fa-chevron-down mt-1 text-white"></i></small>
+      </button>
+      <div class="dropdown-menu dropdown-menu-right">
+        <a class="dropdown-item disabled">
+          <b>{{getUser()}}</b>
+          <ul class="list-group" *ngIf="usuarioSesion != null">
+            <li class="text-muted list-group-item pl-0 ml-0 border-0" *ngFor="let rol of usuarioSesion.roles">{{rol.formatosalida}}</li>
+          </ul>
+        </a>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item hand" aria-hidden="true" data-placement="top" routerLink="/catalogoAreaAdministrativa">
+          <span class="fa fa-user-circle-o"></span>Titular Unidades
+        </a>
+        <a class="dropdown-item hand" (click)="editarPerfil()" aria-hidden="true" data-placement="top" title="Editar Perfil">
+          <span class="fa fa-user-circle-o"></span> Ver Perfil
+        </a>
+        <a class="dropdown-item hand" (click)="cerrarSession()" aria-hidden="true" data-placement="top" title="Cerrar sesión">
+          <span class="fa fa-sign-out"></span> Cerrar sesión
+        </a>
+      </div>
+    </div>
+    <div *ngIf="usuarioSesion !=null">
+      <label for="codigoAreaAdministrativa" data-placement="top" title="{{usuarioSesion.catalogoAreaAdministrativaDto.formatoSalida}}" appTooltip class="hand">{{usuarioSesion.catalogoAreaAdministrativaDto.codigo}} - &nbsp;</label>
+    </div>
+    <div *ngIf="usuarioSesion !=null">
+      {{usuarioSesion.nombreCompleto}}
+    </div>
+  </form>
+</nav>
+
+<app-perfil-usuario *ngIf="modalUsuarioService != undefined && modalUsuarioService.modal" [userReceived]="usuarioSend"></app-perfil-usuario>

@@ -1,0 +1,93 @@
+html,body{
+  /* background-color: #b38e5d; */
+  background-color: #333;
+  /* margin:0px;
+  height: 100%; */
+
+
+
+}
+
+.accesoModulo {
+  height:151px;
+  width: 151px;
+}
+
+.bounce:hover:before {
+  display: inline-block;
+  position: relative;
+  -moz-animation: bounce 0.2s  linear;
+  -o-animation: bounce 0.2s  linear;
+  -webkit-animation: bounce 0.2s  linear;
+  animation: bounce 0.2s  linear;
+  colr:000;
+}
+
+.faded:hover:before {
+  color: #0275d8;
+}
+
+.zoom {
+  transition: transform .2s; /* Animation */
+}
+
+.zoom:hover {
+  transform: scale(1.2); /* (120% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+}
+
+@-webkit-keyframes bounce {
+    0% { top: 0; }
+    50% { top: -0.05em; }
+    70% { top: -0.1em; }
+    100% { top: 0; }
+}
+@-moz-keyframes bounce {
+    0% { top: 0; }
+    50% { top: -0.05em; }
+    70% { top: -0.1em; }
+    100% { top: 0; }
+}
+@-o-keyframes bounce {
+    0% { top: 0; }
+    50% { top: -0.05em; }
+    70% { top: -0.1em; }
+    100% { top: 0; }
+}
+@-ms-keyframes bounce {
+    0% { top: 0; }
+    50% { top: -0.05em; }
+    70% { top: -0.1em; }
+    100% { top: 0; }
+}
+@keyframes bounce {
+    0% { top: 0; }
+    50% { top: -0.05em; }
+    70% { top: -0.1em; }
+    100% { top: 0; }
+}
+
+/*Estilos de las notificaciones*/
+.dot {
+  /*border-radius: 50%;*/
+  width: 50px; /*35px;*/
+  height: 30px; /*35px;*/
+  line-height: unset !important;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  /* background-color: blue;*/
+  background: rgba(221, 221, 221,1);
+  box-shadow: 3px 3px 10px rgba(0,0,0,.25) inset;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  /*    background-color: rgba(0, 0, 0, 0.2);*/
+  background: rgba(221, 221, 221,1);
+  border-radius: 10px;
+  border:1px solid rgba(0,0,0,0.3);
+  box-shadow: -3px -3px 6px rgba(238, 238, 238,1)  inset,3px 3px 3px rgba(221, 221, 221,1) inset;
+}

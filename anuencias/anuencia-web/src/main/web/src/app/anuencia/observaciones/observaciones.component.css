@@ -1,0 +1,62 @@
+.abrir-modal{
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top:0px;
+  left:0px;
+  width:100%;
+  height:100%;
+  z-index:1000;
+}
+.cssListObservaciones{
+  position: relative;
+  display: block;
+  padding: -1.25rem 8.25rem;
+  margin-bottom: -1px;
+  background-color: #fff;
+  border: 0px solid rgba(0,0,0,.125);
+}
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  /* background-color: blue;*/
+  background: rgba(221, 221, 221,1);
+  box-shadow: 3px 3px 10px rgba(0,0,0,.25) inset;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  /*    background-color: rgba(0, 0, 0, 0.2);*/
+  background: rgba(221, 221, 221,1);
+  border-radius: 10px;
+  border:1px solid rgba(0,0,0,0.3);
+  box-shadow: -3px -3px 6px rgba(238, 238, 238,1)  inset,3px 3px 3px rgba(221, 221, 221,1) inset;
+}
+
+.list-group{
+  min-height: 220px;
+  max-height: 220px;
+  margin-bottom: 10px;
+  -webkit-overflow-scrolling: touch;
+  overflow-x:hidden; overflow-y:scroll
+}
+
+.list-group-item {
+  min-height: 220px;
+  max-height: 220px;
+  position: relative;
+  display: block;
+  padding: 0.75rem 0.25rem;
+  margin-bottom: -1px;
+  background-color: #fff;
+  border: 1px solid rgba(0,0,0,.125);
+}
+
+.modal-wide {
+  max-width: 65% !important;
+}
+
+:host ::ng-deep .ck-editor__editable_inline {
+  min-height: 250px;
+  max-height: 250px;
+  overflow-y: auto;
+}

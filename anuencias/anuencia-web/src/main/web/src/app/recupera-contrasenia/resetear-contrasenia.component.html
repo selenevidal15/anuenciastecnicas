@@ -1,0 +1,64 @@
+<div class="container pt-3">
+  <div class="card border-default">
+
+    <div class="col-sm text-center" *ngIf="periodoAdministracion != undefined" style="height: 200px;">
+      <img src="{{rutaImagen}}/periodoAdministracion/visualizar/img/{{periodoAdministracion.nombreImagenLogin}}" alt=""
+      class="rounded imagenCustomizada" style="height: 100%;">
+    </div>
+
+    <div class="row alineacionRow text-white">
+      <div class="col-md-12 p-2 bg-secondary">
+        <div class="col-md-12">
+          <h4 class="encabezado-pagina">ANUENCIAS</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="row pt-4">
+      <div class="col-md-3"></div>
+      <div class="col-md-6">
+        <div class="card">
+        <div class="card-header">
+          <h4>Actualizar Contraseña - {{usuario}}</h4>
+        </div>
+        <div class="card-body">
+          <form #loginForm="ngForm" (ngSubmit)="onSumit()">
+            <div class="row col-md-12">
+              <ul class="text-left">
+              <li>Debe tener un mínimo de 12 caracteres</li>
+              <li>Usar número (0-9)</li>
+              <li>Una letra en mayúscula</li>
+              <li>Una letra en minúscula</li>
+              </ul>
+            </div>
+            <div class="form-group text-left">
+              <label for="username">Contraseña:</label>
+              <input type="password" id="idContrasenia" name="txtContrasenia" required=""
+              class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+              [(ngModel)]="contrasenia"/>
+            </div>
+            <div class="form-group text-left">
+              <label for="username">Confirmar Contraseña:</label>
+              <input appBloqueador type="password" id="idConfirmaContrasenia" name="txtConfirmaContrasenia" required=""
+              class="form-control form-control-sm"
+              [(ngModel)]="confirmaContrasenia" />
+            </div>
+            <div class="form-group">
+              <button type="button" name="button" class="btn btn-danger" (click)="cerrar()">Cancelar</button>&nbsp;&nbsp;
+              <button type="submit" (submit)="submitted == true" [disabled] ="!loginForm.form.valid" class="btn btn-primary">
+                Aceptar
+              </button>
+            </div>
+          </form>
+          <div class="alert alert-danger" role="alert" *ngIf="loginError">
+            <span [innerHTML]="errorMessage"></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3"></div>
+      <div class="col-md-3"></div>
+    </div>
+
+
+  </div>
+</div>

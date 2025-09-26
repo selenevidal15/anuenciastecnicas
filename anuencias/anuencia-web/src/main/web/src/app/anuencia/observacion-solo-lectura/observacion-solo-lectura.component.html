@@ -1,0 +1,30 @@
+<div *ngIf="modaSoloLectura.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide-sololectura">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white text-left">
+          <h5 class="modal-title">Observación a solventar</h5>
+          <button (click)="modaSoloLectura.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form>
+          <div class="modal-body text-left">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-group">
+                  <textarea id="txtDatoInicial" name="txtDatoInicial" type="text" rows="8" required=""  disabled
+                            class="form-control form-control-sm" [(ngModel)]="observacionDetalle.observacion"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" type="button" (click)="modaSoloLectura.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+

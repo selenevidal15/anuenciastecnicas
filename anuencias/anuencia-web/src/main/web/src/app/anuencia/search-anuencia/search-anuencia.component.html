@@ -1,0 +1,226 @@
+<div *ngIf="modalBusquedaAnuencia.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white text-left">
+          <h5 class="modal-title">Buscar Anuencia</h5>
+          <i class="fa fa-question-circle-o fa-lg" aria-hidden="true"  aria-hidden="true" data-placement="top" title="Ayuda" appTooltip></i>
+        </div>
+
+        <div class="modal-body">
+          <div class="tabpanel">
+            <ul class="nav nav-tabs" role="tablist">
+              <li class="nav-item">
+                <a class="nav-link active" aria-controls="busqueda" data-toggle="tab" role="tab" *ngIf="!habilitarBusquedaAvanzada">
+                  Búsqueda Básica
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" aria-controls="busqueda" data-toggle="tab" role="tab" *ngIf="habilitarBusquedaAvanzada">
+                  Búsqueda Avanzada
+                </a>
+              </li>
+            <!--  <li role="busqueda">
+                <a class="nav-link" aria-controls="busquedaAvanzada" data-toggle="tab" role="tab" href="#busquedaAvanzada">Búsqueda Avanzada</a>
+              </li>-->
+            </ul>
+        <div class="tab-content py-2">
+          <div role="tabpanel" class="tab-pane active" id="busquedaNormal">
+          <div class="form-row text-left pb-2 mb-2">
+            <div class="col-md-2">
+              <label for="folio">No. Anuencia:</label>
+              <input type="text" [(ngModel)]="numero" class="form-control form-control-sm" id="numero"  name="folio" placeholder="">
+            </div>
+            <div class="col-md-4">
+              <label for="folio">No. Oficio de Respuesta:</label>
+              <input type="text" [(ngModel)]="folio" class="form-control form-control-sm" id="folio" name="folio" placeholder="">
+            </div>
+            <div class="col-md-3">
+              <label for="folio">Fecha Solicitud inicial:</label>
+              <input type="date" [(ngModel)]="fechaInicio" class="form-control form-control-sm"
+                     id="fechaInicial" name="fechaInicial" (blur)="validaFechaInicial()">
+            </div>
+            <div class="col-md-3">
+              <label for="entidad">Fecha Solicitud final:</label>
+              <input type="date" [(ngModel)]="fechaFin" class="form-control form-control-sm"
+                     id="fechaFinal" name="fechaInicial" (blur)="validaFechaFinal()">
+            </div>
+          </div>
+		  <div class="form-row text-left pb-2 mb-2">
+            <div class="col-md-3">
+              <label for="folio">Fecha Autorización inicial:</label>
+              <input type="date" [(ngModel)]="fechaAutorizacionInicio" class="form-control form-control-sm"
+                     id="fechaInicial" name="fechaInicial" >
+            </div>
+            <div class="col-md-3">
+              <label for="entidad">Fecha Autorización final:</label>
+              <input type="date" [(ngModel)]="fechaAutorizacionFin" class="form-control form-control-sm"
+                     id="fechaAutorizacionFinal" name="fechaAutorizacionFinal" >
+            </div>
+          </div>
+          <div class="form-row text-left">
+            <div class="col-md-2">
+              <label for="tipo">Tipo:</label>
+               <ng-select id="tipo" class="customSelect" name="tipo"
+                         [items]="listaTiposAnuencia" bindLabel="formatoSalida" bindValue="id"
+                         [(ngModel)]="idTipo">
+                <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                  <p style="white-space: inherit" class="text-justify">
+                    {{item.formatoSalida}}
+                  </p>
+                </ng-template>
+              </ng-select>
+            </div>
+            <div class="col-md-3">
+              <label for="tipo">Estatus:</label>
+              <ng-select id="estatus" class="customSelect" name="estatus"
+                         [items]="listaEstatusAnuencia" bindLabel="formatoSalida" bindValue="id"
+                         [(ngModel)]="idEstatus">
+                <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                  <p style="white-space: inherit" class="text-justify">
+                    {{item.formatoSalida}}
+                  </p>
+                </ng-template>
+              </ng-select>
+            </div>
+            <div class="form-group col-md-7">
+              <label for="responsable">Responsable de la Solicitud:</label>
+              <ng-select id="proyecto" class="customSelect" name="proyecto"
+                         [items]="listaUsuario" bindLabel="usuario" bindValue="id"
+                         [(ngModel)]="usuarioId"
+                         [disabled]="!permisoService.getPermission('BANDEJA', 'VER_OTRAS_ENTIDADES')">
+                <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                  <p style="white-space: inherit" class="text-justify">
+                     {{item.usuario}}
+                  </p>
+                </ng-template>
+              </ng-select>
+            </div>
+          </div>
+          <div class="form-row text-left pb-2 mb-2">
+            <div class="col-md-12">
+              <label for="entidad">Entidad:</label>
+              <ng-select id="entidad" class="customSelect" name="entidad"
+                         [items]="listaEntidades" bindLabel="formatoSalida" bindValue="id"
+                         (change)="consultarAreaAdministrativa($event,false)"
+                         [(ngModel)]="idEntidad"
+                         [disabled]="!permisoService.getPermission('BANDEJA', 'VER_OTRAS_ENTIDADES')">
+                <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                  <p style="white-space: inherit" class="text-justify">
+                    {{item.formatoSalida}}
+                  </p>
+                </ng-template>
+              </ng-select>
+
+            </div>
+          </div>
+          <div class="form-row text-left pb-2 mb-2">
+            <div class="col-md-12">
+              <label for="entidad">Unidad Administrativa:</label>
+
+              <ng-select id="areaAdmin" class="customSelect" name="areaAdmin"
+                         [items]="listaAreaAdministrativa" bindLabel="formatoSalida" bindValue="id"
+                         [(ngModel)]="idAreaAdministrativa"
+                         [disabled]="!permisoService.getPermission('BANDEJA', 'VER_OTRAS_ENTIDADES')">
+                <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                  <p style="white-space: inherit" class="text-justify">
+                    {{item.formatoSalida}}
+                  </p>
+                </ng-template>
+              </ng-select>
+
+            </div>
+          </div>
+
+            <div class="row">
+              <div class="col-md-12 text-center">
+                <i class="fa fa-arrow-down fa-2x" aria-hidden="true"(click)="verBusquedaAvanzada(true)" *ngIf="!habilitarBusquedaAvanzada"></i>
+                <i class="fa fa-arrow-up fa-2x"  aria-hidden="true" (click)="verBusquedaAvanzada(false)" *ngIf="habilitarBusquedaAvanzada"></i>&nbsp;&nbsp;
+              </div>
+            </div>
+            <div *ngIf="habilitarBusquedaAvanzada">
+              <div class="form-row text-left pb-2 mb-2">
+                <div class="form-group col-md-6">
+                  <label for="folio">Título:</label>
+
+                  <input type="text" [(ngModel)]="titulo" class="form-control form-control-sm" id="titulo" placeholder="Escriba un titulo a buscar.">
+                </div>
+                <div class="form-group col-md-3 text-left">
+                  <label for="montoInicial" data-placement="top" appTooltip class="hand">Monto desde:</label>
+
+                  <input currencyMask type="text" class="form-control form-control-sm text-right" name="montoInicial" id="montoInicial"
+                         [(ngModel)]="montoInicial" placeholder="Monto Inicial"
+                         (blur)="validaMontoInicial()">
+
+                </div>
+                <div class="form-group col-md-3 text-left">
+                  <label for="montoFinal" data-placement="top" appTooltip class="hand">Monto Hasta:</label>
+                  <input currencyMask type="text" class="form-control form-control-sm text-right" name="montoFinal" id="montoFinal"
+                         [(ngModel)]="montoFinal" placeholder="Monto Final"
+                         (blur)="validaMontoFinal()">
+                </div>
+              </div>
+              <div class="form-row text-left pb-2 mb-2">
+                <div class="form-group col-md-12">
+                  <label for="justificacion">Justificación:</label>
+                  <textarea name="justificacion" id="justificacion" rows="2" class="form-control form-control-sm"
+                            [(ngModel)]="justificacion">
+                </textarea>
+                </div>
+              </div>
+            </div>
+        </div>
+       <!-- <div role="tabpanel" class="tab-pane" id="busquedaAvanzada">
+          <div class="form-row text-left pb-2 mb-2">
+            <div class="form-group col-md-6">
+              <label for="folio">Titulo:</label>
+
+              <input type="text" [(ngModel)]="titulo" class="form-control form-control-sm" id="titulo" placeholder="Escriba un titulo a buscar.">
+            </div>
+            <div class="form-group col-md-3 text-left">
+              <label for="montoInicial" data-placement="top" appTooltip class="hand">Monto desde:</label>
+
+              <input currencyMask type="text" class="form-control form-control-sm text-right" name="montoInicial" id="montoInicial"
+                     [(ngModel)]="montoInicial" placeholder="Monto Inicial"
+                     (blur)="validaMontoInicial()">
+
+            </div>
+            <div class="form-group col-md-3 text-left">
+              <label for="montoFinal" data-placement="top" appTooltip class="hand">Monto Hasta:</label>
+              <input currencyMask type="text" class="form-control form-control-sm text-right" name="montoFinal" id="montoFinal"
+                     [(ngModel)]="montoFinal" placeholder="Monto Final"
+                     (blur)="validaMontoFinal()">
+            </div>
+          </div>
+          <div class="form-row text-left pb-2 mb-2">
+            <div class="form-group col-md-12">
+              <label for="justificacion">Justificación:</label>
+                <textarea name="justificacion" id="justificacion" rows="2" class="form-control form-control-sm"
+                 [(ngModel)]="justificacion">
+                </textarea>
+            </div>
+          </div>
+       </div>-->
+         </div>
+        </div>
+      </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" aria-label="Close" (click)="cerrarModal()">
+            Cerrar
+          </button>
+          <button type="button" class="btn btn-info" aria-label="Close" (click)="limpiar()">
+            Limpiar
+          </button>
+          <button type="button" class="btn btn-success" aria-label="Close" (click)="buscar()">
+            Buscar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

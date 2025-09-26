@@ -1,0 +1,658 @@
+<div *ngIf="modalUsuarioService.modal" class="abrir-modal">
+  <div class="modal scrollModal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!usuarioobj.id">Alta de usuario</h5>
+          <h5 class="modal-title" *ngIf="usuarioobj.id">Editar usuario:</h5>
+          <h5 class="modal-title" *ngIf="usuarioobj.id">&nbsp; {{usuarioobj.usuario}}</h5>
+          <button (click)="modalUsuarioService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #usuarioForm="ngForm" (ngSubmit)="onSubmit()">
+          <div class="modal-body text-left">
+            <div class="row">
+              <div class="col-md">
+                <ul class="nav nav-tabs mb-2" role="tablist">
+                  <li class="nav-item" role="usuario" (click)="deshabilitarBotonesAreaAdm()" *ngIf="permisoService.getPermission('USUARIO', 'EDITAR_USUARIO')">
+                    <a class="nav-link active" aria-controls="altaUsuario" data-toggle="tab" role="tab" href="#altaUsuario">Datos Generales
+                      <i data-placement="top" appTooltip aria-hidden="true" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  <li  class="nav-item" role="usuario" (click)="deshabilitarBotonesAreaAdm()" *ngIf="usuarioobj.id &&  permisoService.getPermission('CAPTURA', 'EDITAR_PERFIL')">
+                    <a class="nav-link" aria-controls="perfilUsuario" data-toggle="tab" role="tab" href="#perfilUsuario" #perfilLink name="perfilLink" id="perfilLink" [ngClass]="{'disabled':!usuarioobj.id,'':usuarioobj.id}">Mi perfil</a>
+                  </li>
+                  <li  class="nav-item" role="usuario" (click)="habilitarBotonesAreaAdm()">
+                    <a class="nav-link" aria-controls="areaAdminUsuario"  data-toggle="tab" role="tab" href="#areaAdminUsuario" #areaAdminLink name="areaAdminLink" id="areaAdminLink">Unidad Administrativa</a>
+                  </li>
+                  <li  class="nav-item" role="usuario" (click)="deshabilitarBotonesAreaAdm()" *ngIf="permisoService.getPermission('USUARIO', 'EDITAR_USUARIO')">
+                    <a class="nav-link" arial-control="rolesUsuario" data-toggle="tab" role="tab" href="#rolesUsuario">Roles</a>
+                  </li>
+                  <li  class="nav-item" role="contacto" (click)="deshabilitarBotonesAreaAdm()">
+                    <a class="nav-link" arial-control="contactoUsuario" data-toggle="tab" role="tab" href="#contactoUsuario">Contacto</a>
+                  </li>
+                  <li  class="nav-item" role="ubicacion" (click)="deshabilitarBotonesAreaAdm()">
+                    <a class="nav-link" arial-control="ubicacionUsuario" data-toggle="tab" role="tab" href="#ubicacionUsuario">Ubicación</a>
+                  </li>
+                  <li  class="nav-item" role="seguridad" (click)="deshabilitarBotonesAreaAdm()">
+                    <a class="nav-link" arial-control="seguridadUsuario" data-toggle="tab" role="tab" href="#seguridadUsuario" *ngIf="permisoService.getPermission('USUARIO', 'EDITAR_USUARIO')">Seguridad</a>
+                  </li>
+                  <li  class="nav-item" role="ccp" (click)="deshabilitarBotonesAreaAdm()">
+                    <a class="nav-link" arial-control="ccpUsuario" data-toggle="tab" role="tab" href="#ccpUsuario" [ngClass]="{'disabled':!usuarioobj.id}">C.c.p.</a>
+                  </li>
+                  <li  class="nav-item" role="usuario" >
+                    <a class="nav-link" arial-control="actualizarContrasena" data-toggle="tab" role="tab" href="#actualizarContrasena" *ngIf="usuarioobj.id">Actualizar Contraseña</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+              <div class="tab-content pt-2">
+                <div role="tabpanel" class="tab-pane active" id="altaUsuario" *ngIf="permisoService.getPermission('USUARIO', 'EDITAR_USUARIO')">
+                  <div class="row">
+
+                    <div class="form-group col-md-12 text-left">
+                      <label for="entidad">Entidad: <span style="color: darkred">*</span></label>
+                      <ng-select id="entidad" class="customSelect" name="entidad"  (change)="onEntidadSelected()" (focus)="doSome($event)"
+                                 [items]="listaEntidades" bindLabel="formatoSalida" bindValue="id"
+                                 [(ngModel)]="idEntidad">
+                        <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                          <p style="white-space: inherit" class="text-justify">
+                            {{item.formatoSalida}}
+                          </p>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="form-group col-md-12 text-left">
+                      <label for="areaAdmin">Unidad Administrativa: <span style="color: darkred">*</span></label>
+                        <div class="input-group-append">
+                          <ng-select id="areaAdmin" class="customSelect" name="areaAdmin" (change)="onAreaAdminSelected()"
+                                     [items]="listaAreaAdministrativa" bindLabel="formatoSalidaHtml" bindValue="id"
+                                     [(ngModel)]="idAreaAdministrativa">
+                            <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+
+                              <p style="white-space: inherit" class="text-justify">
+                                {{item.formatoSalidaHtml}}
+                              </p>
+                            </ng-template>
+                          </ng-select>
+                          <button class="btn btn-primary btn-sm ml-2" type="button"  aria-hidden="true" data-placement="top" title="Agregar o Editar Unidad Administrativa" (click)="agregarEditarAreadAdministrativa()">
+                            <i class="fa fa-plus mx-1" *ngIf="idAreaAdministrativa== null || idAreaAdministrativa == undefined"></i>
+                            <i class="fa fa-pencil mx-1" *ngIf="idAreaAdministrativa!=null || idAreaAdministrativa != undefined"></i>
+                          </button>
+                        </div>
+
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-2 input-group-sm ">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtCodigo">Clave: <span style="color: darkred">*</span></label>
+                        <input id="txtCodigo" name="txtCodigo" type="text" required="" (keyup)="textRestriccion($event)" [(ngModel)]="usuarioobj.usuario" [disabled]="usuarioobj.id" #usuario="ngModel" [maxLength]="20"
+                          class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" placeholder="Usuario">
+                        <span class="text-danger" [hidden]="usuario.valid || usuario.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                    <div class="col-md-2 input-group-sm ">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtTituloAbreviado">Título Abreviado: <span style="color: darkred">*</span></label>
+                        <input id="txtTituloAbreviado" name="txtTituloAbreviado" type="text" required="" [(ngModel)]="usuarioobj.tituloAbreviado" #tituloAbreviado="ngModel" [maxLength]="4"
+                          class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" placeholder="Título">
+                        <span class="text-danger" [hidden]="tituloAbreviado.valid || tituloAbreviado.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group-sm">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtFormatoSalida">Nombres: <span style="color: darkred">*</span></label>
+                        <input id="txtFormatoSalida" name="txtFormatoSalida" type="text" required="" [(ngModel)]="usuarioobj.nombreUsuario" [maxLength]="40"
+                          class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" placeholder="Nombre completo del usuario." #nombreUsuario="ngModel">
+                        <span class="text-danger" [hidden]="nombreUsuario.valid || nombreUsuario.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                    <div class="col-md-2 form-group-sm">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtFormatoSalida">Ap. Paterno: <span style="color: darkred">*</span></label>
+                        <input id="txtApellidoPaterno" name="txtApellidoPaterno" type="text" required="" [(ngModel)]="usuarioobj.apellidoPaterno" [maxLength]="40"
+                          class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" placeholder="Apellido Paterno" #apellidoPaterno="ngModel">
+                        <span class="text-danger" [hidden]="apellidoPaterno.valid || apellidoPaterno.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                    <div class="col-md-2 form-group-sm">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtApellidoMaterno">Ap. Materno: <span style="color: darkred">*</span></label>
+                        <input id="txtApellidoMaterno" name="txtApellidoMaterno" type="text" required="" [(ngModel)]="usuarioobj.apellidoMaterno" [maxLength]="40"
+                          class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" placeholder="Apellido Materno." #apellidoMaterno="ngModel">
+                        <span class="text-danger" [hidden]="apellidoMaterno.valid || apellidoMaterno.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-3">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtRfc">CURP: <span style="color: darkred">*</span> </label>
+                        <input type="text" id="txtRfc" name="txtRfc" [(ngModel)]="usuarioobj.curp" [maxLength]="18" class="form-control form-control-sm" #rfc="ngModel">
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group input-group-sm">
+                        <label for="txtRfc">RFC: <span style="color: darkred">*</span> </label>
+                        <input type="text" id="txtCurp" name="txtCurp" [(ngModel)]="usuarioobj.rfc" [maxLength]="14" class="form-control form-control-sm" #curp="ngModel">
+                      </div>
+                    </div>
+                    <!-- <div class="row"> -->
+                      <div class="col-md 3">
+                        <label  *ngIf="catalogoImagen == null" for="txtRfc">Perfil:</label>
+                      <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == true" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                      <img *ngIf="catalogoImagen != null && catalogoImagen != undefined && banderaEdicion == false" src="{{rutaImagen}}/periodoAdministracion/catalogoImagen/ver/{{catalogoImagen.id}}" alt="" class="img-thumbnail rounded imagenCustomizada">
+                      <div>
+                      <label class="btn btn-secondary btn-sm mt-0 hand text-center"  for="nuevaImagen" aria-hidden="true"  [ngClass]="{'btn-success': (catalogoImagen != null && catalogoImagen.id)}">
+                        <i *ngIf="catalogoImagen == null" class="fa fa-cloud-upload text-center" (click) = "abrirModalCatImagen()" aria-hidden="true" data-placement="top" title="Buscar Imagen">Nueva Foto</i>
+                        <i *ngIf="catalogoImagen != null && catalogoImagen.id" class="fa fa-pencil text-center" (click)="editarImagen(catalogoImagen)" aria-hidden="true" data-placement="top" title="Buscar Imagen"></i>
+                      </label>
+                      <!-- <label *ngIf="imgURL != null" class="btn btn-secondary btn-sm  mt-0 hand"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': archivoSeleccionado || catalogoImagenes.id}">
+                        <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagenTemporal()"  data-placement="top" title="Buscar Imagen">Eliminar</i>
+                      </label> -->
+                      <label *ngIf="catalogoImagen != null && catalogoImagen.id" class="btn btn-secondary btn-sm  mt-0 hand text-center"  for="eliminar" aria-hidden="true"  [ngClass]="{'btn-danger': catalogoImagen.id}">
+                        <i class="fa fa-trash" aria-hidden="true" (click)="eliminarImagen(usuarioobj)"  data-placement="top" title="Buscar Imagen"></i>
+                      </label>
+                      </div>
+                    </div>
+                    <!-- </div> -->
+                  </div>
+
+                  <div class="row" *ngIf="!usuarioobj.id">
+                    <div class="col-md-6">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtPassword">Contraseña: <span style="color: darkred">*</span></label>
+                        <input id="txtPassword" name="txtPassword" type="password" required="" [(ngModel)]="usuarioobj.password" [maxLength]="50" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                          placeholder="Escriba una contraseña." #password="ngModel">
+                        <span class="text-danger" [hidden]="password.valid || password.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group input-group-sm">
+                        <label for="txtPasswordRepeat">Confirmación de contraseña: <span style="color: darkred">*</span></label>
+                        <input id="txtPasswordRepeat" name="txtPasswordRepeat" type="password" required="" [(ngModel)]="usuarioobj.passwordRepetir" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                          placeholder="Confirmar contraseña" #passwordRepetir="ngModel" [maxLength]="50">
+                        <span class="text-danger" [hidden]="passwordRepetir.valid || passwordRepetir.pristine">Campo requerido</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="perfilUsuario">
+                  <div class="row">
+                    <div class="form-group col-md-12 text-left">
+                      <label for="entidad" *ngIf="usuarioobj.catalogoEntidadesDto != null"> <b>Entidad: </b>{{usuarioobj.catalogoEntidadesDto != null ? usuarioobj.catalogoEntidadesDto.formatoSalida: ''}}</label>
+                      <label for="entidad" *ngIf="usuarioobj.catalogoEntidadesDto== null"> <b>Entidad: </b>{{usuarioobj.catalogoAreaAdministrativaDto != null ? usuarioobj.catalogoAreaAdministrativaDto.formatoSalidaEntidad: ''}}</label>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="form-group col-md-12 text-left">
+                      <label *ngIf="usuarioobj.catalogoAreaAdministrativaDto !== null" for="entidad"><b>Unidad Administrativa: </b>{{usuarioobj.catalogoAreaAdministrativaDto != null ? usuarioobj.catalogoAreaAdministrativaDto.formatoSalida: ''}}</label>
+                      &nbsp;
+                      <span *ngIf="usuarioobj.catalogoAreaAdministrativaDto !== null" class="text-success" data-placement="top" title="Editar Unidad Administrativa" appTooltip><i class="fa fa-pencil hand" aria-hidden="true" (click)="editarAreaAdminPerfil()"></i> </span>
+
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-2 input-group-sm ">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtCodigo">Clave: <span style="color: darkred">*</span></label>
+                        <input id="txtCodigoPerfil" name="txtCodigoPerfil" type="text" (keyup)="textRestriccion($event)" [(ngModel)]="usuarioobj.usuario" [disabled]="usuarioobj.id" [maxLength]="20"
+                          class="form-control form-control-sm" placeholder="Usuario">
+                      </div>
+                    </div>
+                    <div class="col-md-2 input-group-sm ">
+                      <div class="form-group input-group-sm">
+                        <label for="txtTituloAbreviado">Titulo Abreviado: <span style="color: darkred">*</span></label>
+                        <input id="txtTituloAbreviadoPerfil" name="txtTituloAbreviadoPerfil" type="text" [(ngModel)]="usuarioobj.tituloAbreviado" [maxLength]="4"
+                          class="form-control form-control-sm" placeholder="Usuario">
+                      </div>
+                    </div>
+                    <div class="col-md-4 form-group-sm">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtFormatoSalidaPerfil">Nombres: <span style="color: darkred">*</span></label>
+                        <input id="txtFormatoSalidaPerfil" name="txtFormatoSalidaPerfil" type="text" required="" [(ngModel)]="usuarioobj.nombreUsuario" [maxLength]="40"
+                          class="form-control form-control-sm" placeholder="Nombre completo del usuario.">
+                      </div>
+                    </div>
+                    <div class="col-md-2 form-group-sm">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtApellidoPaternoPerfil">Ap. Paterno: <span style="color: darkred">*</span></label>
+                        <input id="txtApellidoPaternoPerfil" name="txtApellidoPaternoPerfil" type="text" required="" [(ngModel)]="usuarioobj.apellidoPaterno" [maxLength]="40"
+                          class="form-control form-control-sm" placeholder="Apellido Paterno">
+                      </div>
+                    </div>
+                    <div class="col-md-2 form-group-sm">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtApellidoMaternoPerfil">Ap. Materno: <span style="color: darkred">*</span></label>
+                        <input id="txtApellidoMaternoPerfil" name="txtApellidoMaternoPerfil" type="text" [(ngModel)]="usuarioobj.apellidoMaterno" [maxLength]="40"
+                          class="form-control form-control-sm" placeholder="Apellido Materno.">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-3">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtRfcPerfil">CURP: <span style="color: darkred">*</span> </label>
+                        <input type="text" id="txtRfcPerfil" name="txtRfcPerfil" [(ngModel)]="usuarioobj.curp" [maxLength]="18" class="form-control form-control-sm">
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group input-group-sm">
+                        <label for="txtCurpPerfil">RFC: <span style="color: darkred">*</span> </label>
+                        <input type="text" id="txtCurpPerfil" name="txtCurpPerfil" [(ngModel)]="usuarioobj.rfc" [maxLength]="14" class="form-control form-control-sm">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row" *ngIf="!userReceived">
+                    <div class="col-md-6">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtPasswordPerfil">Contraseña: <span style="color: darkred">*</span></label>
+                        <input id="txtPasswordPerfil" name="txtPasswordPerfil" type="password" required="" [(ngModel)]="usuarioobj.password" [maxLength]="50" class="form-control form-control-sm"
+                          placeholder="Escriba una contraseña.">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group input-group-sm">
+                        <label for="txtPasswordRepeatPerfil">Confirmación de contraseña: <span style="color: darkred">*</span></label>
+                        <input id="txtPasswordRepeatPerfil" name="txtPasswordRepeatPerfil" type="password" required="" [(ngModel)]="usuarioobj.passwordRepetir" class="form-control form-control-sm"
+                          placeholder="Confirmar contraseña"  [maxLength]="50">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="areaAdminUsuario">
+                  <div class="form-row">
+
+                    <!-- Lista de Entidades -->
+                    <div class="col-md-12">
+                      <label for="entidadUadminNueva">Entidad: *</label>
+                      <ng-select id="entidadUadminNueva" class="customSelect" name="entidadUadminNueva"
+                                 [items]="listaEntidades" bindLabel="formatoSalida" bindValue="id"
+                                 (change)="onEntidadNuevaAreaSelected()"
+                                 [(ngModel)]="idEntidadNuevaAreaAdmin">
+                        <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                          <p style="white-space: inherit" class="text-justify">
+                            {{item.formatoSalida}}
+                          </p>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+
+                    <div class="col-md-2">
+                      <label for="codigo">Código: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.codigo" class="form-control"
+                            id="codigo" name="codigo" placeholder="">
+                    </div>
+
+                    <div class="col-md-10">
+                      <label for="formatoSalida">Nombre: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.formatoSalida" class="form-control"
+                             id="formatoSalida" name="formatoSalida" placeholder="">
+                    </div>
+
+                    <div class="col-md-12">
+                      <label for="descripcion">Descripción: *</label>
+                      <textarea name="descripcion" rows="3" cols="80" id="descripcion"
+                                [(ngModel)]="areaAdministrativa.descripcion" name="descripcion"
+                                class="form-control" style="resize:none;">
+                      </textarea>
+                    </div>
+
+                    <div class="col-md-12">
+                      <label for="puesto">Puesto: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.puesto" class="form-control"
+                             id="puesto" name="puesto" placeholder="">
+                    </div>
+
+                    <!-- Lista de Entidades Federativas -->
+                    <div class="col-md-3">
+                      <label for="entidadFederativa">Entidad Federativa: *</label>
+                     <ng-select id="entidadFederativa" class="customSelect" name="entidadFederativa"
+                                 [items]="listaEntidadesFederativas" bindLabel="descripcion" bindValue="id"
+                                 (change)="getMunicipioByEntidadFederativa($event)"
+                                 [(ngModel)]="idEntidadFederativa">
+                        <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                          <p style="white-space: inherit" class="text-justify">
+                            {{item.descripcion}}
+                          </p>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+
+                    <!-- Lista de Municipios -->
+                    <div class="col-md-3">
+                      <label for="idMunicipio">Municipio: *</label>
+                      <ng-select id="idMunicipio" class="customSelect" name="municipio"
+                                 [items]="listaMunicipios" bindLabel="descripcion" bindValue="id"
+                                 (change)="onMunicipioSelected($event)"
+                                 [(ngModel)]="idMunicipio">
+                        <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                          <p style="white-space: inherit" class="text-justify">
+                            {{item.descripcion}}
+                          </p>
+                        </ng-template>
+                      </ng-select>
+                    </div>
+
+                    <div class="col-md-3">
+                      <label for="calle">Calle: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.calle" class="form-control"
+                             id="calle" name="calle" placeholder="">
+                    </div>
+
+                    <div class="col-md-3">
+                      <label for="numero">Número: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.numero" class="form-control"
+                             id="numero" name="numero" placeholder="">
+                    </div>
+
+                    <div class="col-md-3">
+                      <label for="colonia">Colonia: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.colonia" class="form-control"
+                             id="colonia" name="colonia" placeholder="">
+                    </div>
+
+                    <div class="col-md-3">
+                      <label for="localidad">Localidad: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.localidad" class="form-control"
+                             id="localidad" name="localidad" placeholder="">
+                    </div>
+
+                    <div class="col-md-2">
+                      <label for="codigoPostal">Código Postal: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.codigoPostal" class="form-control"
+                             id="codigoPostal" name="codigoPostal" placeholder="">
+                    </div>
+
+                    <div class="col-md-2">
+                      <label for="telefonoOficina">Teléfono de Oficina: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.telefonoOficina" class="form-control"
+                             id="telefonoOficina" name="telefonoOficina" placeholder="">
+                    </div>
+
+                    <div class="col-md-2">
+                      <label for="extension">Extensión: *</label>
+                      <input type="text" [(ngModel)]="areaAdministrativa.extension" class="form-control"
+                             id="extension" name="extension" placeholder="">
+                    </div>
+                  </div>
+
+                </div>
+                <div role="tabpanel" class="tab-pane" id="rolesUsuario">
+                  <div class="row row-miembros">
+                    <div class="col-md-5">
+                      <label for="rolSeleccionado">Roles Disponibles</label><br />
+
+                      <select class="form-control custom-select" multiple id="rolSeleccionado" name="rolSeleccionado" size="8">
+                        <option [ngValue]="rolDisponible" *ngFor="let rolDisponible of objRolesAsigReceive.rolesDisponibles" (click)="elegirRolDisponible(rolDisponible)">{{rolDisponible.formatosalida}}</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2 text-center">
+                      <div class="form-group pt-2">
+                        <button id="btnAddRol" type="button" class="btn btn-success" (click)="agregarRol()" title="Agregar Rol.">
+                          <span class="fa fa-arrow-right"></span>
+                        </button>
+                      </div>
+
+                      <div class="form-group">
+                        <button id="btnRemoveRol" type="button" class="btn btn-outline-info btn-md" (click)="quitarRol()" title="Quitar Rol.">
+                          <span class="fa fa-arrow-left"></span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="col-md-5">
+                      <label for="rolSeleccionadoRemover">Roles Asignados *</label><br />
+                      <select class="form-control custom-select" multiple id="rolSeleccionadoRemover" name="rolSeleccionadoRemover" size="8">
+                        <option [ngValue]="rolAsignado" *ngFor="let rolAsignado of objRolesAsigReceive.rolesAsignados" (click)="quitarRolDisponible(rolAsignado)">{{rolAsignado.formatosalida}}</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="contactoUsuario">
+                  <div class="row">
+                    <div class="col-md-3">
+                      <div class="form-group form-group-md">
+                        <label for="txtTelefono">Tel. Personal:</label>
+                        <input id="txtTelefono" name="txtTelefono" [(ngModel)]="usuarioobj.telefono" class="form-control form-control-md" #telefono="ngModel" placeholder="Telefono Personal">
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group form-group-md">
+                        <label for="txtTelefonoCasa">Tel.Casa:</label>
+                        <input id="txtTelefonoCasa" name="txtTelefonoCasa" [(ngModel)]="usuarioobj.telefonoCasa" class="form-control form-control-md" #telefonoCasa="ngModel" placeholder="Telefono de Casa">
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group form-group-md">
+                        <label for="txtTelefonoOficina">Tel.Oficina:</label>
+                        <input id="txtTelefonoOficina" name="txtTelefonoOficina" [(ngModel)]="usuarioobj.telefonoOficina" class="form-control form-control-md" #telefonoOficina="ngModel" placeholder="Telefono de Oficina">
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group form-group-md">
+                        <label for="txtExtension">Extensión:</label>
+                        <input id="txtExtension" name="txtExtension" [(ngModel)]="usuarioobj.extension" class="form-control form-control-md" #extension="ngModel" placeholder="Extensión Tel.Oficina">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <!-- <div class="col-md-4">
+                      <div class="form-group form-group-md">
+                        <label for="txtFax">Fax</label>
+                        <input id="txtFax" name="txtFax" [(ngModel)]="usuarioobj.fax" class="form-control form-control-md" #fax="ngModel" placeholder="Fax del Usuario">
+                      </div>
+                    </div> -->
+                    <div class="col-md-4">
+                      <div class="form-group form-group-md">
+                        <label for="txtCorrInstitucional">Correo Institucional:</label>
+                        <input id="txtCorrInstitucional" name="txtCorrInstitucional" [(ngModel)]="usuarioobj.correoinstitucional" class="form-control form-control-md" #correoinstitucional="ngModel" placeholder="Correo Institucional">
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="form-group form-group-sm">
+                        <label for="txtCorreo">Correo Personal:</label>
+                        <input id="txtCorreo" name="txtCorreo" [(ngModel)]="usuarioobj.correo" class="form-control form-control-sm" #correo="ngModel" placeholder="Correo Personal">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="ubicacionUsuario">
+                  <div class="row">
+                    <div class="col-md-6 input-group-md ">
+                      <div class="form-group input-group-md ">
+                        <label for="txtVialidad">Vialidad:</label>
+                        <input id="txtVialidad" name="txtVialidad" type="text" [(ngModel)]="usuarioobj.calle" #calle="ngModel" class="form-control form-control-md" placeholder="Calle, Avenida, Carretera">
+                        <!-- <span class="text-danger"
+                [hidden]="usuario.valid || usuario.pristine">Campo requerido</span> -->
+                      </div>
+                    </div>
+                    <div class="col-md-3 input-group-md ">
+                      <div class="form-group input-group-md ">
+                        <label for="txtNumero">Número:</label>
+                        <input id="txtNumero" name="txtNumero" type="text" [(ngModel)]="usuarioobj.numero" #numero="ngModel" class="form-control form-control-md" placeholder="No. Exterior y/o Interior">
+                        <!-- <span class="text-danger"
+                [hidden]="usuario.valid || usuario.pristine">Campo requerido</span> -->
+                      </div>
+                    </div>
+                    <div class="col-md-3 input-group-md ">
+                      <div class="form-group input-group-md ">
+                        <label for="txtCodigoPostal">Código Postal:</label>
+                        <input id="txtCodigoPostal" name="txtCodigoPostal" type="text" [(ngModel)]="usuarioobj.codigoPostal" #codigoPostal="ngModel" class="form-control form-control-md" placeholder="Código Postal">
+                        <!-- <span class="text-danger"
+                [hidden]="usuario.valid || usuario.pristine">Campo requerido</span> -->
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 input-group-md ">
+                      <div class="form-group input-group-md ">
+                        <label for="txtColonia">Colonia:</label>
+                        <input id="txtColonia" name="txtColonia" type="text" [(ngModel)]="usuarioobj.colonia" #colonia="ngModel" class="form-control form-control-md" placeholder="Colonia, Fraccionamiento">
+                        <!-- <span class="text-danger"
+                  [hidden]="usuario.valid || usuario.pristine">Campo requerido</span> -->
+                      </div>
+                    </div>
+                    <div class="col-md-6 input-group-md ">
+                      <div class="form-group input-group-md ">
+                        <label for="txtLocalidad">Localidad:</label>
+                        <input id="txtLocalidad" name="txtLocalidad" type="text" [(ngModel)]="usuarioobj.localidad" #localidad="ngModel" class="form-control form-control-md" placeholder="Localidad del Usuario">
+                        <!-- <span class="text-danger"
+                  [hidden]="usuario.valid || usuario.pristine">Campo requerido</span> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="seguridadUsuario">
+                  <div class="row">
+                    <div class="col-md-2">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtFechaVencimientoCuenta">Vigencia Cuenta:</label>
+                        <input id="txtFechaVencimientoCuenta" name="txtFechaVencimientoCuenta" type="date" [(ngModel)]="usuarioobj.fechaExpiraCuenta" class="form-control form-control-sm" #fechaExpiraCuenta="ngModel">
+                      </div>
+                    </div>
+                    <div class="col-md-2">
+                      <div class="form-group input-group-sm ">
+                        <label for="txtFechaVencimientoPassword">Vigencia contraseña:</label>
+                        <input id="txtFechaVencimientoPassword" name="txtFechaVencimientoPassword" type="date" [(ngModel)]="usuarioobj.fechaExpiraPass" class="form-control form-control-sm" #fechaExpiraPass="ngModel">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="ccpUsuario">
+                  <div class="row text-right pb-2">
+                    <div class="col-md-12">
+                      <button type="button" class="btn btn-link btn-sm" (click)="verModalConCopia(null)" name="editarCCP"><span class="fa fa-plus"></span> Nuevo</button>
+                    </div>
+                  </div>
+
+                  <div class="container-fluid container-table">
+                    <table class="table table-bordered table-condensed table-sm mb-1">
+                      <thead class="bg-secondary text-white">
+                        <tr class="row row-table">
+                          <th class="col-sm-1 text-center">Orden</th>
+                          <th class="col-sm-1 text-center">Título</th>
+                          <th class="col-sm-4 text-center">Nombre</th>
+                          <th class="col-sm-5 text-center">Cargo</th>
+                          <th class="col-sm-1 text-center">Opciones</th>
+                        </tr>
+                      </thead>
+                      <tbody class="scrollCCP">
+                        <tr *ngFor="let item of conCopiasUsuario" class="row row-table">
+                          <td class="col-sm-1 text-center">{{item.orden}}</td>
+                          <td class="col-sm-1">{{item.titulo}}</td>
+                          <td class="col-sm-4 text-left">{{item.nombre}}</td>
+                          <td class="col-sm-5">{{item.cargo}}</td>
+                          <td class="col-sm-1 text-center align-middle">
+                            <a class="btn btn-light btn-sm" aria-label="Editar" (click)="verModalConCopia(item)" style="cursor: pointer"
+                              aria-hidden="true" data-placement="top" title="Editar">
+                              <i class="fa fa-pencil text-success" aria-hidden="true"></i>
+                            </a>
+                            <a class="btn btn-light btn-sm"><i class="fa fa-trash text-danger" (click)="eliminarConCopia(item)"
+                                 aria-hidden="true" data-placement="top" title="Eliminar"></i> <!--Observar -->
+                            </a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div role="tab panel" class="tab-pane" id="actualizarContrasena">
+                  <div class="form-row small" *ngIf="usuarioobj.id">
+                    <div class="col-sm-4 my-1">
+
+                      <div class="input-group input-group-sm">
+                        <div class="input-group-prepend">
+                          <div class="input-group-text">Contraseña nueva: <span style="color: darkred">*</span></div>
+                        </div>
+                        <input id="cambioContrasena" name="cambioContrasena" type="password"  [(ngModel)]="passwordNuevo" [maxLength]="50" class="form-control form-control-sm"
+                               placeholder="Escriba una contraseña.">
+                      </div>
+                    </div>
+                    <div class="col-sm-4 my-1">
+                      <div class="input-group input-group-sm">
+                        <div class="input-group-prepend">
+                          <div class="input-group-text">Confirmación de contraseña: <span style="color: darkred">*</span></div>
+                        </div>
+                        <input id="confirmacioContrasena" name="confirmacioContrasena" type="password"  [(ngModel)]="passwordConfirmacion" class="form-control form-control-sm"
+                               placeholder="Confirmar contraseña" [maxLength]="50">
+                      </div>
+                    </div>
+                    <div class="col-auto my-1 btn-group input-group-sm">
+                      <div class="px-1">
+                        <button type="button" class="btn btn-success btn-sm" (click)="actualizarContrasenaUsuario()">
+                          Guardar
+                        </button>
+                      </div>
+                    </div>
+                    <br/>
+                    <br/>
+                  </div>
+                </div>
+              </div>
+          </div>
+          <div class="modal-footer">
+              <div *ngIf="!this.habilitarAdminbBtn">
+                <button class="btn btn-secondary mr-2" type="button" (click)="modalUsuarioService.cerrarModal()">Cancelar</button>
+                <button id="btnRegistrar" type="submit" (submit)="submitted == true" [disabled]="!usuarioForm.form.valid" class="btn btn-success" data-loading-text="Registrando..." *ngIf="!usuarioobj.id">Registrar
+                </button>
+
+                <button id="btnActualizar" type="submit" (submit)="submitted == true" [disabled]="!usuarioForm.form.valid" class="btn btn-primary" data-loading-text="Actualizando..." *ngIf="usuarioobj.id">Actualizar
+                </button>
+              </div>
+            <div *ngIf="this.habilitarAdminbBtn">
+              <button class="btn btn-secondary mr-2" type="button" (click)="modalUsuarioService.cerrarModal()">Cancelar</button>
+              <button id="btnRegistrarAreaAdm" type="button" class="btn btn-success" (click)="guardar()" data-loading-text="Guardando..." *ngIf="!areaAdministrativa.id && this.permisoService.getPermission('USUARIO', 'EDITAR_USUARIO')">Guardar
+              </button>
+              <button id="btnActualizarAreaAdm" type="button"  class="btn btn-primary" (click)="actualizar()"data-loading-text="Actualizando..." *ngIf="areaAdministrativa.id">Actualizar
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;" *ngIf="conCopiaEdicion">
+    <div class="modal-dialog modal-wide-copia-user" role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title">Editar c.c.p.</h5>
+          <button type="button" class="close" data-dismiss="modal" (click)="ocultarModalConCopia()" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="row">
+              <div class="col-md-4 text-left">
+                <label for="input" class="mb-0">Titulo:</label>
+                <input type="text" class="form-control" name="titulo" [(ngModel)]="conCopiaActual.titulo" placeholder="Titulo">
+              </div>
+              <div class="col-md-8 text-left">
+                <label for="input" class="mb-0">Nombre:</label>
+                <input type="text" class="form-control" name="nombre" [(ngModel)]="conCopiaActual.nombre" placeholder="Nombre completo">
+              </div>
+            </div>
+            <div class="row pt-2">
+              <div class="col-md-12 text-left">
+                <label for="input" class="mb-0">Cargo:</label>
+                <input type="text" class="form-control" name="cargo" [(ngModel)]="conCopiaActual.cargo" placeholder="Cargo de la persona">
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" *ngIf="!conCopiaActual.id" (click)="guardarConCopia(conCopiaActual)">Guardar</button>
+          <button type="button" class="btn btn-primary" *ngIf="conCopiaActual.id" (click)="guardarConCopia(conCopiaActual)" [disabled]="controlDisable()">Actualizar</button>
+          <button type="button" class="btn btn-secondary" (click)="ocultarModalConCopia()" data-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-alta-edicion-catalogo-imagen *ngIf="modalCatalogoImagen.modal"  [catalogoImagenesReceive]="catImagenesSend"  [moduloReceive]="moduloSend"  (catalogoImagenesDelete)='deleteCatImagenes($event)' (catalogoImagenesSaved)='recibirCatImagenes($event)'></app-alta-edicion-catalogo-imagen>

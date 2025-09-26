@@ -1,0 +1,161 @@
+<div class="container pt-3">
+  <div class="card border-default">
+
+    <div class="col-sm text-center" *ngIf="periodoAdministracion != undefined" style="height: 200px;">
+      <img src="{{rutaImagen}}/periodoAdministracion/visualizar/img/{{periodoAdministracion.nombreImagenLogin}}" alt=""
+      class="rounded imagenCustomizada" style="height: 100%;">
+    </div>
+
+    <div class="row alineacionRow text-white">
+      <div class="col-md-12 p-2 bg-secondary">
+        <div class="col-md-12">
+          <h4 class="encabezado-pagina">ANUENCIAS</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="row pt-4">
+      <div class="col-md-3"></div>
+      <div class="col-md-6 d-flex align-items-stretch">
+
+        <div class="card" *ngIf="pass1">
+          <div class="card-header">
+            <h4>¿Olvidaste tu contraseña? - Paso 1</h4>
+          </div>
+          <div class="card-body">
+            <form #loginForm="ngForm" (ngSubmit)="onSumit()">
+              <div class="row text-justify">
+                Es necesario revisar que sus datos se encuentran verificados.
+                Favor de proporcionar la siguiente información.
+              </div>
+              <br>
+              <div class="form-group text-left">
+                <label for="username">Usuario:</label>
+                <input type="text" id="idUsername" name="txtUsername" required=""
+                class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required"
+                [(ngModel)]="username"/>
+              </div>
+              <div class="col-sm-12 mb-2">
+                <re-captcha id="recaptcha" name="recaptcha" #recaptcha="ngModel" [(ngModel)]="token" (resolved)="resolved($event)"></re-captcha>
+                <div class="invalid-feedback">
+                  <div >This field is required.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <button type="button" name="button" class="btn btn-danger" (click)="cerrar()">Cancelar</button>&nbsp;&nbsp;
+                <button type="submit" (submit)="submitted == true"
+                 [disabled] ="!loginForm.form.valid" class="btn btn-primary">Aceptar</button>
+              </div>
+            </form>
+            <div class="alert alert-danger" role="alert" *ngIf="loginError">
+              <span>{{errorMessage}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" *ngIf="pass2">
+          <div class="card-heard">
+            <h4>¿Olvidaste tu contraseña? - Paso 2</h4>
+          </div>
+          <div class="card-body">
+            <h4 *ngIf="telefonoVerificado || correoInstitucionalVerificado || correoVerificado">Elige el método de acceso</h4>
+            <div class="row row-info" *ngIf="this.telefonoVerificado" >
+              <div class="form-check form-check-inline p-0 m-0">
+                <div class="custom-control custom-radio pr-4">
+                  <input type="radio" class="custom-control-input" id="radioMedio1" name="radioMedio"
+                   #radio1 (click)="setMedioSeleccionado('1')">
+                  <label class="custom-control-label" for="radioMedio1">Telefono: {{mitelefono}}</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row row-info" *ngIf="this.correoInstitucionalVerificado">
+              <div class="form-check form-check-inline p-0 m-0">
+                <div class="custom-control custom-radio pr-4">
+                  <input type="radio" class="custom-control-input" id="radioMedio2" name="radioMedio"
+                   #radio2 (click)="setMedioSeleccionado('2')">
+                    <label class="custom-control-label" for="radioMedio2">Correo: {{micorreoinstitucional}}</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="row row-info" *ngIf="this.correoVerificado">
+              <div class="form-check form-check-inline p-0 m-0">
+                <div class="custom-control custom-radio pr-4">
+                  <input type="radio" class="custom-control-input" id="radioMedio3" name="radioMedio"
+                   #radio3 (click)="setMedioSeleccionado('3')">
+                    <label class="custom-control-label" for="radioMedio3">Correo: {{micorreo}}</label>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="!telefonoVerificado && !correoInstitucionalVerificado && !correoVerificado" class="row text-justify">
+              No cuenta con ningun medio de contacto verificado, no se puede llevar a cabo
+              la recuperación de su contraseña.
+            </div>
+            <br>
+            <div class="form-group col-12 text-right">
+               <button type="button" name="button" class="btn btn-danger" (click)="cerrar()">Cancelar</button>&nbsp;&nbsp;
+               <button class="btn btn-success" type="button" id="btn-validar-codigo"
+               *ngIf="telefonoVerificado || correoInstitucionalVerificado || correoVerificado"
+               (click)="onMedioSeleccionado()" name="btn-validar-codigo"><i class="fa fa-check"></i>&nbsp;Enviar código</button>
+            </div>
+            <div class="alert alert-danger" role="alert" *ngIf="loginError">
+              <span>{{errorMessage}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" *ngIf="pass3">
+          <div class="card-header">
+            <h4>¿Olvidaste tu contraseña? - Paso 3</h4>
+          </div>
+          <div class="card-body">
+            <div class="form-group text-left">
+              <div>
+                <h4 *ngIf="medioContacto=='SMS'">Verificación del número telefónico</h4>
+                <h4 *ngIf="medioContacto=='EMAIL1' || medioContacto=='EMAIL2'">Verificación de la cuenta de correo electrónico</h4>
+                </div>
+              <div *ngIf="medioContacto=='SMS'" class="row text-justify">Se ha enviado un código de verificación a su
+                número telefónico:<strong>{{medioContactoHTML}}</strong>
+                Ingrese el código para continuar con su registro.
+              </div>
+              <div *ngIf="medioContacto=='EMAIL1' || medioContacto=='EMAIL2'" class="row text-justify">Se ha enviado un código de verificación a su
+                correo electrónico:<strong>{{medioContactoHTML}} </strong>
+                Ingrese el código para continuar con su registro.
+              </div>
+              <div *ngIf="medioContacto == ''" class="row text-justify">
+                No cuenta con ningun medio de contacto verificado, no se puede llevar a cabo
+                la recuperación de su contraseña.
+              </div>
+              <br>
+              <div *ngIf="medioContacto == 'SMS' || medioContacto == 'EMAIL1' || medioContacto == 'EMAIL2'" class="row form-group col-md-12">
+				        <label class="form-label font-field-required" for="codigoVerificacion">Código de verificación - 6 dígitos (con vencimiento de 3 minutos)</label>
+				        <input type="text" class="form-control field-form-required input-number" id="idcodigoVerificacion" name="txtcodigoVerificacion"
+                  maxlength="6" value="" [(ngModel)]="codigoVerificacion" >
+                </div>
+                 <br>
+                <div class="row form-group col-md-12">
+                <div class="alert alert-danger" role="alert" *ngIf="codigoVerificacionStatus">
+				        <span>{{errorMessage}}</span>
+                </div>
+                </div>
+                <br>
+              <div class="form-group col-12 text-right">
+                 <button type="button" name="button" class="btn btn-danger" (click)="cerrar()">Cancelar</button>&nbsp;&nbsp;
+				         <button class="btn btn-success" type="button" id="btn-validar-codigo"
+                  *ngIf="medioContacto == 'SMS' || medioContacto == 'EMAIL1' || medioContacto == 'EMAIL2'" (click)="onComprobacion()" name="btn-validar-codigo"><i class="fa fa-check"></i>&nbsp;Validar código</button>
+				      </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-md-3"></div>
+    </div>
+    <div class="row pt-4">
+    </div>
+
+  </div>
+</div>

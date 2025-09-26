@@ -1,0 +1,65 @@
+<div *ngIf="modalSeguimientoEntidades.modal" class="abrir-modal">
+    <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+        <div class="modal-dialog modal-lg modal-wide">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white text-left">
+                    <h5 class="modal-title">Seguimiento Administrativo</h5>
+                    <button (click)="modalSeguimientoEntidades.cerrarModal()" type="button" class="close" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+                </div>
+
+                <form #entidadForm="ngForm" ngSubmit="onSubmit()">
+                    <div class="modal-body text-left">
+                        <div class="form-row">
+                            <div class="col-md-10">
+                                <label for="selectTipoEntidad">Titular Entidad: *</label>
+                                <ng-select id="areaTitular" class="customSelect" name="areaTitular" [items]="listaAreasTitular" bindLabel="descripcion" bindValue="id" [(ngModel)]="idAreaTitular">
+                                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                                        <p style="white-space: inherit" class="text-justify">
+                                            {{item.descripcion}}
+                                        </p>
+                                    </ng-template>
+                                </ng-select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-10">
+                                <label for="selectTipoEntidad">UAF: *</label>
+                                <ng-select id="areaUAF" class="customSelect" name="areaUAF" [items]="listaAreasUAF" bindLabel="descripcion" bindValue="id" [(ngModel)]="idAreaUAF">
+                                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                                        <p style="white-space: inherit" class="text-justify">
+                                            {{item.descripcion}}
+                                        </p>
+                                    </ng-template>
+                                </ng-select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-10">
+                                <label for="selectTipoEntidad">TIC´s: *</label>
+                                <ng-select id="areaTIC" class="customSelect" name="areaTIC" [items]="listaAreasTIC" bindLabel="descripcion" bindValue="id" [(ngModel)]="idAreaTIC">
+                                    <ng-template ng-option-tmp let-item="item" let-search="searchTerm">
+                                        <p style="white-space: inherit" class="text-justify">
+                                            {{item.descripcion}}
+                                        </p>
+                                    </ng-template>
+                                </ng-select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button id="btnRegistrar" type="submit" class="btn btn-success" data-loading-text="Registrando..." (click)="guardar()">Guardar
+                        </button>
+                        <button class="btn btn-secondary" type="button" (click)="modalSeguimientoEntidades.cerrarModal()">Cancelar</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

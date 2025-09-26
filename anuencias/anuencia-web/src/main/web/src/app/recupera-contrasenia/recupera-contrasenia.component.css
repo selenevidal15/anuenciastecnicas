@@ -1,0 +1,26 @@
+.alineacionRow {
+    margin-left: 0px;
+    margin-right: 0px;
+}
+
+.container-table {
+  padding: 0px
+}
+
+.row-table {
+  margin: 0px;
+}
+
+.encabezado-pagina {
+    margin-bottom: 0px;
+}
+
+.row-info {
+    margin: 1.2rem 0rem;
+    border-bottom: 1px solid;
+    border-bottom-color: rgb(245 245 245);
+}
+
+.col-info {
+    margin-bottom: 0.8rem;
+}

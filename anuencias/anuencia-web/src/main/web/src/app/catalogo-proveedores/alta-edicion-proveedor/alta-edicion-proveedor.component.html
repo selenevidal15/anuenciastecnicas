@@ -1,0 +1,54 @@
+<div *ngIf="modalProveedorService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block;">
+    <div class="modal-dialog modal-wide"  role="document">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white text-left">
+          <h5 class="modal-title" *ngIf="!proveedor.id">Nuevo Proveedor</h5>
+          <h5 class="modal-title" *ngIf="proveedor.id">Editar Proveedor</h5>
+          <button (click)="modalProveedorService.cerrarModal()" type="button" class="close" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form #proveedorForm="ngForm" (ngSubmit)="onSumit()">
+          <div class="modal-body text-left">
+            <div class="container-fluid">
+              <div class="container-fluid">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="rfc">Rfc: <span style="color:darkred"> *</span></label>
+                      <input id="rfc" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="rfc" type="text"
+                             [(ngModel)]="proveedor.rfc" required="" #rfc="ngModel" (keyup)="textRestriccion($event)">
+                      <span class="text-danger"
+                            [hidden]="rfc.valid || rfc.pristine">El rfc requerido</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-group col-md-6">
+                    <label for="nombre">Nombre: <span style="color:darkred"> *</span></label>
+                    <input id="nombre" class="form-control form-control-sm ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required" name="nombre" type="text"
+                           [(ngModel)]="proveedor.nombre" required="" #nombre="ngModel">
+                    <span class="text-danger"
+                          [hidden]="nombre.valid || nombre.pristine">Campo requerido</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnRegistrar" type="submit" *ngIf="!proveedor.id" (submit)="submitted == true" [disabled] ="!proveedorForm.form.valid" class="btn btn-success"
+                    data-loading-text="Registrando...">Guardar
+            </button>
+
+            <button id="btnActualizar"  *ngIf="proveedor.id" type="submit" (submit)="submitted == true" [disabled] ="!proveedorForm.form.valid" class="btn btn-primary"
+                    data-loading-text="Registrando...">Actualizar
+            </button>
+
+            <button class="btn btn-secondary" type="button" (click)="modalProveedorService.cerrarModal()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

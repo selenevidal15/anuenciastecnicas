@@ -1,0 +1,60 @@
+<div *ngIf="modalFirmaService.modal" class="abrir-modal">
+  <div class="modal" tabindex="-1" role="dialog" style="display:block; z-index:1010!important;">
+    <div class="modal-dialog modal-x">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white text-left">
+          <h5 class="modal-title">Certificado con e.Firma</h5>
+          <button type="button" class="close" aria-label="Close" (click)="cerrarModal()">
+            <span class="text-white">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-group text-left" id="cnt-certificado" *ngIf="solicitarCertificado">
+            <label for="inputFileCer">Certificado (.cer):<span style="color: darkred"> *</span></label>
+            <div class="input-group">
+              <div class="custom-file">
+                <input #fileInputCer (click)="limpiarFileCer()" (change)="seleccionarArchivoCer($event)" accept=".cer" data-tipo="cer" type="file" class="form-control-sm" id="inputFileCer" style="visibility:hidden; display: none">
+                <label class="btn btn-secondary mt-2 hand"  for="inputFileCer" aria-hidden="true" [ngClass]="{'btn-success': archivoSeleccionadoCer}">
+                  <i class="fa fa-cloud-upload" aria-hidden="true" data-placement="top" title="Subir Archivo"></i>
+                </label>
+                <label class="form-control" placeholder="Seleccione un archivo" style="margin-bottom: 1px;">{{archivoSeleccionadoCer ? archivoSeleccionadoCer.name : ''}}</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group text-left" id="cnt-clave-privada">
+            <label for="inputFileKey">Clave Privada (.key):<span style="color: darkred"> *</span></label>
+            <div class="input-group">
+              <div class="custom-file">
+                <input #fileInputKey (click)="limpiarFileKey()" (change)="seleccionarArchivoKey($event)" accept=".key" data-tipo="key" type="file" class="form-control-sm" id="inputFileKey" style="visibility:hidden; display: none">
+                <label class="btn btn-secondary mt-2 hand"  for="inputFileKey" aria-hidden="true" [ngClass]="{'btn-success': archivoSeleccionadoKey}">
+                  <i class="fa fa-cloud-upload" aria-hidden="true" data-placement="top" title="Subir Archivo"></i>
+                </label>
+                <label class="form-control" placeholder="Seleccione un archivo" style="margin-bottom: 1px;">{{archivoSeleccionadoKey ? archivoSeleccionadoKey.name : ''}}</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group text-left">
+            <label for="exampleInputEmail1">Contraseña:<span style="color: darkred"> *</span></label>
+            <input type="password" class="form-control" id="contrasenia" [(ngModel)]="contrasenia" placeholder="Contraseña" (blur)="almacenarPassword()">
+          </div>
+
+          <div class="form-group text-left" id="cnt-check" *ngIf="solicitarCertificado">
+          <input type="checkbox" name="chkRecordar" id="chkRecordar" [(ngModel)]="chkRecordar" (click)="selecccionarChkRecordar()">
+          <label class="form-check-label" for="chkRecordar">&nbsp;&nbsp; Recordar .cer mientras este la sesión activa</label>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="aceptar" name="aceptar" (click)="validarDatosFirma()" [disabled]="!archivoSeleccionadoCer && !archivoSeleccionadoKey">Aceptar</button>
+          <button type="button" class="btn btn-info" id="cancelar" name="cancelar" (click)="cerrarModal()">Cancelar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div id="widgets2"></div>

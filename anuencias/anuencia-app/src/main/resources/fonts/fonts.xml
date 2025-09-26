@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fontFamilies>	
+	<fontFamily name="Montserrat">
+		<normal><![CDATA[fonts/Montserrat/static/Montserrat-Regular.ttf]]></normal>
+		<bold><![CDATA[fonts/Montserrat/static/Montserrat-Bold.ttf]]></bold>
+		<italic><![CDATA[fonts/Montserrat/static/Montserrat-Italic.ttf]]></italic>
+		<bolditalic><![CDATA[fonts/Montserrat/static/Montserrat-BoldItalic.ttf]]></bolditalic>
+		<pdfEmbedded><![CDATA[true]]></pdfEmbedded>
+		<exportFonts/>
+	</fontFamily>
+</fontFamilies>
